@@ -1,0 +1,59 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Сброс пароля{% endblock %}
+
+
+{% block page %}
+    <div class="breadcrumb-area section-space--breadcrumb">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <!--=======  breadcrumb wrapper  =======-->
+                    <div class="breadcrumb-wrapper">
+                        <h2 class="page-title">Восстановление пароля</h2>
+                        <ul class="breadcrumb-list">
+                            <li><a href="{{ path('site_page_index') }}">Главная страница</a></li>
+                            <li class="active">Восстановление пароля</li>
+                        </ul>
+                    </div>
+                    <!--=======  End of breadcrumb wrapper  =======-->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="holder mb-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-6">
+
+                    <div class="form-wrapper">
+
+                        {% if errors is defined and errors|length > 0 %}
+                            <div class="alert alert-danger">
+                                <ul>
+                                    {% for error in errors %}
+                                        <li>{{ error.getMessage }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        {% endif %}
+
+                        <form name="change_password_form" method="post">
+                            <div><label for="change_password_form_plainPassword_first" class="required">Новый пароль</label>
+                                <input type="password" id="change_password_form_plainPassword_first" class="form-control" name="change_password_form[plainPassword][first]" required="required" autocomplete="new-password">
+                            </div>
+                            <div>
+                                <label for="change_password_form_plainPassword_second" class="required">Повторите новый пароль</label>
+                                <input type="password" id="change_password_form_plainPassword_second" class="form-control" name="change_password_form[plainPassword][second]" required="required" autocomplete="new-password">
+                            </div>
+                            {{ form_row(resetForm._token) }}
+                            <button class="button-registration theme-button--alt mt-3">Сменить пароль</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

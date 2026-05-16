@@ -1,0 +1,6 @@
+<svg width="180" height="64" viewBox="0 0 180 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="180" height="64" rx="8" fill="#f3f4f6"/>
+  <rect x="14" y="14" width="36" height="36" rx="6" fill="#111827"/>
+  <path d="M25 40V24h5l4 7 4-7h5v16h-5V31l-4 7-4-7v9h-5Z" fill="white"/>
+  <text x="62" y="38" fill="#111827" font-family="Arial, sans-serif" font-size="16" font-weight="700">Demo Brand</text>
+</svg>

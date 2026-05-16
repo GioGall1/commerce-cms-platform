@@ -1,0 +1,80 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Hello SiteBaseController!{% endblock %}
+
+{% block page %}
+<div class="page-content">
+
+
+
+    <div class="holder breadcrumbs-wrap mt-0 " style="background-color: #f9f9f9">
+        <div class="container text-left">
+            <ul class="breadcrumbs" data-breadcrumbs="">
+                <li><a href="{{ path('site_page_index') }}" title="Homepage">Главная</a></li>
+
+                <li><span>Поиск </span></li>
+
+            </ul>
+        </div>
+    </div>
+
+    <div class="holder">
+        <div class="container">
+            <div class="page-title text-center" data-collection-title="">
+                <h1>По вашему запросу найдено {{ countProducts }} товаров в каталоге </h1>
+            </div>
+            <div class="row">
+                <div class="col-lg aside">
+                    <div class="prd-grid-wrap">
+                        <div class="prd-grid product-listing data-to-show-5 data-to-show-md-3 data-to-show-sm-2 js-category-grid" data-product-listing="">
+                            {% include('site/products/itemList.html.twig') %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div id="shopify-section-collection-shop-info" class="shopify-section"></div>
+        </div>
+    </div>
+
+
+
+</div>
+    <div class="holder holder-mt-medium">
+        <div class="container">
+            <div class="title-wrap text-center mt-5">
+                <h2 class="h1-style text-center">
+                    <a href="{{ path('site_blog_index') }}" title="View all">Найдено в блоге</a>
+                </h2>
+                <div class="carousel-arrows" ></div>
+            </div>
+            <div class="post-prws post-prws-carousel post-prws--row js-post-prws-carousel"
+                 data-slick='{"slidesToShow": 3, "responsive": [{"breakpoint": 992,"settings": {"slidesToShow": 2 }},{"breakpoint": 480,"settings": {"slidesToShow": 1 }}]}'>
+                {% for post in posts %}
+                    <div class="post-prw-vert col">
+                        <a href="{{ path('site_blog_post', {'alias': post.getAlias})}}" class="post-prw-img image-hover-scale image-container"
+                           style="padding-bottom: 54.44%">
+
+                            {% if post.getImage is not null %}
+                                <img src="{{ post.getImage }}" data-src="{{ post.getImage }}" class="fade-up ls-is-cached w-100 lazyloaded" alt="{{ post.getTitle }}">
+                            {% else %}
+                                <img src="\assets\site\images\blog\blog-03.webp" data-src="\assets\site\images\blog\blog-03.webp" class="fade-up ls-is-cached lazyloaded" alt="{{ post.getTitle }}">
+                            {% endif %}
+                        </a>
+                        <h4 class="post-prw-title">
+                            <a href="/blog/post/{{ post.getAlias }}">{{ post.getTitle }}</a>
+                        </h4>
+                        <div class="post-prw-links">
+                            <div class="post-prw-date">
+                                <i class="icon-calendar1"></i>
+                                {{ post.getCreatedAt|date }}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,33 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Form\Admin;
+
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+
+/**
+ * Базовая форма запроса Shop.addProduct()
+ */
+class ContentCouponRemoveCouponForm extends AbstractType
+{
+
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        parent::buildForm($builder, $options);
+
+        $builder
+            ->add('couponId', IntegerType::class)
+        ;
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults([
+            'data_class'        => ContentCouponRemoveCouponForm::class,
+            'csrf_protection'   => false,
+        ]);
+    }
+}

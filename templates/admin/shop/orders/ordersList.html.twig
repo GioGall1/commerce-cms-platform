@@ -1,0 +1,288 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+    <h1>Список заказов</h1>
+    {% if ordersType is defined %}
+        <input type="hidden" name="status" id="status" value="{{ ordersType }}">
+    {% endif %}
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="table-responsive">
+                            <table id="datatable" class="table align-middle datatable dt-responsive table-check nowrap dataTable no-footer" role="grid" width="100%">
+                                <thead>
+                                <tr class="bg-transparent" role="row">
+                                    <th>№  заказ</th>
+                                    <th>Дата</th>
+                                    <th>ФИО</th>
+                                    <th>Телефон</th>
+                                    <th>Сумма</th>
+                                    <th>Способ оплаты</th>
+                                    <th>Способ доставки</th>
+                                    <th>Статус заказа</th>
+                                    <th>Действие</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- end table responsive -->
+                </div>
+                <!-- end card body -->
+            </div>
+            <!-- end card -->
+        </div>
+        <!-- end col -->
+    </div>
+    {{ include('/admin/common/_modal_remove.html.twig') }}
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="{{ asset('/assets/admin/js/datatables.min.js') }}"></script>
+
+    <script>
+        /**
+         * Таблица брендов
+         *
+         * @type {*|jQuery}
+         */
+        if ($("#DataTables_Table_0_wrapper").length > 0) {
+            table.DataTable().destroy()
+        }
+        if ($("#DataTables_Table_0_wrapper").length === 0) {
+
+            table = $("#datatable").DataTable(
+                {
+                    rowId: function(data) {
+                        return 'id'+data.id;
+                    },
+                    id: function(data) {
+                        return data.id;
+                    },
+                    dom:'<"html5buttons"B>Tfgitpr',
+                    responsive: true,
+                    serverSide: true,
+                    // select: true,
+                    searching: true,
+                    processing: true,
+                    ordering:  false,
+                    deferRender: true,
+                    // deferLoading: 52, - предварительно загружено записей
+                    length: 12,
+                    pageLength: 12,
+                    ajax: {
+                        url: '{{ path('admin_shop_orders_ajax') }}',
+                        data: function (d) {
+                            console.log('dt ajax');
+                            d.searchValue = $('.dataTables_filter').find('input[type=search]').val();
+                            d.status = $('#status').val() ?? false;
+                            //  d.tags =  $('#choices-multiple-remove-button').val() ?? [];
+                            d.exportAll =  $('#exportAll').val();
+                        },
+                    },
+                    columnDefs: [{
+                        "defaultContent": "-",
+                        "targets": "_all"
+                    }],
+                    buttons: [
+                        {
+                            text: 'PDF',
+                            action: function ( e, dt, node, config ) {
+                                let exportAll = $('#exportAll');
+                                exportAll.val('1');
+                                let myTable = this;
+                                myTable.ajax.reload( function ( json ) {
+                                    $('.buttons-pdf').click();
+                                });
+                                exportAll.val('0');
+                                myTable.ajax.reload();
+                            }
+                        },
+                        {
+                            text: 'XLS',
+                            action: function ( e, dt, node, config ) {
+                                let exportAll = $('#exportAll');
+                                exportAll.val('1');
+                                let myTable = this;
+                                myTable.ajax.reload( function ( json ) {
+                                    $('.buttons-excel').click();
+                                });
+                                exportAll.val('0');
+                                myTable.ajax.reload();
+                            }
+                        },
+                        {
+                            text: 'CSV',
+                            action: function ( e, dt, node, config ) {
+                                let exportAll = $('#exportAll');
+                                exportAll.val('1');
+                                let myTable = this;
+                                myTable.ajax.reload( function ( json ) {
+                                    $('.buttons-csv').click();
+                                });
+                                exportAll.val('0');
+                                myTable.ajax.reload();
+                            }
+                        },
+                        {
+                            text: '<i class="fas fa-print"></i>',
+                            action: function ( e, dt, node, config ) {
+                                let exportAll = $('#exportAll');
+                                exportAll.val('1');
+                                let myTable = this;
+                                myTable.ajax.reload( function ( json ) {
+                                    $('.buttons-print').click();
+                                });
+                                exportAll.val('0');
+                                myTable.ajax.reload();
+                            }
+                        },
+                        'pdf', 'csv','excel', 'print'
+                    ],
+                    columns: [
+                        {
+                            data: 'orderId',
+                            width: '20px',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                   return '<a class="send-ajax" href="/admin/shop/orders/edit/'+row.id+'">'+row.orderId+'</a>'
+                                }
+                                return data;
+                            },
+                        },
+                        {
+                            data: 'createdAt',
+                        },
+                        {
+                            data: 'fio',
+                        },
+                        {
+                            data: 'phone',
+                        },
+                        {
+                            data: 'totalPrice',
+                        },
+                        {
+                            data: 'paymentType',
+                        },
+                        {
+                            data: 'deliveryType',
+                        },
+                        {
+                            data: 'statusText',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                    let spanClass = 'badge ';
+                                    switch (row.status) {
+                                        case 1:
+                                            spanClass = spanClass + 'bg-warning text-dark'
+                                            break;
+                                        case 2:
+                                            spanClass = spanClass + 'bg-info text-dark'
+                                            break;
+                                        case 3:
+                                            spanClass = spanClass + 'bg-success'
+                                            break;
+                                        case 5:
+                                        case 4:
+                                            spanClass = spanClass + 'bg-soft-dark text-dark'
+                                            break;
+                                    }
+                                    let html = '<h4><span class="'+spanClass+'">' + row.statusText
+
+
+                                    if (row.removedAt) {
+                                        html =  html + '<br>' + row.removedAt + '</span></h4>'
+                                    }
+
+                                    return html;
+                                }
+
+                                return data;
+                            }
+                        },
+                        {
+                            data: 'action',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                    return `
+                                     <a class="btn send-ajax btn-outline-secondary btn-sm edit"
+                                                       href="/admin/shop/orders/edit/`+row.id+`"
+                                                        title="Редактировать"
+                                                    >
+                                                        <i class="fas fa-pencil-alt"></i>
+                                                    </a>
+
+
+                                                    <a class="btn btn-outline-danger btn-sm edit"
+                                                       href="#"
+                                                       title="Удалить"
+                                                       data-order-id="`+row.orderId+`"
+                                                       data-bs-toggle="modal"
+                                                       data-href="/admin/shop/orders/remove/`+row.id+`"
+                                                       data-id="`+row.id+`"
+                                                       data-bs-target="#modalRemove"
+                                                    >
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                    `;
+                                }
+
+                                return data;
+                            },
+                        },
+                    ],
+                }
+            )
+        }
+    </script>
+
+    <script>
+        exampleModal = document.getElementById('modalRemove')
+        exampleModal.addEventListener('show.bs.modal', function (event) {
+            let button = event.relatedTarget
+            let orderId = button.getAttribute('data-order-id')
+            let href = button.getAttribute('data-href')
+
+
+            let modalTitle = exampleModal.querySelector('.modal-title')
+            let modalBodyInput = exampleModal.querySelector('.modal-body')
+            let modalAgreeButton = exampleModal.querySelector('#modal-agree-remove-button')
+            modalAgreeButton.setAttribute('data-href', href)
+            modalAgreeButton.setAttribute('data-order-id', orderId)
+
+
+            modalTitle.textContent = 'Подтверждение удаления'
+            $(modalBodyInput).html('Вы уверены, что хотите удалить заказ № <code class="highlighter-rouge">' + orderId + '</code>');
+        })
+
+        $(document).on("click", "#modal-agree-remove-button", function () {
+            let href = this.getAttribute('data-href');
+            let orderId = this.getAttribute('data-order-id');
+
+            $.ajax({
+                url: href,
+                success: function (response) {
+                    if (response.status) {
+                        alertify.success('<i class="mdi mdi-check-all "></i>  Заказ успешно удалён!');
+                        $('#id' + orderId).remove();
+                    } else {
+                        alertify.error('<i class="mdi mdi-close-outline"></i>  Ошибка при удалении заказа!');
+                    }
+                    $('#modalRemove').modal('toggle');
+                }
+            });
+        });
+    </script>
+{% endblock %}

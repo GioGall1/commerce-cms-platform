@@ -1,0 +1,66 @@
+.row_loading {
+    background-color: #ececec;
+    filter: blur(1px);
+}
+
+.datatable_product_name {
+    max-width: 520px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: width 1s ease-in-out;
+}
+
+.html5buttons {
+    float: right;
+}
+
+div.dataTables_wrapper div.dataTables_filter {
+    text-align: right;
+    display: inline;
+}
+
+div#DataTables_Table_0_length {
+    display: none;
+}
+.product_filter_select_brand {
+    cursor: pointer;
+}
+.product_filter_select_tag {
+    cursor: pointer;
+}
+.buttons-pdf {
+    display: none;
+}
+.buttons-excel {
+    display: none;
+}
+.buttons-csv {
+    display: none;
+}
+.buttons-print {
+    display: none;
+}
+a.toggle-vis.align-content-end {
+    float: right;
+}
+.btn_loader_spinner {
+    display:none;
+}
+
+.btn-outline-secondary {
+    color: #4a5057;
+    background-color: #e9e9ef;
+    border-color: #cfd4da;
+}
+
+.btn-outline-secondary {
+    color: #4a5057;
+    background-color: #e9e9ef;
+    border-color: #cfd4da;
+}
+.btn-outline-secondary:hover {
+    color: #ffffff;
+    background-color: #5257ba;
+    border-color: #cfd4da;
+}

@@ -1,0 +1,57 @@
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+    upload_brand_logo_dir: '%kernel.project_dir%/public/storage/brands/logo'
+    upload_blog_dir: '%kernel.project_dir%/public/storage/blog'
+    upload_product_dir: '%kernel.project_dir%/public/storage/catalog/products'
+    external_1c_api_url_default: 'https://example.test/1c/'
+    external_1c_login_default: ''
+    external_1c_password_default: ''
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+            - '../src/Tests/'
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones
+
+    # elFinder
+    App\Controller\Admin\AdminFileManagerController:
+        arguments:
+            $publicDir: '%kernel.project_dir%/public'
+
+    App\EventListener\OrderEventListener:
+        tags:
+            - { name: kernel.event_listener, event: app.order_created, method: onOrderCreated }
+    App\EventListener\UserEventListener:
+        tags:
+            - { name: kernel.event_listener, event: app.user_registration, method: onUserRegistration }
+    App\EventListener\ContactsFormEventListener:
+        tags:
+            - { name: kernel.event_listener, event: app.send_message, method: onSendMessage }
+
+
+    Symfony\Component\HttpFoundation\Session\Storage\Handler\PdoSessionHandler:
+        arguments:
+            - '%env(DATABASE_URL)%'
+
+    App\Service\External1cService:
+        arguments:
+            $external1cApiUrl: '%env(default:external_1c_api_url_default:EXTERNAL_1C_API_URL)%'
+            $external1cLogin: '%env(default:external_1c_login_default:EXTERNAL_1C_LOGIN)%'
+            $external1cPassword: '%env(default:external_1c_password_default:EXTERNAL_1C_PASSWORD)%'

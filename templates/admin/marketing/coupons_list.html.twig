@@ -1,0 +1,259 @@
+{% extends '/admin/layout.html.twig' %}
+
+{% block page %}
+    <!-- start page title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <div class="row">
+                    <h4 class="mb-sm-0 font-size-18">Скидочные купоны</h4>
+                </div>
+                <div class="row">
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item">
+                                <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                            </li>
+                            <li class="breadcrumb-item active">Маркетинг</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end page title -->
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm">
+                            <div class="mb-4">
+                                <a  href="{{ path('admin_marketing_coupons_add') }}" class="btn btn-outline-primary waves-effect waves-light">
+                                    <i class="bx bx-plus me-1"></i> Добавить новый купон
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end row -->
+
+
+
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="table-responsive">
+                                    <table class="table align-middle datatable dt-responsive table-check nowrap dataTable no-footer"
+                                           id="DataTables_Table_0" role="grid"
+                                           aria-describedby="DataTables_Table_0_info">
+                                        <thead>
+                                        <tr class="bg-transparent" role="row">
+                                            <th class="sorting sorting_asc" tabindex="0"
+                                                aria-controls="DataTables_Table_0" rowspan="1" colspan="1"
+                                                aria-sort="ascending"
+                                                aria-label=" : activate to sort column descending">
+                                                <div class="form-check font-size-16">
+                                                    <input type="checkbox" name="check" class="form-check-input"
+                                                           id="checkAll">
+                                                    <label class="form-check-label" for="checkAll"></label>
+                                                </div>
+                                            </th>
+                                            <th class="sorting" tabindex="0"
+                                                aria-controls="DataTables_Table_0" rowspan="1" colspan="1"
+                                                aria-label="ID: activate to sort column ascending">ID
+                                            </th>
+                                            <th class="sorting" tabindex="0" aria-controls="DataTables_Table_0"
+                                                rowspan="1" colspan="1"
+                                                aria-label="Наименование категории">
+                                                Код купона
+                                            </th>
+                                            <th class="sorting" tabindex="0"
+                                                aria-controls="DataTables_Table_0" rowspan="1" colspan="1"
+                                                aria-label="Статус">
+                                                Статус
+                                            </th>
+                                            <th class="sorting" tabindex="0"
+                                                aria-controls="DataTables_Table_0" rowspan="1" colspan="1"
+                                                aria-label="Размер скидки: activate to sort column ascending">Размер скидки
+                                            </th>
+                                            <th class="sorting" tabindex="0"
+                                                aria-controls="DataTables_Table_0" rowspan="1" colspan="1"
+                                                aria-label="Срок действия: activate to sort column ascending">Срок действия
+                                            </th>
+                                            <th tabindex="0"
+                                                aria-controls="DataTables_Table_0" rowspan="1" colspan="1"
+                                                aria-label="Действия">
+                                                Действия
+                                            </th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        {% for coupon in coupons %}
+                                            <tr class="{{ cycle(['even', 'odd'], loop.index0) }}" id="couponId{{ coupon.getId }}">
+                                                <td class="sorting_1">
+                                                    <div class="form-check font-size-16">
+                                                        <input type="checkbox" class="form-check-input">
+                                                        <label class="form-check-label"></label>
+                                                    </div>
+                                                </td>
+
+                                                <td>
+                                                    <a href="javascript: void(0);" class="text-dark fw-medium">
+                                                        #{{ coupon.getId }}
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    {{ coupon.getCode }}<br>
+                                                    <code class="highlighter-rouge"></code>
+                                                </td>
+                                                <td>
+                                                    <div class="form-check form-switch form-switch-lg mb-3" dir="ltr">
+                                                        <input type="checkbox" class="form-check-input"
+                                                               id="customSwitchsizelg"
+                                                                {% if coupon.IsPublished == true %}
+                                                                    checked
+                                                                {% endif %}>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    {{ coupon.getDiscountAmount }}
+                                                    {% if coupon.getDiscountType == 0 %}
+                                                        %
+                                                    {% endif %}
+
+                                                    {% if coupon.getDiscountType == 1 %}
+                                                        руб.
+                                                    {% endif %}<br>
+                                                    <code class="highlighter-rouge"></code>
+                                                </td>
+
+                                                <td>
+
+                                                    {% if coupon.getStartDateTime is not null %}
+                                                        <span>с</span> {{ coupon.getStartDatetime|date('Y-m-d') }}
+                                                    {% endif %}
+
+                                                    {% if coupon.getEndDateTime is not null %}
+                                                        <span>по</span> {{ coupon.getEndDatetime|date('Y-m-d') }}
+                                                    {% endif %}
+                                                </td>
+
+                                                <td>
+
+                                                    <a class="btn btn-outline-secondary btn-sm edit"
+                                                       href="{{ path('admin_marketing_edit', {'couponId': coupon.getId}) }}"
+                                                       title="Редактиировать">
+                                                        <i class="fas fa-pencil-alt"></i>
+                                                    </a>
+
+                                                    <a class="btn btn-outline-danger btn-sm edit"
+                                                       href="{{ path('admin_marketing_remove', {'couponId': coupon.getId}) }}"
+                                                       title="Удалить"
+                                                       data-categoryName="{{ coupon.getCode }}"
+                                                       data-bs-toggle="modal"
+                                                       data-href="{{ path('admin_marketing_remove', {'couponId': coupon.getId}) }}"
+                                                       data-id="{{ coupon.getId }}"
+                                                       data-bs-target="#modalRemove"
+                                                    >
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                                </td>
+
+                                            </tr>
+                                        {% endfor  %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    <!-- end table responsive -->
+                </div>
+                <!-- end card body -->
+            </div>
+            <!-- end card -->
+        </div>
+        <!-- end col -->
+    </div>
+    <!-- end row -->
+
+    <!-- Static Backdrop Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>I will not close if you click outside me. Don't even try to press escape key.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Understood</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+
+    <!-- Required datatable js -->
+    <script src="/assets/admin/libs/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="/assets/admin/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+
+    <!-- Responsive examples -->
+    <script src="/assets/admin/libs/datatables.net-responsive/js/dataTables.responsive.min.js"></script>
+    <script src="/assets/admin/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js"></script>
+
+    <script src="/assets/admin/libs/flatpickr/flatpickr.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $(".datatable").DataTable({responsive: !1}), $(".dataTables_length select").addClass("form-select form-select-sm")
+        }), flatpickr(".datepicker-range", {mode: "range", altInput: !0, wrap: !0});
+    </script>
+
+    <script>
+        let exampleModal = document.getElementById('modalRemove')
+        exampleModal.addEventListener('show.bs.modal', function (event) {
+            let button = event.relatedTarget
+            let image = button.getAttribute('data-imagePath')
+            let href = button.getAttribute('data-href')
+            let id = button.getAttribute('data-id')
+
+            let modalTitle = exampleModal.querySelector('.modal-title')
+            let modalBodyInput = exampleModal.querySelector('.modal-body')
+            let modalAgreeButton = exampleModal.querySelector('#modal-agree-button')
+            modalAgreeButton.setAttribute('data-href', href)
+            modalAgreeButton.setAttribute('data-id', id)
+
+
+            modalTitle.textContent = 'Подтверждение удаления'
+            $(modalBodyInput).html('Вы уверены, что хотите удалить слайд:<br><br><img class="img-thumbnail">');
+        })
+    </script>
+
+    <script>
+        $(document).on("click", "#modal-agree-button", function () {
+            let href = this.getAttribute('data-href');
+            let id = this.getAttribute('data-id');
+            $.ajax({
+                url: href,
+                success: function (response) {
+                    if (response.status) {
+                        alertify.success('<i class="mdi mdi-check-all "></i>  Слайд успешно удалён!');
+                        $('#couponId' + id).remove();
+                    } else {
+                        alertify.error('<i class="mdi mdi-close-outline"></i>  Ошибка при удалении слайда!');
+                    }
+                    $('#modalRemove').modal('toggle');
+                }
+            });
+        });
+    </script>
+{% endblock %}

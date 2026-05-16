@@ -1,0 +1,130 @@
+{% extends '/admin/layout.html.twig' %}
+
+{% block page %}
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h2 class="mb-sm-0 font-size-22">Добавление купона</h2>
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="{{ path('admin_marketing_coupons') }}">Маркетинг</a>
+                        </li>
+                        <li class="breadcrumb-item active">Добавление купона</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <form action="{{ path('admin_marketing_save') }}" method="post">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label" for="formrow-email-input">Код купона</label>
+                                    <input type="text" class="form-control" id="code"
+                                           placeholder="Код купона" name="code">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-check form-switch form-switch-lg mt-4" dir="ltr">
+                                    <input type="checkbox" class="form-check-input"
+                                           id="customSwitchsizelg" name='isPublished' >
+                                    <label class="form-check-label" for="customSwitchsizelg">Активно</label>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="mb-3">
+                                    <label class="form-label" for="formrow-email-input">Тип скидки</label>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="discount_type" id="discount_type1" value="0">
+                                        <label class="form-check-label" for="discount_type1">
+                                            Процент от суммы
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="discount_type" id="discount_type2" value="1">
+                                        <label class="form-check-label" for="discount_type2">
+                                            Фиксированная скидка
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="mb-3">
+                                            <label class="form-label" for="formrow-email-input" >Размер скидки</label>
+                                            <input type="text" class="form-control" id="discount_amount"
+                                                   placeholder="Размер скидки" name="discount_amount">
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="mb-3">
+                                    <label for="start_datetime" class="form-label">Дата старта купона:</label>
+                                    <input class="form-control" type="date" value="" id="start_datetime" name="start_datetime">
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="mb-3">
+                                    <label for="end_datetime" class="form-label">Дата окончания купона:</label>
+                                    <input class="form-control" type="date" value="" id="end_datetime" name="end_datetime">
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <hr>
+                        <div class="row">
+                            <div class="col-sm">
+                                <div class="mb-4">
+                                    <button class="btn btn-outline-primary waves-effect waves-light">
+                                        Сохранить
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+
+    <script src="/assets/admin/libs/ckeditor/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace( 'body' );
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#title').bind('change keyup input click', function(){
+                $('#alias').val(urlLit($('#title').val(),0))
+            });
+        });
+    </script>
+{% endblock %}

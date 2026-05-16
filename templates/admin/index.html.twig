@@ -1,0 +1,296 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block title %}Control Panel{% endblock %}
+
+{% block page %}
+
+
+    <!-- start page title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="javascript: void(0);">Панель управления</a>
+                        </li>
+                        <li class="breadcrumb-item active">Dashboard</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- end page title -->
+
+    <div class="row">
+        <div class="col-xl-2 col-md-2">
+            <!-- card -->
+            <div class="card card-h-100">
+                <!-- card body -->
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <span class="text-muted mb-2 lh-1 d-block text-truncate">Новых заказов за {{ ("now"|date("M Y")) }}</span>
+                        <h4 class="mb-2">
+                            <span class="counter-value" data-target="{{ ordersCount[1] }}">{{ ordersCount[1] }}</span>
+                        </h4>
+                    </div>
+{#                    <div class="text-nowrap">#}
+{#                        <span class="badge font-size-13 bg-soft-success text-success">+7 (4%)</span>#}
+{#                        <span class="ms-1 text-muted">м\м в сравнении с {{ "now"|date_modify("-1 month")|date("M Y") }}</span>#}
+{#                    </div>#}
+                </div><!-- end card body -->
+            </div><!-- end card -->
+        </div><!-- end col -->
+
+        <div class="col-xl-2 col-md-2">
+            <!-- card -->
+            <div class="card card-h-100">
+                <!-- card body -->
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <span class="text-muted mb-2 lh-1 d-block text-truncate">Заказов в работе</span>
+                        <h4 class="mb-2">
+                            <span class="counter-value" data-target="{{ ordersCount[2] }}">{{ ordersCount[2] }}</span>
+                        </h4>
+                    </div>
+{#                    <div class="text-nowrap">#}
+{#                        <span class="badge font-size-13 bg-soft-success text-success">5</span>#}
+{#                        <span class="ms-1 text-muted">выполнено в текущем месяце</span>#}
+{#                    </div>#}
+                </div><!-- end card body -->
+            </div><!-- end card -->
+        </div><!-- end col -->
+
+
+    </div><!-- end row-->
+
+    <div class="row">
+
+        <!-- end col -->
+        <div class="col-xxl-6 col-xl-6 col-sm-6">
+            <!-- card -->
+            <div class="card ">
+                <!-- card body -->
+                <div class="card-body">
+                    <div class="d-flex flex-wrap align-items-center mb-4">
+                        <h5 class="card-title me-2">Сумма заказов по месяцам</h5>
+                        <div class="ms-auto">
+
+
+                            <label>
+                                <select class="form-select form-select-sm" id="btn_select_year_chart1">
+                                    {% for year in orderYears %}
+                                        <option value="{{ year }}"{% if loop.last %} selected{% endif %}>{{ year }}</option>
+                                    {% endfor %}
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="row align-items-center">
+                        <div class="col-sm">
+                            <div>
+                                <canvas id="myChart"></canvas>
+                                <progress id="animationProgress" max="1" value="0" style="width: 100%"></progress>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!-- end col -->
+
+            {#                    <div class="col-xl-4"> #}
+            {#                        #}
+            {#                    </div> #}
+            <!-- end col -->
+            <!-- end row -->
+        </div>
+        <div class="col-xl-4 col-sm-6">
+            <div class="card text-center">
+                <div class="card-header">
+                    Общая информация
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Доход за текущий месяц
+                            <span class="badge badge-primary badge-pill  {% if amountOfCompletedOrdersPerMonth['now'|date('m')] is defined %}bg-soft-success{% else %}bg-soft-secondary{% endif %} text-dark font-size-13">
+                                 {% if amountOfCompletedOrdersPerMonth['now'|date('m')] is defined %}
+                                        {{ amountOfCompletedOrdersPerMonth['now'|date('m')] }}
+                                 {% else %}
+                                     0
+                                 {% endif %}
+                                руб
+                            </span>
+                        </li>
+
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Кол-во товаров, всего
+                            <span class="badge badge-primary badge-pill bg-soft-secondary text-dark font-size-13">{{ productCounters.productAmount }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Кол-во товаров со скидкой
+                            <span class="badge badge-primary badge-pill bg-soft-secondary text-dark font-size-13">{{ productCounters.productDiscount }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Кол-во товаров со скидкой, доступных к покупке
+                            <span class="badge badge-primary badge-pill bg-soft-secondary text-dark font-size-13">{{ productCounters.numDiscountProductsAvailableForPurchase }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Активных товаров
+                            <span class="badge badge-primary badge-pill bg-soft-secondary text-dark font-size-13">{{ productCounters.productActive }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Доступных к покупке товаров
+                            <span class="badge badge-primary badge-pill bg-soft-secondary text-dark font-size-13">{{ productCounters.numProductsAvailableForPurchase }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Всего тегов
+                            <span class="badge badge-primary badge-pill bg-soft-secondary text-dark font-size-13">{{ numTags }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Активных тегов
+                            <span class="badge badge-primary badge-pill bg-soft-secondary text-dark font-size-13">{{ numTagIsActive }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Всего записей в блоге
+                            <span class="badge badge-primary badge-pill bg-soft-secondary text-dark font-size-13">{{ numTotalPostsInBlog }}</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+    </div> <!-- end row-->
+
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+
+    <script src="{{ asset('assets/admin/js/chart.js') }}"></script>
+
+    <script>
+        labels = [
+            'Январь',
+            'Февраль',
+            'Март',
+            'Апрель',
+            'Май',
+            'Июнь',
+            'Июль',
+            'Август',
+            'Сентябрь',
+            'Октябрь',
+            'Ноябрь',
+            'Декабрь',
+        ];
+
+        data = {
+            labels: labels,
+            datasets: [
+                {
+                    label: 'Сумма всех заказов',
+                    backgroundColor: '#2351df',
+                    borderColor: '#2351df',
+                    data: [{% for monthProfit in totalAmoundOrdersPerMonth %} {{ monthProfit }}, {% endfor %}],
+                },
+                {
+                    label: 'Сумма выполненных заказов',
+                    backgroundColor: '#2ab57d',
+                    borderColor: '#2ab57d',
+                    data: [{% for monthProfit in amountOfCompletedOrdersPerMonth %} {{ monthProfit }}, {% endfor %}],
+                },
+                {
+                    label: 'Сумма отмененных заказов',
+                    backgroundColor: '#fd625e',
+                    borderColor: '#fd625e',
+                    data: [{% for monthProfit in amountOfCanceledOrdersPerMonth %} {{ monthProfit }}, {% endfor %}],
+                }
+            ]
+        };
+
+        config = {
+            type: 'bar',
+            data: data,
+            options: {},
+
+        };
+
+        myChart = new Chart(
+            document.getElementById('myChart'),
+            config
+        );
+
+        $("body").on("click", "#btn_select_year_chart1", function (event) {
+            let request = {
+                year: $('#btn_select_year_chart1').val(),
+            }
+
+            console.log(request);
+
+
+            $.ajax({
+                url: '{{ path('admin_dashboard_action_get_orders_sum_by_month') }}',
+                data: JSON.stringify(request),
+                type: 'POST',
+                dataType: 'json',
+                beforeSend: function () {
+                    console.log('beforeSend_btn_select_year_chart1');
+                },
+                success: function (response) {
+                    myChart.config.data.labels = [];
+
+                    const dataMonthProfutByOderTotal = {};
+                    for (const index in response.data.total) {
+                        const monthName = labels[index - 1];
+                        if (index in response.data.total) {
+                            dataMonthProfutByOderTotal[monthName] = response.data.total[index];
+                        } else {
+                            dataMonthProfutByOderTotal[monthName] = 0;
+                        }
+                    }
+
+                    const dataMonthProfutByOderCancel = {};
+                    for (const index in response.data.cancel) {
+                        const monthName = labels[index - 1];
+                        if (index in response.data.cancel) {
+                            dataMonthProfutByOderCancel[monthName] = response.data.cancel[index];
+                        } else {
+                            dataMonthProfutByOderCancel[monthName] = 0;
+                        }
+                    }
+
+                    const dataMonthProfutByOderDone = {};
+                    for (const index in response.data.done) {
+                        const monthName = labels[index - 1];
+                        if (index in response.data.done) {
+                            dataMonthProfutByOderDone[monthName] = response.data.done[index];
+                        } else {
+                            dataMonthProfutByOderDone[monthName] = 0;
+                        }
+                    }
+
+
+                    myChart.config.data.datasets[0].data = dataMonthProfutByOderTotal
+                    myChart.config.data.datasets[1].data = dataMonthProfutByOderCancel
+                    myChart.config.data.datasets[2].data = dataMonthProfutByOderDone
+
+                    myChart.update();
+
+
+                    $('#save_user_data_btn_loader').hide();
+                }
+            });
+
+
+        })
+    </script>
+{% endblock %}

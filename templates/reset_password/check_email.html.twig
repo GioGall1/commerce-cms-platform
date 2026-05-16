@@ -1,0 +1,40 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Password Reset Email Sent{% endblock %}
+
+
+{% block page %}
+    <div class="breadcrumb-area section-space--breadcrumb">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <!--=======  breadcrumb wrapper  =======-->
+                    <div class="breadcrumb-wrapper">
+                        <h4 class="page-title">Восстановление пароля</h4>
+                        <ul class="breadcrumb-list">
+                            <li><a href="{{ path('site_page_index') }}">Главная страница</a></li>
+                            <li class="active">Восстановление пароля</li>
+                        </ul>
+                    </div>
+                    <!--=======  End of breadcrumb wrapper  =======-->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="holder mb-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-6">
+
+                    <p>
+                        На указанный вами адрес электронной почты отправлена ссылка для восстановления пароля.
+                        Срок действия ссылки {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.
+                    </p>
+                    <p>Если вы не получили письмо, проверьте папку спам или <a class="link-info" href="{{ path('app_forgot_password_request') }}">попробуйте снова</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

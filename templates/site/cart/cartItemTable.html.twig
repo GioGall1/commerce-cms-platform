@@ -1,0 +1,85 @@
+{% if cartItems|length > 0 %}
+    <div class="cart-table">
+        <div class="cart-table-prd cart-table-prd--head py-1 d-none d-md-flex">
+            <div class="cart-table-prd-image text-center">
+                Фото
+            </div>
+            <div class="cart-table-prd-content-wrap">
+                <div class="cart-table-prd-info">Название</div>
+                <div class="cart-table-prd-qty">Кол-во</div>
+                <div class="cart-table-prd-price">Цена</div>
+                <div class="cart-table-prd-action"></div>
+            </div>
+        </div>
+
+        {% for cartItem in cartItems %}
+            <div class="cart-table-prd cart-item-block{{ cartItem.getProduct.getId }}" >
+                <input type="hidden" value="{{ cartItem.getId }}" id="cartItemId">
+                <div class="cart-table-prd-image">
+                    {% if  cartItem.getProduct.getProductImages|length > 0 %}
+                        <a href="/product/{{ cartItem.getProduct.getAlias }}" class="prd-img">
+                            <img class="fade-up lazyloaded"
+                                 src="{{ cartItem.getProduct.getProductImages.first.getName }}"
+                                 data-src="{{ cartItem.getProduct.getProductImages.first.getName }}" alt="{{ cartItem.getProduct.getName }}">
+                        </a>
+                    {% endif %}
+                </div>
+                <div class="cart-table-prd-content-wrap">
+                    <div class="cart-table-prd-info">
+                        <div class="cart-items__product-code">
+                            {{ cartItem.getProduct.getSku|default('-') }}
+                        </div>
+
+                        <h2 class="cart-table-prd-name">
+
+                            <a href="/product/{{ cartItem.getProduct.getAlias }}">
+                                {{ cartItem.getProduct.getName }}
+                            </a>
+                        </h2>
+                    </div>
+                    {% if cartItem.isGift == false %}
+
+
+                    <div class="cart-table-prd-qty">
+                        <div class="qty qty-changer">
+                            <button class="decrease js-qty-button" data-product-id="{{ cartItem.getProduct.getId }}"></button>
+                            <input type="text" class="qty-input" disabled value="{{ cartItem.getQuantity }}" data-min="1" data-max="100">
+                            <button class="increase js-qty-button" data-product-id="{{ cartItem.getProduct.getId }}"></button>
+                        </div>
+                        <br>
+                        <div class="cart-table-prd-price">
+                            {% if cartItem.getProduct.getDiscountedPrice > 0 %}
+                                <div class="price-old">{{ cartItem.getProduct.getPrice|number_format(0, '.', ',') }} ₽ /шт</div>
+                            {% endif %}
+                        </div>
+                            <div class="cart-items__item-price">
+                                {{ cartItem.getProduct.getCurrentPrice|number_format(0, '.', ',') }} ₽ /шт.<br>
+
+                            </div>
+                    </div>
+                    <div class="cart-table-prd-price-total total-item-current-price{{ cartItem.getProduct.getId }}">
+                        {{ (cartItem.getProduct.getCurrentPrice * cartItem.getQuantity)|number_format(0, '.', ',') }}  ₽
+                    </div>
+                        {% else %}
+                        Подарок!
+                    {% endif %}
+                </div>
+                <div class="cart-table-prd-action">
+                    <a href="#" class="cart-table-prd-remove cart-remove-product"
+                       id="cart-remove-product"
+                       data-product-id="{{ cartItem.getProduct.getId }}"
+                       data-tooltip="Remove Product">
+                        <i class="icon-recycle"></i>
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
+
+    </div>
+
+
+
+
+{% else %}
+    <p class="text-center">Ваша корзина пуста. Используйте меню для навигации, чтобы <a href="/products">перейти в каталог</a> и выбрать интересующие Вас товары.</p>
+{% endif %}

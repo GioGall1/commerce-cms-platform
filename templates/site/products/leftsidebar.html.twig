@@ -1,0 +1,128 @@
+<div class="col-lg-4 aside aside--left filter-col filter-mobile-col filter-col--sticky js-filter-col filter-col--opened-desktop filter-col--init"
+     data-grid-tab-content="" >
+    <div class="filter-col-content filter-mobile-content">
+        <input type="hidden" value="{{ currentPage|default(1) }}" name="currentPage" id="currentPage">
+        <input type="hidden" value="{{ nextPage|default(1) }}" name="nextPage" id="nextPage">
+
+
+        <div class="sidebar-block d-filter-mobile">
+            <h3 class="mb-1">Сортировать по</h3>
+            <div class="select-wrapper select-wrapper-xs">
+                <select class="form-control">
+                    <option value="featured">Рекомендуемые</option>
+                    <option value="price">Цена (по возрастанию)</option>
+                    <option value="price">Цена (по убыванию)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="sidebar-block filter-group-block open">
+            <div class="sidebar-block_title">
+                <span>Категории</span>
+                <span class="toggle-arrow"></span>
+            </div>
+            <div class="sidebar-block_content">
+                <ul class="color-list" id="filter_categories">
+                    {% for category in categories %}
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   name="category"
+                                   value="{{ category.getId }}"
+                                   id="category{{ category.getId }}"
+                                {% if currentCategory is defined and currentCategory.getId == category.getId %}
+                                    checked
+                                {% endif %}
+
+                                    {% if category.getId in filter_params.categoryIds %}
+                                        checked
+                                    {% endif %}
+                            >
+                            <label class="form-check-label" for="category{{ category.getId }}">
+                                {{ category.getName }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% if tags is defined %}
+        <div class="sidebar-block filter-group-block open">
+            <div class="sidebar-block_title">
+                <span>Теги</span>
+                <span class="toggle-arrow"></span>
+            </div>
+            <div class="sidebar-block_content">
+                <ul class="color-list two-column" id="filter_tags">
+                    {% for tag in tags %}
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   name="tag"
+                                   value="{{ tag.getId }}"
+                                   id="{{ tag.getAlias }}"
+                                    {% if currentTag is defined and currentTag.getId == tag.getId %}
+                                        checked
+                                    {% endif %}
+                                    {% if tag.getId in filter_params.tagIds %}
+                                        checked
+                                    {% endif %}
+                            >
+                            <label class="form-check-label" for="{{ tag.getAlias }}">
+                                {{ tag.getName }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+        <div class="sidebar-block filter-group-block open">
+            <div class="sidebar-block_title">
+                <span>Бренды</span>
+                <span class="toggle-arrow"></span>
+            </div>
+            <div class="sidebar-block_content">
+                <ul class="color-list" id="filter_brands">
+                    {% for brand in brands %}
+                        <div class="form-check">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   name="brand"
+                                   value="{{ brand.getId }}"
+                                   id="brand{{ brand.getId }}"
+                                    {% if currentBrand is defined and currentBrand.getId == brand.getId %}
+                                        checked
+                                    {% endif %}
+                                    {% if brand.getId in filter_params.brandIds %}
+                                        checked
+                                    {% endif %}
+                            >
+                            <label class="form-check-label" for="brand{{ brand.getId }}">
+                                {{ brand.getName }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="filter-toggle js-filter-toggle" style="">
+    <div class="loader-horizontal js-loader-horizontal">
+        <div class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+        </div>
+    </div>
+    <span class="filter-toggle-icons js-filter-btn">
+        <i class="icon-filter"></i>
+        <i class="icon-filter-close"></i>
+    </span>
+    <span class="filter-toggle-text">
+        <a href="#" class="filter-btn-open js-filter-btn">Фильтр товаров</a>
+        <a href="#" class="filter-btn-apply js-filter-btn">Применить</a>
+        <a href="#" class="filter-btn-close js-filter-btn">Очистить</a>
+
+    </span>
+    </div>
+

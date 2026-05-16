@@ -1,0 +1,28 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+    <!-- start ticker title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <div class="row">
+                    <h4 class="mb-sm-0 font-size-18">Настройки</h4>
+                </div>
+                <div class="row">
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item">
+                                <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                            </li>
+                            <li class="breadcrumb-item active">Настройки</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end ticker title -->
+{% endblock %}

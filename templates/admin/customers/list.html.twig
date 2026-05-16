@@ -1,0 +1,393 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+    <!-- start page title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <div class="row">
+                    <h4 class="mb-sm-0 font-size-18">Покупатели</h4>
+                </div>
+                <div class="row">
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item">
+                                <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                            </li>
+                            <li class="breadcrumb-item active">Покупатели</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end page title -->
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-sm">
+                            <div class="mb-4  d-inline">
+                                <a href="#" class="send-ajax btn btn-outline-primary waves-effect waves-light">
+                                    <i class="bx bx-plus me-1"></i> Добавить нового покупателя
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end row -->
+                    <div class="row">
+                        <div class="table-responsive">
+                            <table class="table align-middle datatable dt-responsive table-check nowrap dataTable no-footer">
+                                <thead>
+                                <tr class="bg-transparent" role="row">
+                                    <th>
+                                        <div class="form-check font-size-16">
+                                            <input type="checkbox" name="check" class="form-check-input" id="checkAll">
+                                            <label class="form-check-label" for="checkAll"></label>
+                                        </div>
+                                    </th>
+                                    <th>ID</th>
+                                    <th>Пользователь</th>
+                                    <th>Дата создания</th>
+                                    <th>Дата обновления</th>
+                                    <th aria-label="Действия">
+                                        Действия
+                                    </th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for user in users %}
+                                    <tr class="{{ cycle(['even', 'odd'], loop.index0) }}" id="id{{ user.getId }}">
+                                        <td>
+                                            <div class="form-check font-size-16">
+                                                <label>
+                                                    <input type="checkbox" class="form-check-input">
+                                                </label>
+                                                <label class="form-check-label"></label>
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <a href="javascript: void(0);" class="text-dark fw-medium">
+                                                #{{ user.getId }}
+                                            </a>
+                                        </td>
+                                        <td>
+                                            {{ user.getFio }}<br>
+                                            <code class="highlighter-rouge">{{ user.getEmail }}</code>
+                                        </td>
+
+
+                                        <td>{{ user.getCreatedAt|date('Y-m-d') }}</td>
+                                        <td>{{ user.getUpdatedAt|date('Y-m-d') }}</td>
+
+                                        <td>
+
+                                            <a class="send-ajax btn btn-outline-secondary btn-sm edit"
+                                               href="{{ path('admin_customers_edit', {'customerId': user.getId}) }}"
+                                               title="Редактировать">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </a>
+
+                                            <a class="btn btn-outline-danger btn-sm edit"
+                                               href="{{ path('admin_customers_remove', {'customerId': user.getId}) }}"
+                                               title="Удалить"
+                                               data-bs-toggle="modal"
+                                               data-href="{{ path('admin_customers_remove', {'customerId': user.getId}) }}"
+                                               data-id="{{ user.getId }}"
+                                               data-bs-target="#modalRemove"
+                                            >
+                                                <i class="fas fa-trash"></i>
+                                            </a>
+                                        </td>
+
+                                    </tr>
+                                {% endfor %}
+
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- end table responsive -->
+                    </div>
+                </div>
+                <!-- end card body -->
+            </div>
+            <!-- end card -->
+        </div>
+        <!-- end col -->
+    </div>
+    <!-- end row -->
+
+    <!-- Static Backdrop Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel"
+         style="display: none;" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">Modal title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>I will not close if you click outside me. Don't even try to press escape key.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Understood</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{ include('/admin/common/_modal_remove.html.twig') }}
+{% endblock %}
+
+{% block css %}
+    {{ parent() }}
+
+    <link href="https://cdn.datatables.net/v/bs5/jszip-2.5.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/b-print-2.3.6/r-2.4.1/sc-2.1.1/datatables.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/responsive/2.4.1/css/responsive.dataTables.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/styles/choices.min.css" rel="stylesheet">
+{% endblock %}
+
+
+{% block js %}
+    {{ parent() }}
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="{{ asset('/assets/admin/js/datatables.min.js') }}"></script>
+    <script src="{{ asset('assets/admin/js/choices.min.js') }}"></script>
+
+
+    <script>
+        /**
+         * Show Datatable Products
+         *
+         * @type {*|jQuery}
+         */
+        table = $(".datatable").DataTable(
+            {
+                rowId: function (data) {
+                    return 'id' + data.id;
+                },
+                dom:'<"html5buttons"B>Tfgitpr',
+                responsive: false,
+                serverSide: true,
+                select: true,
+                searching: true,
+                processing: true,
+                ordering: false,
+                deferRender: true,
+                lengthMenu: [12],
+                pageLength: false,
+                buttons: [
+                    {
+                        text: 'PDF',
+                        action: function (e, dt, node, config) {
+                            let exportAll = $('#exportAll');
+                            exportAll.val('1');
+                            let myTable = this;
+                            myTable.ajax.reload(function (json) {
+                                $('.buttons-pdf').click();
+                            });
+                            exportAll.val('0');
+                            myTable.ajax.reload();
+                        }
+                    },
+                    {
+                        text: 'XLS',
+                        action: function (e, dt, node, config) {
+                            let exportAll = $('#exportAll');
+                            exportAll.val('1');
+                            let myTable = this;
+                            myTable.ajax.reload(function (json) {
+                                $('.buttons-excel').click();
+                            });
+                            exportAll.val('0');
+                            myTable.ajax.reload();
+                        }
+                    },
+                    {
+                        text: 'CSV',
+                        action: function (e, dt, node, config) {
+                            let exportAll = $('#exportAll');
+                            exportAll.val('1');
+                            let myTable = this;
+                            myTable.ajax.reload(function (json) {
+                                $('.buttons-csv').click();
+                            });
+                            exportAll.val('0');
+                            myTable.ajax.reload();
+                        }
+                    },
+                    {
+                        text: '<i class="fas fa-print"></i>',
+                        action: function (e, dt, node, config) {
+                            let exportAll = $('#exportAll');
+                            exportAll.val('1');
+                            let myTable = this;
+                            myTable.ajax.reload(function (json) {
+                                $('.buttons-print').click();
+                            });
+                            exportAll.val('0');
+                            myTable.ajax.reload();
+                        }
+                    },
+                    'pdf', 'csv', 'excel', 'print'
+                ],
+                ajax: {
+                    url: '{{ path('admin_customers_ajax') }}',
+                    data: function (d) {
+                        d.searchValue = $('.dataTables_filter').find('input[type=search]').val();
+                        //  d.tags =  $('#choices-multiple-remove-button').val() ?? [];
+                        d.exportAll = $('#exportAll').val();
+                    },
+                },
+                // columnDefs: [
+                //     { "width": "120px", "targets": 3 }
+                // ],
+                columnDefs: [{
+                    "defaultContent": "-",
+                    "targets": "_all"
+                }],
+                columns: [
+                    {
+                        data: 'test',
+                        width: '20px',
+                        render: function (data, type, row, meta) {
+                            if (type === 'display') {
+                                return `<div class="form-check font-size-16">
+                                                        <input type="checkbox" class="datatable_select_checkbox form-check-input">
+                                                        <label class="form-check-label"></label>
+                                                    </div>`;
+                            }
+                            return data;
+                        },
+                    },
+                    {
+                        data: 'id',
+                        width: '30px',
+                    },
+                    {
+                        data: 'fio',
+                        render: function (data, type, row, meta) {
+                            if (type === 'display') {
+
+
+                                return row.fio + `<br>
+                                <code class="highlighter-rouge">` + row.email + `</code>`;
+                            }
+
+                            return data;
+                        },
+                    },
+                    {
+                        data: 'createdAt',
+                        render: function (createdAt, type, row, meta) {
+                            if (type === 'display') {
+                                return createdAt;
+                            }
+
+                            return createdAt;
+                        },
+                    },
+                    {
+                        data: 'updatedAt',
+                        render: function (updatedAt, type, row, meta) {
+                            console.log(meta);
+
+                            if (type === 'display') {
+                                return updatedAt;
+                            }
+
+                            return updatedAt;
+                        },
+                    },
+                    {
+                        data: 'action',
+                        render: function (data, type, row, meta) {
+                            if (type === 'display') {
+                                return `
+                                     <a class="send-ajax btn btn-outline-secondary btn-sm edit"
+                                                       href="#/admin/shop/customer/edit/` + row.id + `"
+                                                       title="Редактировать"
+                                                    >
+                                                        <i class="fas fa-pencil-alt"></i>
+                                                    </a>
+
+                                                    <a class="btn btn-outline-danger btn-sm edit"
+                                                       href="#"
+                                                       title="Удалить"
+                                                       data-name="` + row.name + `"
+                                                       data-bs-toggle="modal"
+                                                       data-href="/admin/shop/customer/remove/` + row.id + `"
+                                                       data-id="` + row.id + `"
+                                                       data-bs-target="#modalRemove"
+                                                    >
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                    `;
+                            }
+
+                            return data;
+                        },
+                    },
+                ],
+            }
+        )
+        $('a.toggle-vis').on('click', function (e) {
+            e.preventDefault();
+
+            // Get the column API object
+            let column = table.column($(this).attr('data-column'));
+
+            // Toggle the visibility
+            column.visible(!column.visible());
+        });
+
+
+        exampleModal = document.getElementById('modalRemove')
+        exampleModal.addEventListener('show.bs.modal', function (event) {
+            let button = event.relatedTarget
+            let name = button.getAttribute('data-name')
+            let href = button.getAttribute('data-href')
+            let id = button.getAttribute('data-id')
+
+            let modalTitle = exampleModal.querySelector('.modal-title')
+            let modalBodyInput = exampleModal.querySelector('.modal-body')
+            let modalAgreeButton = exampleModal.querySelector('#modal-agree-remove-button')
+            modalAgreeButton.setAttribute('data-href', href)
+            modalAgreeButton.setAttribute('data-id', id)
+            modalAgreeButton.setAttribute('disabled', 'disabled')
+
+
+            modalTitle.textContent = 'Подтверждение удаления'
+            $(modalBodyInput).html('Вы уверены, что хотите удалить пользователя <code class="highlighter-rouge">' + name + '</code> ?');
+        })
+
+        /**
+         * Удаление товара
+         */
+        $(document).on("click", "#modal-agree-remove-button", function () {
+            let href = this.getAttribute('data-href');
+            let id = this.getAttribute('data-id');
+            $.ajax({
+                url: href,
+                success: function (response) {
+                    if (response.status) {
+                        alertify.success('<i class="mdi mdi-check-all "></i>  Пользователь успешно удалён');
+                        $('#id' + id).remove();
+                    } else {
+                        alertify.error('<i class="mdi mdi-close-outline"></i>  Ошибка при удалении пользователя!');
+                    }
+                    $('#modalRemove').modal('toggle');
+                }
+            });
+        });
+    </script>
+{% endblock %}

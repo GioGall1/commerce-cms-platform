@@ -1,0 +1,9 @@
+<h1>Восстановление пароля в Demo Store</h1>
+
+<p>Если вы хотите сбросить свой пароль, перейдите по следующей ссылке:</p>
+
+<a href="{{ url('app_reset_password', {token: resetToken.token}) }}">{{ url('app_reset_password', {token: resetToken.token}) }}</a>
+
+<p>Ссылка будет активна в течении {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.</p>
+
+<p>Если это не вы запрашивали восстановление пароля, проигнорируйте письмо и проверьте сохранность ваших данных</p>

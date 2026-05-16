@@ -1,0 +1,370 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+    <!-- start page title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <div class="row">
+                    <h4 class="mb-sm-0 font-size-18">Категории товаров</h4>
+                </div>
+                <div class="row">
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item">
+                                <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                            </li>
+                            <li class="breadcrumb-item active">Категории</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- end page title -->
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm">
+                            <div class="mb-4">
+                                <a href="{{ path('admin_shop_categories_add') }}"
+                                   class="send-ajax btn btn-outline-primary waves-effect waves-light">
+                                    <i class="bx bx-plus me-1"></i> Добавить категорию
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end row -->
+                    <div class="row">
+                        <div class="table-responsive">
+                            <table id="datatable" class="table align-middle datatable dt-responsive table-check nowrap dataTable no-footer" width="100%">
+                                <thead>
+                                <tr class="bg-transparent" role="row">
+                                    <th>
+                                        <div class="form-check font-size-16">
+                                            <input type="checkbox" name="check" class="form-check-input" id="checkAll">
+                                            <label class="form-check-label" for="checkAll"></label>
+                                        </div>
+                                    </th>
+                                    <th>ID</th>
+                                    <th>Название</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- end table responsive -->
+                </div>
+                <!-- end card body -->
+            </div>
+            <!-- end card -->
+        </div>
+        <!-- end col -->
+    </div>
+    <!-- end row -->
+    {{ include('/admin/common/_modal_remove.html.twig') }}
+{% endblock %}
+
+
+
+{% block js %}
+    {{ parent() }}
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="{{ asset('/assets/admin/js/datatables.min.js') }}"></script>
+
+    <script>
+        /**
+         * Таблица категорий
+         *
+         * @type {*|jQuery}
+         */
+        if ($("#DataTables_Table_0_wrapper").length > 0) {
+            table.DataTable().destroy()
+        }
+        if ($("#DataTables_Table_0_wrapper").length === 0) {
+
+            table = $("#datatable").DataTable(
+                {
+                    rowId: function(data) {
+                        return 'id'+data.id;
+                    },
+                    dom:'<"html5buttons"B>Tfgitpr',
+                    responsive: true,
+                    serverSide: true,
+                    select: true,
+                    searching: true,
+                    processing: true,
+                    ordering:  false,
+                    deferRender: true,
+                    lengthMenu: [12],
+                    pageLength: false,
+                    ajax: {
+                        url: '{{ path('admin_shop_categories_ajax') }}',
+                        data: function (d) {
+                            console.log('dt ajax');
+                            d.searchValue = $('.dataTables_filter').find('input[type=search]').val();
+                            //  d.tags =  $('#choices-multiple-remove-button').val() ?? [];
+                            d.exportAll =  $('#exportAll').val();
+                        },
+                    },
+                    columnDefs: [{
+                        "defaultContent": "-",
+                        "targets": "_all"
+                    }],
+                    buttons: [
+                        {
+                            text: 'PDF',
+                            action: function ( e, dt, node, config ) {
+                                let exportAll = $('#exportAll');
+                                exportAll.val('1');
+                                let myTable = this;
+                                myTable.ajax.reload( function ( json ) {
+                                    $('.buttons-pdf').click();
+                                });
+                                exportAll.val('0');
+                                myTable.ajax.reload();
+                            }
+                        },
+                        {
+                            text: 'XLS',
+                            action: function ( e, dt, node, config ) {
+                                let exportAll = $('#exportAll');
+                                exportAll.val('1');
+                                let myTable = this;
+                                myTable.ajax.reload( function ( json ) {
+                                    $('.buttons-excel').click();
+                                });
+                                exportAll.val('0');
+                                myTable.ajax.reload();
+                            }
+                        },
+                        {
+                            text: 'CSV',
+                            action: function ( e, dt, node, config ) {
+                                let exportAll = $('#exportAll');
+                                exportAll.val('1');
+                                let myTable = this;
+                                myTable.ajax.reload( function ( json ) {
+                                    $('.buttons-csv').click();
+                                });
+                                exportAll.val('0');
+                                myTable.ajax.reload();
+                            }
+                        },
+                        {
+                            text: '<i class="fas fa-print"></i>',
+                            action: function ( e, dt, node, config ) {
+                                let exportAll = $('#exportAll');
+                                exportAll.val('1');
+                                let myTable = this;
+                                myTable.ajax.reload( function ( json ) {
+                                    $('.buttons-print').click();
+                                });
+                                exportAll.val('0');
+                                myTable.ajax.reload();
+                            }
+                        },
+                        'pdf', 'csv','excel', 'print'
+                    ],
+                    columns: [
+                        {
+                            data: 'test',
+                            width: '20px',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                    return `<div class="form-check font-size-16">
+                                                        <input type="checkbox" class="datatable_select_checkbox form-check-input">
+                                                        <label class="form-check-label"></label>
+                                                    </div>`;
+                                }
+                                return data;
+                            },
+                        },
+                        {
+                            data: 'id',
+                            width: '30px',
+                        },
+                        {
+                            data: 'name',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                    console.log('display'+ row.id);
+                                    let htmlTags = '';
+
+                                    // row.tags.forEach(function(tag) {
+                                    //     htmlTags += '<a class="badge bg-light text-dark m-1 product_filter_select_tag" data-tag-id="'+tag['id']+'" data-tag-name="'+tag['name']+'">'+tag['name']+'</a>';
+                                    // });
+
+
+                                    return '<div class="datatable_brand_name">'+ row.name +'</div><br>'+htmlTags;
+                                }
+
+                                return data;
+                            },
+                        },
+                        {
+                            data: 'isPublished',
+                            render: function (isPublished, type, row, meta) {
+                                if (type === 'display') {
+                                    let checked = '';
+                                    if (isPublished) {
+                                        checked = 'checked';
+                                    }
+
+                                    return `<div class="form-check form-switch form-switch-lg mb-3" dir="ltr">
+                                                        <label for="status_category_id_` + row.id + `"></label>
+                                                        <input type="checkbox" class="isActiveCheckbox form-check-input" data-category-id="` + row.id + `"
+                                                         id="status_category_id_` + row.id + `" name="isPiblished" ` + checked + `>
+                                                    </div>`;
+                                }
+
+                                return isPublished;
+                            },
+                        },
+                        {
+                            data: 'action',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                    return `
+                                     <a class="send-ajax btn btn-outline-secondary btn-sm edit"
+                                                       href="/admin/shop/categories/edit/`+row.id+`"
+                                                       title="Редактировать"
+                                                    >
+                                                        <i class="fas fa-pencil-alt"></i>
+                                                    </a>
+
+                                                    <a class="btn btn-outline-secondary btn-sm edit"
+                                                       href="/category/`+row.alias+`"
+                                                       title="Открыть на сайте"
+                                                       target="_blank"
+                                                    >
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+
+                                                    <a class="btn btn-outline-danger btn-sm edit"
+                                                       href="#"
+                                                       title="Удалить"
+                                                       data-categoryName="`+row.name+`"
+                                                       data-bs-toggle="modal"
+                                                       data-href="/admin/shop/category/remove/`+row.id+`"
+                                                       data-id="`+row.id+`"
+                                                       data-bs-target="#modalRemove"
+                                                    >
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                    `;
+                                }
+
+                                return data;
+                            },
+                        },
+                    ],
+                }
+            )
+        }
+
+        exampleModal = document.getElementById('modalRemove')
+        exampleModal.addEventListener('show.bs.modal', function (event) {
+            let button = event.relatedTarget
+            let categoryName = button.getAttribute('data-categoryName')
+            let href = button.getAttribute('data-href')
+            let id = button.getAttribute('data-id')
+
+            let modalTitle = exampleModal.querySelector('.modal-title')
+            let modalBodyInput = exampleModal.querySelector('.modal-body')
+            let modalAgreeButton = exampleModal.querySelector('#modal-agree-remove-button')
+            modalAgreeButton.setAttribute('data-href', href)
+            modalAgreeButton.setAttribute('data-id', id)
+
+
+            modalTitle.textContent = 'Подтверждение удаления'
+            $(modalBodyInput).html('Вы уверены, что хотите удалить категорию <code class="highlighter-rouge">' + categoryName + '</code>');
+        })
+
+        $(document).on("click", "#modal-agree-remove-button", function () {
+            let href =  this.getAttribute('data-href');
+            let id =  this.getAttribute('data-id');
+            $.ajax({
+                url: href,
+                success: function (response) {
+                    alertify.set('notifier','position', 'top-right');
+                    if(response.status) {
+                        alertify.success('<i class="mdi mdi-check-all "></i> Категория успешно удалена!');
+                        $('#id'+id).remove();
+                    } else {
+                        console.log(response);
+                        alertify.error('<i class="mdi mdi-close-outline"></i> Ошибка при удалении категории!');
+                    }
+                    $('#modalRemove').modal('toggle');
+                }
+            });
+        });
+
+
+        /**
+         * Изменение статуса активности категории
+         */
+        $(document).on("click", ".isActiveCheckbox", function () {
+            console.log('change category status');
+
+            let newStatus = $(this).prop('checked');
+            let oldStatus = $(this).prop('checked') !== true;
+            let categoryId = $(this).data('category-id');
+
+            let request = {
+                categoryId: categoryId,
+                newStatus: newStatus,
+                oldStatus: oldStatus,
+            }
+
+            NProgress.start();
+            $.ajax({
+                url: '{{ path('admin_shop_categories_change_status') }}',
+                data: JSON.stringify(request),
+                type: 'POST',
+                dataType: 'json',
+                beforeSend: () => {
+                    $('#id' + categoryId).addClass('row_loading');
+                    $(this).prop("disabled", true);
+                },
+                complete: () => {
+                    $('#id' + categoryId).removeClass('row_loading');
+                    $(this).prop("disabled", false);
+                },
+                success: response => {
+                    if (response.status) {
+                        if (newStatus) {
+                            alertify.success('<i class="mdi mdi-check-all "></i> Категория активирована ');
+                        } else {
+                            alertify.success('<i class="mdi mdi-check-all "></i> Категория деактивирована');
+                        }
+
+                    } else {
+                        alertify.error('<i class="mdi mdi-close-outline"></i> Ошибка при деактивации категории!');
+                        $(this).prop('checked', oldStatus)
+                    }
+                },
+                error: response => {
+                    console.log(response);
+                    $(this).prop('checked', oldStatus)
+                    alertify.error('<i class="mdi mdi-close-outline"></i> Ошибка при деактивации категории!');
+
+                }
+            });
+            NProgress.done();
+        })
+    </script>
+
+{% endblock %}

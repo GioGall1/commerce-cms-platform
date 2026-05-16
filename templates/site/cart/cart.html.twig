@@ -1,0 +1,227 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Hello SiteBaseController!{% endblock %}
+
+{% block page %}
+    <div class="holder breadcrumbs-wrap mt-0">
+        <div class="container">
+            <ul class="breadcrumbs">
+                <li>
+                    <a href="{{ path('site_page_index') }}">Главная</a>
+                </li>
+                <li>
+                    <span>Корзина</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="holder">
+        <div class="container">
+            <div class="page-title text-center">
+                <h1>Ваша корзина покупок</h1>
+            </div>
+            <div class="row">
+                <div class="col-lg-11 col-xl-12">
+                {% include 'site/cart/cartItemTable.html.twig' %}
+
+                    {% if cartItems|length > 0 %}
+                    <div class="row  mt-3 mb-3">
+                        <div class="col-md-12"></div>
+                        <div class="col float-right text-right right d-flex justify-content-between">
+                            <a href="/cart/clear" class="btn  btn-sm btn-small  ">Очистить корзину</a>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if availableGifts|length > 0 %}
+                        <div class="countdown-box-full ">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col-auto"><i class="icon-gift icon--giftAnimate"></i></div>
+                                <div class="col">
+                                    <div class="countdown-txt">
+                                        Поздравляем! Вы можете выбрать любой подарок к заказу из списка:
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row ">
+                                {% for gift in availableGifts %}
+                                <div class="card m-1 gift-item" data-gift-id="{{ gift.getId }}" style="width: 14rem;">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ gift.getName }}</h5>
+                                        <h6 class="card-subtitle mb-1 text-muted">{{ gift.getCategory.getName }}</h6>
+                                        <img class="card-img-top mb-1" src="{{ gift.getProductImages.first.getName }}" alt="Card image cap">
+                                        <button type="button" class="btn btn-sm p-1">Выбрать</button>
+                                    </div>
+                                </div>
+                                {% endfor %}
+
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if cartItems|length > 0 %}
+                    <div class="text-center mt-1">
+                        <a href="{{ path('site_cart_checkout') }}" class="btn btn-outline-success" id="go_order_button">Оформить заказ</a>
+                    </div>
+                    {% endif %}
+<br>
+<br>
+
+
+                </div>
+                <div class="col-lg-7 col-xl-5 mt-3 mt-md-0">
+                    {% if cartItems|length > 0 %}
+                    <div class="card-total">
+                        <div class="row d-flex">
+                            <div class="col card-total-txt">ИТОГО</div>
+                            <div class="col-auto card-total-price text-right">
+                                {% if cartTotalPrice is not null %}
+                                    {{ cartTotalPrice|number_format(0, '.', ',') }} ₽
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row discount-area {% if cart.getCoupon is not defined or cart.getCoupon is null %} d-none {% else %} d-flex{% endif %}">
+                            <div class="col card-total-txt">Скидка по купону</div>
+                            <div class="col-auto text-right card-total-txt" id="totalDiscount">
+                                {% if cart.getCoupon is defined and cart.getCoupon is not null %}
+                                    -{{ cart.getCoupon.getDiscountAmount }} {{ cart.getCoupon.getDiscountSign }}
+                                {% endif %}
+                            </div>
+                        </div>
+
+                            <div class="row discount-area {% if cart.getCoupon is not defined or cart.getCoupon is null %} d-none {% else %} d-flex {% endif %}">
+                                <div class="col card-total-txt">ИТОГО<br> с учетом скидки</div>
+                                <div class="col-auto text-right card-total-txt card-total-price" id="totalCartItemsPriceAfterAllDiscount">
+                                    {% if cart.getCoupon is defined and cart.getCoupon is not null %}
+                                        {{ totalCartItemsPriceAfterAllDiscount|number_format(0, '.', ',') }} ₽
+                                    {% endif %}
+                                </div>
+                            </div>
+
+
+
+                    </div>
+                    <div class="mt-2"></div>
+                    {% endif %}
+                    {% if cartItems|length > 0 %}
+                    <div class="panel-group panel-group--style1 prd-block_accordion" id="productAccordion">
+                        <div class="panel">
+                            <div class="panel-heading active">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" data-parent="#productAccordion" href="#collapse2">Код купона</a>
+                                    <span class="toggle-arrow"><span></span><span></span></span>
+                                </h4>
+                            </div>
+                            <div id="collapse2" class="panel-collapse collapse show">
+                                <div class="panel-body">
+                                    <p> Если у вас есть несколько случайно скомбинированных чисел, введите их тут и цена магическим образом изменится!</p>
+                                    <div class="form-inline mt-2">
+                                        <input type="text"
+                                               class="form-control form-control-sm {% if cart.getCoupon is defined and cart.getCoupon is not null %}is-valid{% endif %}"
+                                               placeholder="Код купона"
+                                               id="coupon"
+                                               value="{% if cart.getCoupon is defined and cart.getCoupon is not null %}{{ cart.getCoupon.getCode }}{% endif %}">
+                                        <div class="invalid-feedback" id="coupon_invalid_feedback">
+                                            Недействительный купон.
+                                        </div>
+                                        <div class="valid-feedback" id="coupon_valid_feedback">
+                                            Купон успешно применён.
+                                        </div>
+                                        <button type="submit" class="btn btn-sm p-1 mt-1" id="coupon_btn">Применить</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+
+    <script>
+        $( "body" ).on( "click", ".gift-item", function() {
+            console.log('Добавляем подарок')
+            const gift_container = $(this);
+            const giftId = $(this).data('gift-id');
+            $.ajax({
+                method: "POST",
+                url: "/cart/addGift/"+giftId,
+                dataType: 'json',
+                data: { giftId: giftId },
+            })
+                .done(function(response) {
+                    const jsonResponse = JSON.parse(response)
+
+                    console.log(jsonResponse.isOk);
+                    if (jsonResponse.isOk) {
+                        gift_container.parent().find(".gift-selected").removeClass('gift-selected');
+                        gift_container.parent().find("button").text("Выбрать");
+
+
+                        gift_container.addClass('gift-selected')
+                        gift_container.find("button").attr('disabled', true)
+                        gift_container.find("button").text("Выбрано");
+                    } else {
+                        console.log('Не удалось выбрать подарок.');
+                    }
+
+                    console.log(jsonResponse);
+                })
+        })
+    </script>
+
+
+<script>
+    $( "body" ).on( "click", "#coupon_btn", function() {
+       const coupon = $('#coupon').val();
+
+       if (coupon === '') {
+           $('#coupon_invalid_feedback').text('Чтобы применить скидку, нужно ввести код купона.');
+           $('#coupon').addClass('is-invalid');
+
+           return;
+       }
+
+        $.ajax({
+            method: "POST",
+            url: "/cart/addCoupon/"+coupon,
+            dataType: 'json',
+            data: { coupon: coupon },
+            beforeSend: function() {
+                $('#coupon').removeClass('is-valid');
+                $('#coupon').removeClass('is-invalid');
+            },
+        })
+            .done(function(response) {
+            const jsonResponse = JSON.parse(response)
+
+            if (jsonResponse.isOk) {
+                $('#coupon').addClass('is-valid');
+                $('#coupon_btn').attr('disabled', true);
+                $('#coupon').attr('disabled', true);
+                calc_cart();
+            } else {
+                $('#coupon_invalid_feedback').text(jsonResponse.message);
+                $('#coupon').addClass('is-invalid');
+                $('.discount-area').addClass('d-none');
+            }
+
+        })
+    })
+    </script>
+
+
+{% endblock %}
+
+

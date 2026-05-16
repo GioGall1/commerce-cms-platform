@@ -1,0 +1,360 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Hello SiteBaseController!{% endblock %}
+
+{% block page %}
+    <div class="holder breadcrumbs-wrap mt-0">
+        <div class="container">
+            <ul class="breadcrumbs">
+                <li>
+                    <a href="{{ path('site_page_index') }}">Главная</a>
+                </li>
+                <li>
+                    <a href="/category/{{ product.getCategory.getAlias }}">{{ product.getCategory.getName }}</a>
+                </li>
+                <li>
+                    <span>{{ product.getBrand.getName }}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="holder">
+        <div class="container js-prd-gallery" id="prdGallery">
+            <div class="row prd-block prd-block-under prd-block--prv-bottom">
+                <div class="col">
+                    <div class="js-prd-d-holder">
+
+                    </div>
+                </div>
+                <div class="col-md-auto prd-block-prevnext-wrap">
+                    <div class="prd-block-prevnext">
+                        <a href="#">
+                            <span class="prd-img">
+                                <img class="lazyload fade-up"
+                                     src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                                     data-src="/assets/site/images/skins/fashion/products/product-07.jpg"
+                                     alt="">
+                                <i class="icon-arrow-left"></i>
+                            </span>
+                        </a>
+                        <a href="#"><span class="prd-img">
+                                <img class="lazyload fade-up"
+                                     src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                                     data-src="/assets/site/images/skins/fashion/products/p981124.jpg"
+                                     alt="">
+                            </span>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="row prd-block prd-block--prv-bottom">
+                <div class="col-md-8 col-lg-8 col-xl-8 aside--sticky js-sticky-collision">
+                    <div class="aside-content">
+
+                        <div class="prd-block_main-image">
+                            <div class="prd-block_main-image-holder">
+                                <div class="product-main-carousel js-product-main-carousel slick-initialized slick-slider"
+                                >
+                                    <div class="slick-list draggable">
+                                        <div class="slick-track">
+                                            <div data-value="Beige" class="slick-slide slick-current slick-active"
+                                                 data-slick-index="0" aria-hidden="false" style="width: 504px;"
+                                                 tabindex="0">
+                                                {% if product.getProductImages[0].getName is defined %}
+                                                    <span class="prd-img">
+                                                    <div>
+                                                        <img src="{{ product.getProductImages[0].getName }}"
+                                                             data-src="{{ product.getProductImages[0].getName }}"
+                                                             class="fade-up elzoom ls-is-cached lazyloaded" alt=""
+                                                             data-zoom-image="{{ product.getProductImages[0].getName }}"
+                                                        >
+                                                    </div>
+                                                </span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% if product.getDiscountedPrice > 0 %}
+                                <div class="prd-block_label-sale-squared justify-content-center align-items-center">
+                                    <span>{{ product.getDiscountPercent }}%</span>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-10 col-lg-10 col-xl-10 mt-1 mt-md-0">
+
+                    <div class="prd-block_info prd-block_info--style1">
+                        <h1>{{ product.getName }}</h1>
+
+                        <div class="prd-block_description prd-block_info_item ">
+                            <div class=" mb-2">
+                                {{ product.getDescription|raw }}
+                            </div>
+                            <div class="row vert-margin-less">
+                                <div class="col-sm">
+                                    <ul class="list-marker">
+                                        <li>Страна производитель: Италия</li>
+                                        <li>Бренд: {{ product.getBrand.getName }}</li>
+                                    </ul>
+                                </div>
+                                <div class="col-sm">
+                                    <ul class="list-marker">
+                                        <li>Тип товара: {{ product.getCategory.getName }}</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="order-0 order-md-100">
+                            <form method="post" action="#">
+                                <div class="prd-block_info-top prd-block_info_item order-0 order-md-2">
+                                    <div class="prd-block_price prd-block_price--style2">
+                                        <div class="prd-block_price--actual">{{ product.getCurrentPrice|number_format(0, '.', ',') }} ₽</div>
+                                        {% if product.getDiscountedPrice > 0 %}
+                                            <div class="prd-block_price-old-wrap">
+                                                <span class="prd-block_price--old">{{ product.getPrice|number_format(0, '.', ',') }} ₽</span>
+                                                <span class="prd-block_price--text">
+                                                Экономия: {{ product.getPrice - product.getCurrentPrice }} ₽
+                                                ({{ product.getDiscountPercent }}%)</span>
+                                                {% if product.getAvailableInStock > 0 %}
+                                                    <span class="prd-block_stock--text">
+                                                        {% if product.getAvailableInStock > 20 %}
+                                                            Наличие на складе: много
+                                                        {% elseif product.getAvailableInStock > 10 %}
+                                                            Наличие на складе: нормально
+                                                        {% elseif product.getAvailableInStock < 10%}
+                                                            Наличие на складе: мало! Осталось всего {{ product.getAvailableInStock }} шт.
+                                                        {% endif %}
+                                                    </span>
+                                                {% endif %}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="prd-block_actions prd-block_actions--wishlist">
+                                    <div class="prd-block_qty">
+                                        <div class="qty qty-changer">
+                                            <button class="decrease js-qty-button"></button>
+                                            <input type="number"
+                                                   class="qty-input"
+                                                   name="quantity"
+                                                   value="1"
+                                                   data-min="1" data-max="100" id="quantity"
+                                            >
+                                            <button class="increase js-qty-button"></button>
+                                        </div>
+                                    </div>
+                                    <div class="btn-wrap">
+                                        <button class="btn btn--add-to-cart js-trigger-addtocart js-prd-addtocart"
+                                                data-price="{{ product.getCurrentPrice }}"
+                                                data-product-id="{{ product.getId }}"
+                                                data-product-name="{{ product.getName }}"
+                                                data-brand="{{ product.getBrand.getName }}"
+                                                data-alias="{{ product.getAlias }}"
+                                                data-product='{"name":"{{ product.getName }}","path":"test","url":"{{ path('site_products_show', {'alias': product.getAlias}) }}","aspect_ratio":0.778} '>
+                                            Купить
+                                        </button>
+                                    </div>
+                                    <div class="btn-wishlist-wrap">
+                                        <a href="#"
+                                           class="btn-add-to-wishlist ml-auto btn-add-to-wishlist--add js-add-wishlist"
+                                           title="Add To Wishlist"><i class="icon-heart-stroke"></i></a>
+                                        <a href="#"
+                                           class="btn-add-to-wishlist ml-auto btn-add-to-wishlist--off js-remove-wishlist"
+                                           title="Remove From Wishlist"><i class="icon-heart-hover"></i></a>
+                                    </div>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="holder prd-block_links-wrap-bg d-none d-md-block">
+        <div class="prd-block_links-wrap prd-block_info_item container mt-2 mt-md-5 py-1">
+            <div class="prd-block_link"><span><i class="icon-call-center"></i>Мы работаем 24/7 !</span></div>
+            <div class="prd-block_link">
+                <span>Бесплатные пробники при заказе от 3,000 руб</span></div>
+            <div class="prd-block_link"><span><i
+                            class="icon-delivery-truck"></i>Доставка по всей России</span></div>
+        </div>
+    </div>
+    <div class="holder mt-3 mt-md-5">
+        <div class="container">
+            <ul class="nav nav-tabs product-tab d-none d-lg-flex">
+                {% if product.getComposition is not empty %}
+                    <li class="nav-item">
+                        <a href="#composition" class="nav-link active" data-toggle="tab">
+                            Описание
+                            <span class="toggle-arrow"></span>
+                        </a>
+                    </li>
+                {% endif %}
+                {% if product.getEffect is not empty %}
+                    <li class="nav-item">
+                        <a href="#effect" class="nav-link" data-toggle="tab">Эффект
+                            <span class="toggle-arrow"></span>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if product.getMethodOfApplying is not empty %}
+                    <li class="nav-item">
+                        <a href="#methodOfApplying" class="nav-link" data-toggle="tab">Метод применения
+                            <span class="toggle-arrow"></span>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if product.getTexture is not empty %}
+                    <li class="nav-item">
+                        <a href="#texture" class="nav-link" data-toggle="tab">Текстура
+                            <span class="toggle-arrow"></span>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if product.getResult is not empty %}
+                    <li class="nav-item">
+                        <a href="#result" class="nav-link" data-toggle="tab">Результат
+                            <span class="toggle-arrow"></span>
+                        </a>
+                    </li>
+                {% endif %}
+
+                {% if product.getTags is not empty %}
+                    <li class="nav-item">
+                        <a href="#tags" class="nav-link" data-toggle="tab">Теги товара
+                            <span class="toggle-arrow"></span>
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+            <div class="panel-group panel-group--style2 d-lg-none" id="1zz71-accordion"></div>
+            <div class="tab-content d-none d-lg-flex mb-3">
+                {% if product.getComposition is not empty %}
+                    <div role="tabpanel" class="tab-pane fade active show" id="composition">
+                        {{ product.getComposition|raw }}
+                    </div>
+                {% endif %}
+
+                {% if product.getEffect is not empty %}
+                    <div role="tabpanel" class="tab-pane fade" id="effect">
+                        {{ product.getEffect|raw }}
+                    </div>
+                {% endif %}
+
+                {% if product.getMethodOfApplying is not empty %}
+                    <div role="tabpanel" class="tab-pane fade" id="effect">
+                        {{ product.getMethodOfApplying|raw }}
+                    </div>
+                {% endif %}
+
+
+                {% if product.getMethodOfApplying is not empty %}
+                    <div role="tabpanel" class="tab-pane fade" id="methodOfApplying">
+                        {{ product.getMethodOfApplying|raw }}
+                    </div>
+                {% endif %}
+
+                {% if product.getTexture is not empty %}
+                    <div role="tabpanel" class="tab-pane fade" id="texture">
+                        {{ product.getTexture|raw }}
+                    </div>
+                {% endif %}
+
+                {% if product.getResult is not empty %}
+                    <div role="tabpanel" class="tab-pane fade" id="result">
+                        {{ product.getResult|raw }}
+                    </div>
+                {% endif %}
+
+                {% if product.getTags is not empty %}
+                    <div role="tabpanel" class="tab-pane fade" id="tags">
+                        <ul class="tags-list">
+                            {% for tag in product.getTags %}
+                                <li><a href="#{{ tag.getAlias }}">{{ tag.getName }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+<hr>
+
+   <div class="holder">
+       <div class="container">
+           <div class="title-wrap text-center">
+               <h2 class="h1-style">Похожие товары</h2>
+           </div>
+<br>
+           <div class="prd-grid prd-carousel js-prd-carousel slick-arrows-aside-simple slick-arrows-mobile-lg data-to-show-4 data-to-show-md-3 data-to-show-sm-3 data-to-show-xs-2 slick-initialized slick-slider" data-slick="{&quot;slidesToShow&quot;: 4, &quot;slidesToScroll&quot;: 2, &quot;responsive&quot;: [{&quot;breakpoint&quot;: 992,&quot;settings&quot;: {&quot;slidesToShow&quot;: 3, &quot;slidesToScroll&quot;: 1}},{&quot;breakpoint&quot;: 768,&quot;settings&quot;: {&quot;slidesToShow&quot;: 2, &quot;slidesToScroll&quot;: 1}},{&quot;breakpoint&quot;: 480,&quot;settings&quot;: {&quot;slidesToShow&quot;: 2, &quot;slidesToScroll&quot;: 1}}]}">
+               <div class="slick-list">
+                   <div class="slick-track" style="opacity: 1; width: 1500px; transform: translate3d(0px, 0px, 0px);">
+                       {% for similarProduct in similarProducts %}
+                       <div class="prd prd--style2 prd-labels--max prd-labels-shadow slick-slide prd-w-lg slick-current slick-active" data-slick-index="0" aria-hidden="false" tabindex="0" style="width: 270px;">
+                           <div class="prd-inside">
+                               <div class="prd-img-area">
+                                   <a href="/product/{{ similarProduct.getAlias }}" class="prd-img image-hover-scale image-container" tabindex="0">
+                                       {% if similarProduct.getProductImages[0].getName is defined %}
+                                       <img src="{{ similarProduct.getProductImages[0].getName }}"
+                                            data-src="{{ similarProduct.getProductImages[0].getName }}"
+                                            alt="{{ similarProduct.getName }}" class="js-prd-img fade-up ls-is-cached lazyloaded">
+                                       <div class="foxic-loader"></div>
+                                       <div class="prd-big-squared-labels"></div>
+                                       {% endif %}
+                                   </a>
+                                   <div class="prd-circle-labels">
+                                       <a href="#" class="circle-label-compare circle-label-wishlist--add js-add-wishlist mt-0" title="Add To Wishlist" tabindex="0"><i class="icon-heart-stroke"></i></a><a href="#" class="circle-label-compare circle-label-wishlist--off js-remove-wishlist mt-0" title="Remove From Wishlist" tabindex="0"><i class="icon-heart-hover"></i></a>
+                                       <a href="#" class="circle-label-qview js-prd-quickview prd-hide-mobile" data-src="ajax/ajax-quickview.html" tabindex="0"><i class="icon-eye"></i><span>QUICK VIEW</span></a>
+                                   </div>
+                               </div>
+                               <div class="prd-info">
+                                   <div class="prd-info-wrap">
+                                       <div class="prd-tag">
+                                           <a href="/brand/{{ similarProduct.getBrand.getAlias }}" tabindex="0">{{ similarProduct.getBrand.getName }}</a>
+                                       </div>
+                                       <h2 class="prd-title">
+                                           <a href="product.html" tabindex="0">{{ similarProduct.getName }}</a>
+                                       </h2>
+                                       <div class="prd-description">
+                                           Quisque volutpat condimentum velit. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nam nec ante sed lacinia.
+                                       </div>
+
+                                   </div>
+                                   <div class="prd-hovers">
+                                       <div class="prd-circle-labels">
+                                           <div><a href="#" class="circle-label-compare circle-label-wishlist--add js-add-wishlist mt-0" title="Add To Wishlist" tabindex="0"><i class="icon-heart-stroke"></i></a><a href="#" class="circle-label-compare circle-label-wishlist--off js-remove-wishlist mt-0" title="Remove From Wishlist" tabindex="0"><i class="icon-heart-hover"></i></a></div>
+                                           <div class="prd-hide-mobile"><a href="#" class="circle-label-qview js-prd-quickview" data-src="ajax/ajax-quickview.html" tabindex="0"><i class="icon-eye"></i><span>QUICK VIEW</span></a></div>
+                                       </div>
+                                       <div class="prd-price">
+                                           {% if  similarProduct.getDiscountedPrice > 0 %}
+                                               <div class="price-old">{{ similarProduct.getPrice }} ₽</div>
+                                           {% endif %}
+                                           <div class="price-new">{{ similarProduct.getCurrentPrice }} ₽</div>
+                                       </div>
+
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+                    {% endfor %}
+                   </div>
+               </div>
+           </div>
+       </div>
+   </div>
+    <br>
+{% endblock %}

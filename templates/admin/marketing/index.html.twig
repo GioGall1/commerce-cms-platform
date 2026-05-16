@@ -1,0 +1,8 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+   <h3>Coming soon</h3>
+{% endblock %}

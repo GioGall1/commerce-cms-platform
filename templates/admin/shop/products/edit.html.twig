@@ -1,0 +1,506 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h2 class="mb-sm-0 font-size-22">Редактирование товара</h2>
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="{{ path('admin_shop_products_index') }}">Товары</a>
+                        </li>
+                        <li class="breadcrumb-item active">Редактирование товара</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <form action="{{ path('admin_shop_products_save') }}" method="post">
+                        <div class="row">
+                            <h5 class="font-size-14 mb-4">
+                                <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                Параметры товара
+                            </h5>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label" for="productName">Наименование</label>
+                                    <input type="text" class="form-control" id="productName"
+                                           placeholder="Наименование товара" name="productName"
+                                           value="{{ product.getName }}">
+                                    <input type="hidden" class="form-control" id="productId"
+                                           placeholder="productId" name="productId"
+                                           value="{{ product.getId }}">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row col-md-3">
+                            <div class="col-md-6">
+                                <div class="form-check form-switch form-switch-lg " dir="ltr">
+                                    <input type="checkbox" class="form-check-input"
+                                           id="isActive" name='isActive'
+                                            {% if product.isActive == true %}
+                                                checked
+                                            {% endif %}
+                                    >
+                                    <label class="form-check-label" for="isActive">Активен</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check form-switch form-switch-lg " dir="ltr">
+                                    <input type="checkbox" class="form-check-input"
+                                           id="availableForPurchase" name='availableForPurchase'
+                                            {% if product.isAvailableForPurchase == true %}
+                                                checked
+                                            {% endif %}
+                                    >
+                                    <label class="form-check-label" for="availableForPurchase">Доступен для покупки</label>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row mt-4">
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label class="form-label" for="sku">Артикул товара</label>
+                                    <input type="text" class="form-control" id="sku"
+                                           placeholder="Артикул" name="sku" value="{{ product.getSku }}">
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label class="form-label" for="guid">GUID в 1с</label>
+                                    <input type="text" class="form-control" id="guid"
+                                           placeholder="GUID в 1с" name="guid" value="{{ product.getExternal1cId|default('товар не синхронизирован') }}"
+                                           readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group mt-1">
+                                    <label class="control-label required" for="product_form_content_imageVolumetric">Изображение </label>
+                                    <div class="input-group input-group-sm">
+                                        {% if product.getProductImages[0].getName is defined %}
+                                            <img src="{{ product.getProductImages[0].getName }}" class="img-thumbnail"
+                                                 width="50" alt="{{ product.getName }}">
+                                        {% endif %}
+                                        <input type="text" id="product_form_content_imageVolumetric"
+                                               name="productImage1" class="form-control"
+                                                {% if product.getProductImages[0].getName is defined %}
+                                                    value="{{ product.getProductImages[0].getName }}"
+                                                {% endif %}
+                                        >
+                                        <span class="input-group-btn">
+                                            <button type="button" class="btn btn-primary btn-flat js-open-elfinder" title="Выбрать файл">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-danger btn-flat js-elfinder-file-clear" title="Удалить файл">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group mt-1">
+                                    <div class="input-group input-group-sm">
+                                        {% if product.getProductImages[1].getName is defined %}
+                                            <img src="{{ product.getProductImages[1].getName }}" class="img-thumbnail"
+                                                 width="50" alt="{{ product.getName }}">
+                                        {% endif %}
+                                        <input type="text" id="product_form_content_imageVolumetric"
+                                               name="productImage2" class="form-control"
+                                                {% if product.getProductImages[1].getName is defined %}
+                                                    value="{{ product.getProductImages[1].getName }}"
+                                                {% endif %}
+                                        >
+                                        <span class="input-group-btn">
+                <button type="button" class="btn btn-primary btn-flat js-open-elfinder" title="Выбрать файл">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <button type="button" class="btn btn-danger btn-flat js-elfinder-file-clear" title="Удалить файл">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </span>
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group mt-1">
+
+                                    <div class="input-group input-group-sm">
+                                        {% if product.getProductImages[2] is defined %}
+                                            <img src="{{ product.getProductImages[2].getName }}" class="img-thumbnail"
+                                                 width="50" alt="{{ product.getName }}">
+                                        {% endif %}
+                                        <input type="text" id="product_form_content_imageVolumetric"
+                                               name="productImage3" class="form-control"
+                                                {% if product.getProductImages[2] is defined %}
+                                                    value="{{ product.getProductImages[2].getName }}"
+                                                {% endif %}
+                                        >
+                                        <span class="input-group-btn">
+                <button type="button" class="btn btn-primary btn-flat js-open-elfinder" title="Выбрать файл">
+                    <i class="fas fa-plus"></i>
+                </button>
+                <button type="button" class="btn btn-danger btn-flat js-elfinder-file-clear" title="Удалить файл">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+                        {% if product.getCategory.getAvailableProperties|length > 0 %}
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <h5 class="font-size-14 mb-4">
+                                        <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                        Характеристики товара:
+                                    </h5>
+                                    {% for productProperty in product.getCategory.getAvailableProperties %}
+                                        <div class="mb-3">
+                                            <label class="form-label" for="product_property_{{ productProperty.getId }}">
+                                                {{ productProperty.getName }}
+                                            </label>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   id="product_property_{{ productProperty.getId }}"
+                                                   placeholder="{{ productProperty.getName }}"
+                                                   name="product_properties[{{ productProperty.getId }}]"
+                                                    {% if product.getProductPropertyValueByProductProperty(productProperty)|length > 0 %}
+                                                        value="{{ product.getProductPropertyValueByProductProperty(productProperty).getValue }}"
+                                                    {% else %}
+                                                        value=""
+                                                    {% endif %}
+                                            >
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <hr>
+                        {% endif %}
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label class="form-label" for="brandId">Бренд</label>
+                                    <select class="form-select" name="brandId" id="brandId">
+                                        <option value="0">Выберите бренд</option>
+                                        {% for brand in brands %}
+                                            <option value="{{ brand.getId }}"
+                                                    {% if brand.getId == product.getBrand.getId %}
+                                                        selected
+                                                    {% endif %}
+                                            >
+                                                {{ brand.getName }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="mb-3">
+                                    <label class="form-label" for="categoryId">Категория</label>
+                                    <select class="form-select" name="categoryId" id="categoryId">
+                                        <option value="0">Выберите категорию</option>
+                                        {% for category in categories %}
+                                            <option value="{{ category.getId }}"
+                                                    {% if category.getId == product.getCategory.getId %}
+                                                        selected
+                                                    {% endif %}
+                                            >
+                                                {{ category.getName }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+
+                            <div class="col-sm-3">
+                                <label class="form-label" for="price">Цена</label>
+                                <div class="input-group mb-3">
+                                    <input type="number" class="form-control" id="price" min="0" placeholder="Цена" name="price"
+                                           value="{{ product.getPrice }}" data-price="{{ product.getCurrentPrice }}">
+                                    <span class="input-group-text" id="basic-addon2">₽</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <label class="form-label" for="discountedPrice">Цена со скидкой</label>
+                                <div class="input-group mb-3">
+                                    <input type="number" class="form-control" id="discountedPrice" placeholder="Цена" name="discountedPrice" min="0" step="1"
+                                           value="{{ product.getDiscountedPrice|default(0) }}">
+                                    <span class="input-group-text" id="basic-addon2">₽</span>
+                                </div>
+                            </div>
+                            <div class="col-sm-3">
+                                <label class="form-label" for="discountPercent">Скидка</label>
+                                <div class="input-group mb-3 ">
+                                    <input type="number" class="form-control" id="discountPercent" min="0" max="100" placeholder="%" name="discountPercent"
+                                       value="{{ product.getDiscountPercent }}">
+                                    <span class="input-group-text" id="basic-addon2">%</span>
+                                    <button class="btn btn-outline-secondary" type="button" id="cancel_discount_btn">отменить скидку</button>
+                                </div>
+                            </div>
+
+                        </div>
+                        <hr>
+                        <div class="row mt-5">
+                            <div class="col-lg-6">
+                                <h5 class="font-size-14 mb-4">
+                                    <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                    Параметры страницы
+                                </h5>
+                                <div class="mb-3">
+                                    <label class="form-label" for="alias">Адрес страницы</label>
+                                    <div class="input-group">
+                                        <div class="input-group-text">example.test/product/</div>
+                                        <input type="text" class="form-control" id="alias"
+                                               placeholder="alias" name="alias" value="{{ product.getAlias }}">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="metaTitle">Meta заголовок</label>
+                                    <input type="text" class="form-control" id="metaTitle" placeholder="Meta-Title" name="metaTitle"
+                                           value="{{ product.getMetaTitle }}">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label" for="metaDescription">Meta описание</label>
+                                    <input type="text" class="form-control" id="metaDescription" placeholder="Meta-Description" name="metaDescription"
+                                           value="{{ product.getMetaDescription }}">
+                                </div>
+                            </div>
+                        </div>
+                        <hr>
+
+                        <div class="row">
+                            {% if tags is defined %}
+                                <h5 class="font-size-14 mb-4">
+                                    <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                    Теги товара
+                                </h5>
+                                <label for="choices-multiple-remove-button"></label>
+                                <select class="choices  form-control" data-trigger name="tags[]" id="choices-multiple-remove-button" multiple>
+                                    {% for tag in tags %}
+                                        {% if tag.isActive %}
+                                            <option value="{{ tag.getId }}"
+                                                    {% if product.getTags.contains(tag) %}
+                                                        selected
+                                                    {% endif %}
+                                            >
+                                                {{ tag.getName }}
+                                            </option>
+                                        {% endif %}
+                                    {% endfor %}
+                                </select>
+                            {% endif %}
+                            <hr>
+
+                            <div class="col-sm-6">
+                                <h5 class="font-size-14 mb-4">
+                                    <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                    ОПИСАНИЕ
+                                </h5>
+                                <label>
+                                    <textarea id="description" name="description">{{ product.getDescription }}</textarea>
+                                </label>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <h5 class="font-size-14 mb-4">
+                                    <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                    СОСТАВ
+                                </h5>
+                                <label>
+                                    <textarea id="composition" name="composition">{{ product.getComposition }}</textarea>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-sm-6">
+                                <h5 class="font-size-14 mb-4">
+                                    <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                    ДЕЙСТВИЕ
+                                </h5>
+                                <label>
+                                    <textarea id="effect" name="effect">{{ product.getEffect }}</textarea>
+                                </label>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <h5 class="font-size-14 mb-4">
+                                    <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                    ТЕКСТУРА
+                                </h5>
+                                <label>
+                                    <textarea id="texture" name="texture">{{ product.getTexture }}</textarea>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-sm-6">
+                                <h5 class="font-size-14 mb-4">
+                                    <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                    СПОСОБ ПРИМЕНЕНИЯ
+                                </h5>
+                                <label>
+                                    <textarea id="methodOfApplying" name="methodOfApplying">{{ product.getMethodOfApplying }}</textarea>
+                                </label>
+                            </div>
+
+                            <div class="col-sm-6">
+                                <h5 class="font-size-14 mb-4">
+                                    <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                    РЕЗУЛЬТАТ
+                                </h5>
+                                <label>
+                                    <textarea id="result" name="result">{{ product.getResult }}</textarea>
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <div class="row">
+                            <div class="col-sm">
+                                <div class="mb-4">
+                                    {% include 'admin/common/_btn.html.twig' with {'title': 'Сохранить'} only %}
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block css %}
+
+    {{ parent() }}
+    <link href="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/styles/choices.min.css" rel="stylesheet">
+{% endblock %}
+
+
+{% block js %}
+    {{ parent() }}
+
+    <script src="{{ asset('assets/admin/js/choices.min.js') }}"></script>
+    <script src="{{ asset('assets/admin/libs/ckeditor/ckeditor.js') }}"></script>
+
+    <script>
+        editorDescription = CKEDITOR.replace( 'description' )
+        editorComposition = CKEDITOR.replace('composition');
+        editorEffect = CKEDITOR.replace('effect');
+        editorTexture = CKEDITOR.replace('texture');
+        editorMethodOfApplying = CKEDITOR.replace('methodOfApplying');
+        editorResult = CKEDITOR.replace('result');
+
+
+        // Слушатель события изменения в редакторе
+        editorDescription.on('change', function() {
+            document.getElementById('description').value = editorDescription.getData();
+        });
+        // Слушатель события изменения в редакторе
+        editorComposition.on('change', function() {
+            document.getElementById('composition').value = editorComposition.getData();
+        });
+        // Слушатель события изменения в редакторе
+        editorEffect.on('change', function() {
+            document.getElementById('effect').value = editorEffect.getData();
+        });
+        // Слушатель события изменения в редакторе
+        editorTexture.on('change', function() {
+            document.getElementById('texture').value = editorTexture.getData();
+        });
+        // Слушатель события изменения в редакторе
+        editorMethodOfApplying.on('change', function() {
+            document.getElementById('methodOfApplying').value = editorMethodOfApplying.getData();
+        });
+        // Слушатель события изменения в редакторе
+        editorResult.on('change', function() {
+            document.getElementById('result').value = editorResult.getData();
+        });
+    </script>
+
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#productName').bind('change keyup input click', function () {
+                $('#alias').val(urlLit($('#productName').val(), 0))
+            });
+        });
+    </script>
+
+
+    <script>
+        new Choices("#choices-multiple-remove-button", {
+            removeItemButton: true,
+            removeItems: true,
+            duplicateItemsAllowed: false,
+            delimiter: ',',
+        });
+    </script>
+
+    {# Автоматический расчет цены исходя из процента скидки * #}
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#discountPercent').bind('change keyup input click', function () {
+                let discountPercent = $('#discountPercent').val();
+
+                if (discountPercent > 0) {
+                    let price = $('#price').val();
+                    let new_price = price - (price * discountPercent / 100);
+                    console.log(new_price);
+
+                    $('#discountedPrice').val(Math.ceil(new_price));
+                    $('#cancel_discount_btn').show();
+                } else {
+                    $('#discountedPrice').val(0);
+                }
+            });
+            $('#cancel_discount_btn').bind('click', function () {
+                console.log('cancel discount')
+                $('#discountPercent').val(0);
+                $('#discountedPrice').val(0);
+                $(this).hide();
+            })
+
+            $('#price').bind('change keyup input click', function () {
+                let oldPrice = $('#discountedPrice').val();
+
+                if (oldPrice > 0) {
+                    let price = $('#price').val();
+                    let new_discountPercent = (oldPrice / price * 100);
+
+                    $('#discountPercent').val(Math.ceil(100 - new_discountPercent));
+                }
+            });
+        });
+    </script>
+
+
+    {% include 'admin/filemanager/elfinder-modal-script.html.twig' %}
+{% endblock %}

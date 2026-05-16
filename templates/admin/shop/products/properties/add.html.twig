@@ -1,0 +1,103 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h2 class="mb-sm-0 font-size-22">Добавление нового свойства товара</h2>
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="{{ path('admin_shop_products_index') }}">Товары</a>
+                        </li>
+                        <li class="breadcrumb-item active">
+                            Добавление свойства товара
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <form action="{{ path('admin_shop_products_properties_save') }}" method="post">
+                        <div class="row">
+                            <h5 class="font-size-14 mb-4">
+                                <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                Параметры свойства товара
+                            </h5>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label" for="formrow-email-input">Название</label>
+                                    <input type="text" class="form-control" id="name"
+                                           placeholder="Название свойства товара" name="name">
+                                </div>
+                                {% if productProperty is defined %}
+                                    <input type="hidden" class="form-control" id="productPropertyId"
+                                           placeholder="productPropertyId" name="productPropertyId">
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-check form-switch form-switch-lg mt-4" dir="ltr">
+                                    <input type="checkbox" class="form-check-input"
+                                           id="isActive" name='isActive'>
+                                    <label class="form-check-label" for="isActive">Опубликовано</label>
+                                </div>
+                            </div>
+                        </div>
+                        {% if categories is defined %}
+                            <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="font-size-14 mb-4">
+                                    <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                    Свойство доступно для категорий (<a href="#">отметить все</a>) :
+                                </h5>
+                                {% for category in categories %}
+                                    <div class="form-check">
+                                        <input class="form-check-input"
+                                               type="checkbox"
+                                               name="categoryIds[]"
+                                               value="{{ category.getId }}"
+                                               id="id{{ category.getId }}"
+                                        >
+                                        <label class="form-check-label" for="id{{ category.getId }}">
+                                            {{ category.getName }}
+                                        </label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        <hr>
+                        <div class="row">
+                            <div class="col-sm">
+                                <div class="mb-4">
+                                    {% include 'admin/common/_btn.html.twig' with {'title': 'Сохранить'} only %}
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+
+
+
+{% endblock %}

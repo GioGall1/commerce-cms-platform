@@ -1,0 +1,100 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+    <form action="{{ path('admin_customBlock_save') }}" method="post">
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                    <h2 class="mb-sm-0 font-size-22">Редактирование CustomBlock</h2>
+
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item">
+                                <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                            </li>
+                            <li class="breadcrumb-item">
+                                <a href="{{ path('admin_customBlock_index') }}">CustomBlock</a>
+                            </li>
+                            <li class="breadcrumb-item active">Редактирование CustomBlock</li>
+                        </ol>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    <form action="{{ path('admin_blog_post_save') }}" method="post">
+        <div class="row">
+            <div class="row">
+                <input type="hidden" name="customBlockId" value="{{ customBlock.getId }}">
+                <div class="col-md-2 form-search__lines">
+                    <div class="col-md-4">
+                        <label for="exampleFormControlTextarea1">Описание блока</label>
+                        <input type="text" class="form-control" id="customBlockDescription" placeholder="Загаловок" name="customBlockDescription" value="{{ customBlock.getCustomBlockDescription }}">
+                    </div>
+                </div>
+            </div>
+            <div class="form-lines">
+                <label for="exampleFormControlTextarea1">Путь страницы</label>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" id="url" placeholder="Путь страницы" name="url" value="{{ customBlock.getUrl }}">
+                </div>
+            </div>
+            <div class="row mt-5">
+                <div class="col-lg-6">
+                    <div class="mb-3">
+                        <label class="form-label" for="formrow-firstname-input">Title</label>
+                        <input type="text" class="form-control" id="title"
+                               placeholder="Title" name="title" value="{{ customBlock.getTitle }}">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-search__lines">
+                    <div class="col-md-2">
+                        <label for="exampleFormControlTextarea1">Вес</label>
+                        <input type="text" class="form-control" id="weight" placeholder="Вес" name="weight" value="{{ customBlock.getWeight }}">
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <h5 class="font-size-14 mb-4">
+                        <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                        Body содержимое
+                    </h5>
+                    <label>
+                        <textarea id="body" name="body">{{ customBlock.getBody }}</textarea>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm">
+                <div class="mb-4">
+                    {% include 'admin/common/_btn.html.twig' with {'title': 'Сохранить'} only %}
+                </div>
+            </div>
+        </div>
+    </form>
+{% endblock %}
+{% block css %}
+
+    {{ parent() }}
+    <link href="/assets/admin/libs/choices/choices.min.css" rel="stylesheet" type="text/css">
+{% endblock %}
+
+
+{% block js %}
+    {{ parent() }}
+
+    <script src="/assets/admin/libs/ckeditor/ckeditor.js"></script>
+    <script src="/assets/admin/libs/choices/choices.min.js"></script>
+    <script>
+        CKEDITOR.replace('body');
+    </script>
+
+    {% include 'admin/filemanager/elfinder-modal-script.html.twig' %}
+{% endblock %}

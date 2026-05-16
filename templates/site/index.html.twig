@@ -1,0 +1,228 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Hello SiteBaseController!{% endblock %}
+
+{% block page %}
+
+
+<div class="slider">
+    {{ include('site/slider.html.twig') }}
+</div>
+{#    {% include('/site/popup.html.twig') %}#}
+    <div class="holder holder-mt-xsmall">
+        <div class="container">
+            <div class="row vert-margin-small">
+                <div class="col-sm">
+                    <a href="/brand/i-provenzali" class="collection-grid-3-item image-hover-scale">
+                        <div class="collection-grid-3-item-img image-container center-block" style="padding-bottom: 93.68%" >
+                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                                 data-src="/storage/banners/1.jpg"
+                                 class="lazyload fade-up img-fluid" alt="Demo collection">
+                        </div>
+                        <div class="collection-grid-3-caption-bg">
+                            <h3 class="collection-grid-3-title">Demo collection</h3>
+                            <h4 class="collection-grid-3-subtitle">I Provenzali</h4>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm">
+                    <a href="/products" class="collection-grid-3-item image-hover-scale">
+                        <div class="collection-grid-3-item-img image-container center-block" style="padding-bottom: 93.68%">
+                            <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                                 data-src="/storage/banners/2.jpg"
+                                 class="lazyload fade-up img-fluid" alt="Уход за кожей в летний период">
+                            <div class="foxic-loader"></div>
+                        </div>
+                        <div class="collection-grid-3-caption-bg">
+                            <h3 class="collection-grid-3-title">Уход за кожей</h3>
+                            <h4 class="collection-grid-3-subtitle">в летний период</h4>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="holder holder-mt-medium pl-1">
+        <div class="container">
+            <ul class="brand-grid flex-wrap justify-content- js-color-hover-brand-grid">
+                <li>
+                    <a href="/brand/demo-brand-a" target="_self" class="d-block image-container" title="Demo Brand A">
+                        <img class="lazyload fade-up"
+                             src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                             data-src="/assets/site/images/brand-placeholder.svg" alt="Demo Brand A">
+                    </a>
+                </li>
+                <li>
+                    <a href="/brand/demo-brand-b" target="_self" class="d-block image-container" title="Demo Brand B">
+                        <img class="lazyload fade-up"
+                             src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                             data-src="/assets/site/images/brand-placeholder.svg" alt="Demo Brand B">
+                    </a>
+                </li>
+                <li class="visuallyhidden">
+                    <a href="/brand/demo-brand-c" target="_self" class="d-block image-container" title="Demo Brand C">
+                        <img class="lazyload fade-up"
+                             src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                             data-src="/assets/site/images/brand-placeholder.svg" alt="Demo Brand C">
+                    </a>
+                </li>
+                <li class="visuallyhidden">
+                    <a href="/brand/demo-brand-d" target="_self" class="d-block image-container" title="Demo Brand D">
+                        <img class="lazyload fade-up"
+                             src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                             data-src="/assets/site/images/brand-placeholder.svg" alt="Demo Brand D">
+                    </a>
+                </li>
+                <li>
+                    <a style="width: 120px; margin: 0 auto;" href="/brand/demo-brand-e" target="_self" class="d-block image-container" title="Demo Brand E">
+                        <img class="lazyload fade-up"
+                             src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                             data-src="/assets/site/images/brand-placeholder.svg" alt="Demo Brand E">
+                    </a>
+                </li>
+                <li>
+                    <a href="/brand/demo-brand-f" target="_self" class="d-block image-container" title="Demo Brand F">
+                        <img class="lazyload fade-up"
+                             src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                             data-src="/assets/site/images/brand-placeholder.svg" alt="Demo Brand F">
+                    </a>
+                </li>
+                <li>
+                    <a href="/brand/demo-brand-g" target="_self" class="d-block image-container" title="Demo Brand G">
+                        <img class="lazyload fade-up"
+                             src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                             data-src="/assets/site/images/brand-placeholder.svg" alt="Demo Brand G">
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!---Discount Products--->
+    {% if discountProducts is defined and discountProducts|length > 0 %}
+<div class="holder holder-mt-medium section-name-products-grid" id="productsGrid01">
+    <div class="container">
+    <div class="title-wrap text-center">
+        <h2 class="h1-style mt-1">Товары со скидкой</h2>
+        <div class="h-sub maxW-825 d-none d-sm-block ">Поторопись! Ограничено</div>
+    </div>
+    <div class="prd-grid-wrap position-relative">
+        <div class="prd-grid data-to-show-4 data-to-show-lg-4 data-to-show-md-3 data-to-show-sm-2 data-to-show-xs-2 js-category-grid"
+             data-grid-tab-content>
+            {% include('site/products/itemList.html.twig') with { products: discountProducts }  %}
+        </div>
+    </div>
+        <hr class="mb-4 mt-4">
+    </div>
+</div>
+    {% endif %}
+    <!---End Discount Products--->
+
+    <div class="holder holder-mt-medium section-name-products-grid" id="productsGrid01">
+        <div class="container">
+            <div class="title-wrap text-center">
+                <h2 class="h1-style">Новое в каталоге</h2>
+                <div class="title-wrap title-tabs-wrap text-center js-title-tabs">
+                    <div class="title-tabs">
+                        {% for category in categories %}
+                            <h2 class="h3-style">
+                                <a href="/category/{{ category.getAlias }}">
+                                    <span class="title-tabs-text theme-font">
+                                        {{ category.getName }}
+                                    </span>
+                                </a>
+                            </h2>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="holder">
+        <div class="container">
+{#            <div class="title-wrap text-center">#}
+{#                <h2 class="h1-style mt-1">Популярные товары</h2>#}
+{#                <div class="h-sub maxW-825">Поторопись! Ограничено</div>#}
+{#            </div>#}
+            <div class="prd-grid-wrap position-relative">
+                <div class="prd-grid data-to-show-4 data-to-show-lg-4 data-to-show-md-3 data-to-show-sm-2 data-to-show-xs-2 js-category-grid"
+                     data-grid-tab-content>
+
+                    {% include('site/products/itemList.html.twig') %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="holder holder-mt-medium">
+        <div class="container">
+            <div class="title-wrap text-center mt-5">
+                <h2 class="h1-style text-center">
+                    <a href="{{ path('site_blog_index') }}" title="View all">Последнее из блога</a>
+                </h2>
+                <div class="carousel-arrows" ></div>
+            </div>
+            <div class="post-prws post-prws-carousel post-prws--row js-post-prws-carousel"
+                 data-slick='{"slidesToShow": 3, "responsive": [{"breakpoint": 992,"settings": {"slidesToShow": 2 }},{"breakpoint": 480,"settings": {"slidesToShow": 1 }}]}'>
+                {% for post in posts %}
+                <div class="post-prw-vert col">
+                    <a href="{{ path('site_blog_post', {'alias': post.getAlias})}}" class="post-prw-img image-hover-scale image-container"
+                       style="padding-bottom: 54.44%">
+
+                            {% if post.getImage is not null %}
+                                <img src="{{ post.getImage }}" data-src="{{ post.getImage }}" class="fade-up ls-is-cached w-100 lazyloaded" alt="{{ post.getTitle }}">
+                            {% else %}
+                                <img src="\assets\site\images\blog\blog-03.webp" data-src="\assets\site\images\blog\blog-03.webp" class="fade-up ls-is-cached lazyloaded" alt="{{ post.getTitle }}">
+                            {% endif %}
+                    </a>
+                    <h4 class="post-prw-title">
+                        <a href="/blog/post/{{ post.getAlias }}">{{ post.getTitle }}</a>
+                    </h4>
+                    <div class="post-prw-links">
+                        <div class="post-prw-date">
+                            <i class="icon-calendar1"></i>
+                            {{ post.getCreatedAt|date|format_datetime(locale='ru') }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block js %}
+    {{ parent() }}
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Функция для показа всплывающего окна
+            function showPopup() {
+                var popup = document.getElementById("popup");
+                popup.style.display = "flex";
+            }
+            if (window.location.pathname === "/") {
+                showPopup();
+            }
+
+            // Функция для закрытия всплывающего окна с анимацией
+            function closePopup() {
+                var popup = document.getElementById("popup");
+                var popupContent = document.querySelector(".popup-content");
+
+                popupContent.style.animation = "fadeOut 0.5s ease-in-out forwards";
+
+                // По завершении анимации скрывает окно
+                setTimeout(function() {
+                    popup.style.display = "none";
+                    popupContent.style.animation = "";
+                }, 500);
+            }
+
+            // Закрыть всплывающее окно при клике на крестик
+            document.getElementById("close-popup").addEventListener("click", function() {
+                closePopup();
+            });
+        });
+
+    </script>
+{% endblock %}

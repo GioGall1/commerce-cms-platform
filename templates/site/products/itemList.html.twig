@@ -1,0 +1,124 @@
+{% if products|length > 0  %}
+{% for product in products %}
+    {% if product.getPrice > 0 %}
+    <div class="prd prd--style2 prd-labels--max prd-labels-shadow prd-w-lg">
+        <div class="prd-inside">
+            <div class="prd-img-area">
+                <a href="/product/{{ product.getAlias }}" class="prd-img image-hover-scale image-container">
+                    {% if product.getProductImages[0].getName is defined %}
+                        <img src="{{ product.getProductImages[0].getName }}"
+                             data-src="{{ product.getProductImages[0].getName }}"
+                             alt="{{ product.getName }}"
+                             class="js-prd-img fade-up ls-is-cached lazyloaded">
+                    {% endif %}
+
+                    <div class="foxic-loader">
+
+                    </div>
+                    <div class="prd-big-squared-labels">
+{#                        {% if product.getDiscountPercent > 0 %}#}
+{#                        <div class="label-sale">#}
+{#                            <span>-{{ product.getDiscountPercent }} %</span>#}
+{#                        </div>#}
+{#                        {% endif %}#}
+                    </div>
+                </a>
+                <div class="prd-circle-labels">
+                    <a href="#"
+                       class="circle-label-compare circle-label-wishlist--add js-add-wishlist mt-0"
+                       title="Добавить в список покупок">
+                        <i class="icon-heart-stroke"></i>
+                    </a>
+                    <a href="#"
+                       class="circle-label-compare circle-label-wishlist--off js-remove-wishlist mt-0"
+                       title="Удалить из списка покупок">
+                        <i class="icon-heart-hover"></i>
+                    </a>
+                    <a href="#" class="circle-label-qview js-prd-quickview prd-hide-mobile" style="display:none;"
+                       data-src="ajax/ajax-quickview.html">
+                        <i class="icon-eye"></i>
+                        <span>QUICK VIEW</span>
+                    </a>
+                </div>
+            </div>
+
+
+            <div class="prd-info">
+                <div class="prd-info-wrap">
+                    <div class="prd-tag">
+                        <a href="/brand/{{ product.getBrand.getAlias }}">{{ product.getBrand.getName }}</a>
+                    </div>
+                    <h2 class="prd-title">
+                        <a href="{{ path('site_products_show', {'alias': product.getAlias}) }}">{{ product.getName }}</a>
+                    </h2>
+                    <div class="prd-description">
+                        {{ product.getDescription }}
+                    </div>
+{#                    <div class="prd-action">#}
+{#                        <form action="#">#}
+{#                            <button class="btn js-prd-addtocart"#}
+{#                                    data-price="{{ product.getCurrentPrice }}"#}
+{#                                    data-product-id="{{ product.getId }}"#}
+{#                                    data-product-name="{{ product.getName }}"#}
+{#                                    data-brand="{{ product.getBrand.getName }}"#}
+{#                                    data-alias="{{ product.getAlias }}"#}
+{#                                    {% if product.getProductImages|length > 0 %}#}
+{#                                        data-photo="{{ product.getProductImages.first.getName }}"#}
+{#                                    {% endif %}#}
+{#                                    data-product='{"name":"{{ product.getName }}","path":"test","url":"{{ path('site_products_show', {'alias': product.getAlias}) }}","aspect_ratio":0.778} '>#}
+{#                                Добавить в корзину#}
+{#                            </button>#}
+{#                        </form>#}
+{#                    </div>#}
+                </div>
+                <div class="prd-hovers">
+                    <div class="prd-circle-labels">
+                        <div>
+                            <a href="#"
+                               class="circle-label-compare circle-label-wishlist--add js-add-wishlist mt-0"
+                               title="Add To Wishlist">
+                                <i class="icon-heart-stroke"></i>
+                            </a>
+                            <a href="#"
+                               class="circle-label-compare circle-label-wishlist--off js-remove-wishlist mt-0"
+                               title="Remove From Wishlist">
+                                <i class="icon-heart-hover"></i>
+                            </a>
+                        </div>
+                    </div>
+{#                    <div class="prd-price">#}
+{#                        #}{# Если есть старая цена, показываем #}
+{#                        {% if  product.getDiscountedPrice > 0 %}#}
+{#                        <div class="price-old">{{ product.getPrice }} ₽</div>#}
+{#                        {% endif %}#}
+{#                        <div class="price-new">{{ product.getCurrentPrice}} ₽</div>#}
+{#                    </div>#}
+{#                    <div class="prd-action">#}
+{#                        <div class="prd-action-left">#}
+{#                            <form action="#">#}
+{#                                <button class="btn js-prd-addtocart"#}
+{#                                        data-price="{{ product.getCurrentPrice }}"#}
+{#                                        data-product-id="{{ product.getId }}"#}
+{#                                        data-product-name="{{ product.getName }}"#}
+{#                                        data-brand="{{ product.getBrand.getName }}"#}
+{#                                        data-alias="{{ product.getAlias }}"#}
+{#                                        {% if product.getProductImages|length > 0 %}#}
+{#                                        data-photo="{{ product.getProductImages.first.getName }}"#}
+{#                                        {% endif %}#}
+{#                                        data-product='{"name":"{{ product.getName }}","path":"test","url":"{{ path('site_products_show', {'alias': product.getAlias}) }}","aspect_ratio":0.778} '>#}
+{#                                    Добавить в корзину#}
+{#                                </button>#}
+{#                            </form>#}
+{#                        </div>#}
+{#                    </div>#}
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    {% endif %}
+{% endfor %}
+{% else %}
+По вашему запросу товаров не найдено.
+{% endif %}

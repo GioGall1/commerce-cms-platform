@@ -1,0 +1,17 @@
+<div class="row">
+    <div class="row col-md-4">
+        <div class="list-group" id="gift_list">
+            <hr>
+            {% if giftInOrderPromotion is defined %}
+            {% for gift in giftInOrderPromotion.getGifts  %}
+                <div class="d-flex w-100 justify-content-between list-group-item list-group-item-action">
+                    <h5 class="mb-1">{{ gift.getName }}</h5>
+                    <input type="hidden" name="giftsIds[]" value="{{ gift.getId }}">
+                    <small><button type="button" class="btn btn-outline-danger remove_gift" data-id="{{ gift.getId }}">Удалить</button></small>
+                </div>
+
+            {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+</div>

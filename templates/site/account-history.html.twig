@@ -1,0 +1,109 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Hello SiteBaseController!{% endblock %}
+
+{% block page %}
+    <div class="holder breadcrumbs-wrap mt-0">
+        <div class="container">
+            <ul class="breadcrumbs">
+                <li>
+                    <a href="{{ path('site_page_index') }}">Главная</a>
+                </li>
+                <li>
+                    <span>Моя учетная запись</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="holder">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 aside aside--left">
+                    <div class="list-group">
+                        <a href="{{ path('site_page_account') }}" class="list-group-item">Информация</a>
+                        <a href="{{ path('site_wishlist_index') }}" class="list-group-item">Список желаемого</a>
+                        <a href="{{ path('site_user_account-history') }}" class="list-group-item">История заказов</a>
+                        <a href="{{ path('app_logout') }}" class="list-group-item">Выйти</a>
+                    </div>
+                </div>
+                <div class="col-md-14 aside">
+                    <h1 class="mb-3">История заказов</h1>
+                    {% if userOrders|length > 1 %}
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped table-order-history">
+                            <thead>
+                            <tr>
+                                <th scope="col">№ заказа </th>
+                                <th scope="col">Дата заказа</th>
+                                <th scope="col">Статус </th>
+                                <th scope="col">ИТОГО</th>
+                                <th scope="col"></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for order in userOrders %}
+                            <tr>
+                                <td>{{ order.getId }}</td>
+
+                                <td>{{ order.getCreatedAt.format('Y-m-d H:i:s') }}</td>
+                                <td>{{ order.getTextStatus }}</td>
+                                <td><span class="color">{{ order.getTotalPrice|number_format(0, '.', ',') }} ₽</span></td>
+                                <td>
+                                    <a class="ml-1" data-toggle="collapse" href="#showOrdersItems{{ loop.index0 }}" role="button" aria-expanded="false" aria-controls="showOrdersItems{{ loop.index0 }}" >
+                                        Детали
+                                    </a>
+                                </td>
+                            </tr>
+                                <tr class="collapse out hiddenRow"  id="showOrdersItems{{ loop.index0 }}">
+                                    <td colspan="5">
+                                        <div class="prd-grid data-to-show-3 data-to-show-lg-3 data-to-show-md-3 data-to-show-sm-2 data-to-show-xs-2 js-category-grid">
+                                        {% for orderItem in order.getOrderItems %}
+                                            <div class="prd prd--style2 prd-labels--max prd-labels-shadow prd-w-lg">
+                                                <div class="prd-inside">
+                                            <div class="prd-info">
+                                                {% if orderItem.getProduct.getProductImages[0].getName is defined %}
+                                                    <img src="{{ orderItem.getProduct.getProductImages[0].getName }}"
+                                                         data-src="{{ orderItem.getProduct.getProductImages[0].getName }}"
+                                                         alt="{{ orderItem.getProduct.getName }}"
+                                                         class="js-prd-img fade-up ls-is-cached lazyloaded">
+                                                {% endif %}
+                                                <div class="prd-info-wrap">
+                                                    <div class="prd-tag">
+                                                        <a href="/brand/{{ orderItem.getProduct.getBrand.getAlias }}">{{ orderItem.getProduct.getBrand.getName }}</a>
+                                                    </div>
+                                                    <h2 class="prd-title">
+                                                        <a href="{{ path('site_products_show', {'alias': orderItem.getProduct.getAlias}) }}">{{ orderItem.getProduct.getName }}</a>
+                                                    </h2>
+
+                                                </div>
+                                                <div class="prd-hovers">
+
+                                                    <div class="prd-price">
+                                                        {# Если есть старая цена, показываем #}
+                                                        {% if  orderItem.getDiscountedPrice > 0 %}
+                                                            <div class="price-old">{{ orderItem.getPrice }} ₽</div>
+                                                        {% endif %}
+                                                        <div class="price-new">{{ orderItem.getCurrentPrice}} ₽</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </div>
+                </div>
+                                        {% endfor %}
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                            </tbody>
+                        </table>
+                    </div>
+                        {% else %}
+                        <h3>Вы еще не сделали ни одного заказа.</h3>
+{% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

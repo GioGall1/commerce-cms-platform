@@ -1,0 +1,36 @@
+<div class="modal fade" id="modalAddSubscriber" role="dialog"  tabindex="-1" aria-labelledby="staticBackdropLabel">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalSaveSubscribeTitle">Добавление нового подписчика</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="{{ path('admin_marketing_subscriber_save') }}" method="post">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label" for="email">Email</label>
+                                <input type="email" class="form-control" id="email" placeholder="name@example.com" name="email" value="" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check form-switch form-switch-lg mt-4" dir="ltr">
+                                <input type="checkbox"  class="form-check-input" id="isEmailConfirmated" name='isEmailConfirmated'>
+                                <label class="form-check-label" for="isEmailConfirmated">Email подтвержден</label>
+                            </div>
+                            <div class="form-check form-switch form-switch-lg mt-4" dir="ltr">
+                                <input type="checkbox" class="form-check-input" id="isActive" name='isActive' >
+                                <label class="form-check-label" for="isActive">Подписка активна</label>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
+                <button type="button" class="btn btn-success" id="modal-subscribe-agree-button" data-href="{{ path('admin_marketing_subscriber_save') }}">Сохранить</button>
+            </div>
+        </div>
+    </div>
+</div>

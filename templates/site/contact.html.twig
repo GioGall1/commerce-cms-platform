@@ -1,0 +1,119 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Hello SiteBaseController!{% endblock %}
+
+{% block page %}
+    <div class="holder mt-0 py-3 py-sm-5 py-md-10 bg-cover fade-up-fast lazyloaded">
+        <div class="container">
+            <div class="title-wrap text-center">
+                <h2 class="h1-style">Наши магазины</h2>
+            </div>
+            <div class="row">
+                <div class="card-group">
+
+                    <div class="card">
+                        <img src="/assets/site/images/brand-placeholder.svg" class="card-img-top" alt="Demo store">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">Demo Store</h5>
+                            <p class="card-text text-center">Example address</p>
+                            <p class="card-text text-center">
+                                <a href="tel:+10000000000">+1 (000) 000-00-00</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="holder">
+        <div class="container">
+            <div class="title-wrap text-center">
+                <h2 class="h1-style">Контактная информация</h2>
+                <p class="h-sub maxW-825">Мы всегда на связи и заботимся о наших клиентах! Если у вас возникли вопросы, мы с радостью поможем вам.</p>
+                <p class="h-sub maxW-825">Или задайте нам вопрос по электронной почте <a href="mailto:admin@example.test">admin@example.test</a></p>
+            </div>
+            <div class="text-icn-blocks-row">
+                <div class="text-icn-block-hor">
+                    <div class="icn">
+                        <i class="icon-location"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Офис:</h4>
+                        <p>Example address</p>
+                    </div>
+                </div>
+                <div class="text-icn-block-hor">
+                    <div class="icn">
+                        <i class="icon-phone"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Телефон:</h4>
+                        <p>+7 (980) 202-10-10<br></p>
+                        <p>+7 (985) 510-85-50</p>
+                    </div>
+                </div>
+                <div class="text-icn-block-hor">
+                    <div class="icn">
+                        <i class="icon-info"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Время работы:</h4>
+                        <p>Пн-Пт с 9:00-18:00<br>
+                            Сб, Вс выходной</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="holder mt-5">
+        <div class="container">
+            <div class="row vert-margin">
+                <div class="col-sm-9">
+                    <div class="title-wrap">
+                        <h2 class="h1-style">Свяжись с нами</h2>
+                    </div>
+                    <form data-toggle="validator" class="contact-form" id="contactForm" novalidate="novalidate">
+                        <div class="form-confirm">
+                            <div class="success-confirm">
+                                Thanks! Your message has been sent. We will get back to you soon!
+                            </div>
+                            <div class="error-confirm">
+                                Oops! There was an error submitting form. Refresh and send again.
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row vert-margin-middle">
+                                <div class="col-lg">
+                                    <input type="text" name="name" class="form-control form-control--sm"
+                                           placeholder="Как к вам обращаться?" required="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="row vert-margin-middle">
+                                <div class="col-lg">
+                                    <input type="text" name="email" class="form-control form-control--sm"
+                                           placeholder="Email" required="">
+                                </div>
+                                <div class="col-lg">
+                                    <input type="text" name="phone" class="form-control form-control--sm"
+                                           placeholder="Телефон" required="">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control form-control--sm textarea--height-200" name="message"
+                                      placeholder="Сообщение" required=""></textarea>
+                        </div>
+                        <button class="btn" type="submit">Отправить</button>
+                    </form>
+                </div>
+                <div class="col-sm-9">
+                    <div class="contact-map">
+                        <script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?um=constructor%3A1a7de55fee6b07bb62e92c8019584add90c79360b18336cdcc0b190ed85df36c&amp;width=500&amp;height=400&amp;lang=ru_RU&amp;scroll=true"></script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

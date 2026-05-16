@@ -1,0 +1,129 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h2 class="mb-sm-0 font-size-22">Добавление новой категории</h2>
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="{{ path('admin_shop_categories_list') }}">Категории</a>
+                        </li>
+                        <li class="breadcrumb-item active">Добавление категории</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <form action="{{ path('admin_shop_categories_save') }}" method="post">
+                        <div class="row">
+                            <h5 class="font-size-14 mb-4">
+                                <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                Параметры категории
+                            </h5>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label" for="formrow-email-input">Название</label>
+                                    <input type="text" class="form-control" id="categoryName"
+                                           placeholder="Название категории" name="categoryName">
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-check form-switch form-switch-lg mt-4" dir="ltr">
+                                    <input type="checkbox" class="form-check-input"
+                                           id="customSwitchsizelg" name='isPublished' >
+                                    <label class="form-check-label" for="customSwitchsizelg">Опубликовано</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <div class="row mt-5">
+                            <div class="col-lg-6">
+                                <h5 class="font-size-14 mb-4">
+                                    <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                    Параметры страницы
+                                </h5>
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="specificSizeInputGroupUsername">Адрес страницы</label>
+                                    <div class="input-group">
+                                        <div class="input-group-text">example.test/</div>
+                                        <input type="text" class="form-control" id="alias"
+                                               placeholder="alias" name="alias">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="formrow-firstname-input">Meta заголовок</label>
+                                    <input type="text" class="form-control" id="formrow-firstname-input"
+                                           placeholder="Meta-Title" name="metaTitle">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="formrow-email-input">Meta описание</label>
+                                    <input type="text" class="form-control" id="formrow-email-input"
+                                           placeholder="Meta-Description" name="metaDescription">
+                                </div>
+
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <h5 class="font-size-14 mb-4">
+                                <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                Описание категории
+                            </h5>
+                            <div class="col-sm-6">
+                                <label>
+                                    <textarea name="productDescription"></textarea>
+                                </label>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <div class="row">
+                            <div class="col-sm">
+                                <div class="mb-4">
+                                    {% include 'admin/common/_btn.html.twig' with {'title': 'Сохранить'} only %}
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+
+    <script src="/assets/admin/libs/ckeditor/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace( 'productDescription' );
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#categoryName').bind('change keyup input click', function(){
+                $('#alias').val(urlLit($('#categoryName').val(),0))
+            });
+        });
+    </script>
+{% endblock %}

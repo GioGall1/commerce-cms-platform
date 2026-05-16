@@ -1,0 +1,47 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Hello SiteBaseController!{% endblock %}
+
+{% block page %}
+    <div class="holder breadcrumbs-wrap mt-0">
+        <div class="container">
+            <ul class="breadcrumbs">
+                <li>
+                    <a href="{{ path('site_page_index') }}">Главная</a>
+                </li>
+                <li>
+                    <span>Моя учетная запись</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="holder">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 aside aside--left">
+                    <div class="list-group">
+                        <a href="{{ path('site_page_account') }}" class="list-group-item">Информация</a>
+                        <a href="{{ path('site_wishlist_index') }}" class="list-group-item">Список желаемого</a>
+                        <a href="{{ path('site_user_account-history') }}" class="list-group-item">История заказов</a>
+                        <a href="{{ path('app_logout') }}" class="list-group-item">Выйти</a>
+                    </div>
+                </div>
+                <div class="col-md-14 aside">
+                    <h1 class="mb-3">Список желаемого</h1>
+                    <div class="empty-wishlist js-empty-wishlist text-center py-3 py-sm-5 d-none" style="opacity: 0;">
+                        <h3>Ваш список желаемого пуст</h3>
+                        <div class="mt-5">
+                            <a href="/products" class="btn">Перейти в каталог</a>
+                        </div>
+                    </div>
+                    <div class="prd-grid-wrap position-relative">
+                        <div class="prd-grid prd-grid--wishlist data-to-show-3 data-to-show-lg-3 data-to-show-md-2 data-to-show-sm-2 data-to-show-xs-1">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+{% endblock %}

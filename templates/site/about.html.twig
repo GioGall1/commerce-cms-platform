@@ -1,0 +1,225 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Hello SiteBaseController!{% endblock %}
+
+{% block page %}
+    <div class="holder mt-0 py-3 py-sm-5 py-md-10 bg-cover lazyloaded row">
+
+        <div class="container">
+            <div class="row">
+                <div class="col-8 col-md-8 col-xl-8 ml-8">
+                        <h1>О НАС</h1>
+                        <p class="d-none d-md-block">Demo Store показывает типовую структуру интернет-магазина с каталогом, контентными страницами, заказами и личным кабинетом.</p>
+                        <p>Эта страница оставлена как пример редактируемого контентного раздела.</p>
+                        <p>Тексты и изображения в публичной версии являются демонстрационными.</p>
+                </div>
+                <div class="col-xl-8">
+                    <img src="/assets/site/images/pages/slide111-2.jpg">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="holder">
+        <div class="container">
+            <div class="title-wrap text-center">
+                <h2 class="h1-style">Наши преимущества</h2>
+            </div>
+            <div class="text-icn-blocks-row">
+                <div class="text-icn-block">
+                    <div class="icn">
+                        <i class="icon-shopping-1"></i>
+                    </div>
+                    <div class="text">
+                        Demo e-commerce storefront
+                    </div>
+                </div>
+                <div class="text-icn-block">
+                    <div class="icn">
+                        <i class="icon-box-1"></i>
+                    </div>
+                    <div class="text">
+                        Доставка по всей Российской Федерации
+                    </div>
+                </div>
+
+                <div class="text-icn-block">
+                    <div class="icn">
+                        <i class="icon-call-center"></i>
+                    </div>
+                    <div class="text">
+                        Профессиональные консультации по всей продукции нашего каталога
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="holder py-4 py-md-7 bgcolor">
+        <div class="container">
+            <div class="row fact-blocks-row lazyloaded">
+                <div class="col-sm-6">
+                    <div class="fact-block">
+                        <div class="title">Европейский сервис</div>
+                        <div class="text">Мы гарантируем высокое качество и оригинальность представленной на сайте
+                            продукции, максимально информируем покупателя о каждом товаре. Все косметические средства
+                            нашего каталога имеют необходимые сертификаты, которые мы предоставляем по запросу нашим
+                            покупателям в любое время.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="fact-block">
+                        <div class="title">Больше продаж</div>
+                        <div class="text">Вся организация нашей деятельности направлена на реализацию главного принципа
+                            компании — создания для наших клиентов максимально удобного условия сотрудничества с нами.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="fact-block">
+
+                        <div class="title">Довольные клиенты</div>
+                        <div class="text">Мы ценим время наших покупателей! Используя удобную навигацию сайта, оформить
+                            заказ и его быструю доставку не составит труда: вы выбираете товар, и он будет
+                            отправлена вам курьером прямо домой или в офис в то время, которое удобно именно вам!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="holder holder-subscribe-full lazyloaded">
+        <div class="circle_decor_wrap">
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 150 150"
+                 style="enable-background:new 0 0 150 150; " xml:space="preserve" class="circle_decor circle_decor--tl"><defs>
+                    <filter x="0" y="0" width="100%" height="100%" id="dropshadow_1_003" filterUnits="userSpaceOnUse">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="2"></feGaussianBlur>
+                        <feOffset dx="-3" dy="0" result="offsetblur"></feOffset>
+                        <feMerge>
+                            <feMergeNode></feMergeNode>
+                            <feMergeNode in="SourceGraphic"></feMergeNode>
+                            <feMergeNode in="SourceGraphic"></feMergeNode>
+                        </feMerge>
+                    </filter>
+                    <filter x="0" y="0" width="100%" height="100%" id="dropshadow_2_003" filterUnits="userSpaceOnUse">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="2"></feGaussianBlur>
+                        <feOffset dx="3" dy="0" result="offsetblur"></feOffset>
+                        <feMerge>
+                            <feMergeNode></feMergeNode>
+                            <feMergeNode in="SourceGraphic"></feMergeNode>
+                            <feMergeNode in="SourceGraphic"></feMergeNode>
+                        </feMerge>
+                    </filter>
+                    <clipPath id="circle_decor_mask_003">
+                        <circle r="73.5" cx="75" cy="75"></circle>
+                    </clipPath>
+                </defs>
+                <path fill="#55C1AE"
+                      d="M74.933,148.5c-9.9,0-19.533-1.95-28.583-5.783c-8.75-3.699-16.6-9-23.333-15.734c-6.75-6.731-12.034-14.582-15.733-23.332C3.45,94.6,1.5,84.967,1.5,75.066c0-9.9,1.95-19.533,5.783-28.583c3.7-8.75,9-16.6,15.733-23.333S37.6,11.116,46.35,7.417c9.05-3.833,18.684-5.783,28.583-5.783c9.901,0,19.534,1.95,28.584,5.783c8.75,3.7,16.6,9,23.332,15.733c6.733,6.733,12.032,14.583,15.733,23.333c3.832,9.067,5.783,18.684,5.783,28.583c0,9.9-1.951,19.534-5.783,28.584c-3.701,8.75-9,16.6-15.733,23.332c-6.732,6.733-14.582,12.033-23.332,15.733C94.467,146.55,84.834,148.5,74.933,148.5z M75,13.783C41.25,13.783,13.783,41.25,13.783,75S41.25,136.217,75,136.217S136.217,108.75,136.217,75S108.75,13.783,75,13.783z"></path>
+                <circle r="5.8" cx="75" cy="7.8" fill-opacity="0.25" style="filter:url(#dropshadow_1_003)"
+                        clip-path="url(#circle_decor_mask_003)"></circle>
+                <circle r="5.8" cx="74" cy="142.5" fill-opacity="0.25" style="filter:url(#dropshadow_2_003)"
+                        clip-path="url(#circle_decor_mask_003)"></circle>
+                <path fill="#55C1AE"
+                      d="M81.101,7.712c0,3.346-2.761,6.059-6.164,6.059l0,0c-3.404,0-6.164-2.713-6.164-6.059l0,0c0-3.345,2.76-6.058,6.164-6.058l0,0C78.34,1.654,81.101,4.367,81.101,7.712L81.101,7.712z"></path>
+                <path fill="#55C1AE"
+                      d="M81.177,142.363c0,3.346-2.761,6.06-6.164,6.06l0,0c-3.404,0-6.164-2.714-6.164-6.06l0,0c0-3.345,2.76-6.058,6.164-6.058l0,0C78.416,136.306,81.177,139.019,81.177,142.363L81.177,142.363z"></path></svg>
+            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 150 150"
+                 style="enable-background:new 0 0 150 150; " xml:space="preserve" class="circle_decor circle_decor--br"><defs>
+                    <filter x="0" y="0" width="100%" height="100%" id="dropshadow_1_004" filterUnits="userSpaceOnUse">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="2"></feGaussianBlur>
+                        <feOffset dx="-3" dy="0" result="offsetblur"></feOffset>
+                        <feMerge>
+                            <feMergeNode></feMergeNode>
+                            <feMergeNode in="SourceGraphic"></feMergeNode>
+                            <feMergeNode in="SourceGraphic"></feMergeNode>
+                        </feMerge>
+                    </filter>
+                    <filter x="0" y="0" width="100%" height="100%" id="dropshadow_2_004" filterUnits="userSpaceOnUse">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="2"></feGaussianBlur>
+                        <feOffset dx="3" dy="0" result="offsetblur"></feOffset>
+                        <feMerge>
+                            <feMergeNode></feMergeNode>
+                            <feMergeNode in="SourceGraphic"></feMergeNode>
+                            <feMergeNode in="SourceGraphic"></feMergeNode>
+                        </feMerge>
+                    </filter>
+                    <clipPath id="circle_decor_mask_004">
+                        <circle r="73.5" cx="75" cy="75"></circle>
+                    </clipPath>
+                </defs>
+                <path fill="#55C1AE"
+                      d="M74.933,148.5c-9.9,0-19.533-1.95-28.583-5.783c-8.75-3.699-16.6-9-23.333-15.734c-6.75-6.731-12.034-14.582-15.733-23.332C3.45,94.6,1.5,84.967,1.5,75.066c0-9.9,1.95-19.533,5.783-28.583c3.7-8.75,9-16.6,15.733-23.333S37.6,11.116,46.35,7.417c9.05-3.833,18.684-5.783,28.583-5.783c9.901,0,19.534,1.95,28.584,5.783c8.75,3.7,16.6,9,23.332,15.733c6.733,6.733,12.032,14.583,15.733,23.333c3.832,9.067,5.783,18.684,5.783,28.583c0,9.9-1.951,19.534-5.783,28.584c-3.701,8.75-9,16.6-15.733,23.332c-6.732,6.733-14.582,12.033-23.332,15.733C94.467,146.55,84.834,148.5,74.933,148.5z M75,13.783C41.25,13.783,13.783,41.25,13.783,75S41.25,136.217,75,136.217S136.217,108.75,136.217,75S108.75,13.783,75,13.783z"></path>
+                <circle r="5.8" cx="75" cy="7.8" fill-opacity="0.25" style="filter:url(#dropshadow_1_004)"
+                        clip-path="url(#circle_decor_mask_004)"></circle>
+                <circle r="5.8" cx="74" cy="142.5" fill-opacity="0.25" style="filter:url(#dropshadow_2_004)"
+                        clip-path="url(#circle_decor_mask_004)"></circle>
+                <path fill="#55C1AE"
+                      d="M81.101,7.712c0,3.346-2.761,6.059-6.164,6.059l0,0c-3.404,0-6.164-2.713-6.164-6.059l0,0c0-3.345,2.76-6.058,6.164-6.058l0,0C78.34,1.654,81.101,4.367,81.101,7.712L81.101,7.712z"></path>
+                <path fill="#55C1AE"
+                      d="M81.177,142.363c0,3.346-2.761,6.06-6.164,6.06l0,0c-3.404,0-6.164-2.714-6.164-6.06l0,0c0-3.345,2.76-6.058,6.164-6.058l0,0C78.416,136.306,81.177,139.019,81.177,142.363L81.177,142.363z"></path></svg>
+        </div>
+        <div class="container">
+            <div class="row">
+                <div class="col-auto">
+                    <div class="subscribe-form-title-lg">Рассылка</div>
+                    <div class="subscribe-form-title-sm">Подпишитесь на наши еженедельные новости.</div>
+                </div>
+                <div class="col">
+                    <div class="subscribe-form">
+                        <form action="#">
+                            <div class="form-inline">
+                                <div class="form-control-wrap">
+                                    <input type="text" class="form-control" placeholder="Введите свой e-mail ...">
+                                    <svg preserveAspectRatio="none">
+                                        <rect x="2" y="2" rx="6" height="100%" width="100%"></rect>
+                                    </svg>
+                                    <span class="bottom"></span>
+                                </div>
+                                <button type="submit" class="btn btn--lg">подписаться</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="holder holder-mt-medium">
+        <div class="container">
+            <div class="title-wrap text-center ">
+                <h2 class="h1-style text-center">
+                    <a href="{{ path('site_blog_index') }}" title="View all">Последнее из блога</a>
+                </h2>
+                <div class="carousel-arrows" ></div>
+            </div>
+            <div class="post-prws post-prws-carousel post-prws--row js-post-prws-carousel"
+                 data-slick='{"slidesToShow": 3, "responsive": [{"breakpoint": 992,"settings": {"slidesToShow": 2 }},{"breakpoint": 480,"settings": {"slidesToShow": 1 }}]}'>
+                {% for post in posts %}
+                    <div class="post-prw-vert col">
+                        <a href="{{ path('site_blog_post', {'alias': post.getAlias})}}" class="post-prw-img image-hover-scale image-container"
+                           style="padding-bottom: 54.44%">
+                            {% if post.getImage is not null %}
+                                <img src="{{ post.getImage }}" data-src="{{ post.getImage }}" class="fade-up ls-is-cached w-100 lazyloaded" alt="{{ post.getTitle }}">
+                            {% else %}
+                                <img src="\assets\site\images\blog\blog-03.webp" data-src="\assets\site\images\blog\blog-03.webp" class="fade-up ls-is-cached lazyloaded" alt="{{ post.getTitle }}">
+                            {% endif %}
+                        </a>
+                        <h4 class="post-prw-title">
+                            <a href="/blog/post/{{ post.getAlias }}">{{ post.getTitle }}</a>
+                        </h4>
+                        <div class="post-prw-links">
+                            <div class="post-prw-date"><i class="icon-calendar1"></i>
+                                {{ post.getCreatedAt|date }}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,304 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+
+    <h1>Просмотр заказа</h1>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="invoice-title">
+                        <div class="d-flex align-items-start">
+
+                            <div class="flex-shrink-0">
+                                <div class="mb-4">
+                                    <h4 class="float-end font-size-16">Заказ № {{ order.getIdWithPrefix }}</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mb-1"> {{ order.getCreatedAt|date }}</p>
+                        <hr>
+                        <div class="row">
+                            <label for="changeStatus" class="col-sm-1 col-form-label display-1">
+                                <h4>Статус заказа</h4>
+                            </label>
+                            <div class="col-sm-1">
+                                <input id="currentStatus" type="hidden" value="{{ order.getStatus }}">
+                                <select class="form-select
+                                    {% if order.getStatus == 1 %}
+                                        btn-warning
+                                    {% elseif order.getStatus == 2 %}
+                                        btn-info
+                                    {% elseif order.getStatus == 3 %}
+                                        btn-success
+                                    {% else %}
+                                        btn-danger
+                                    {% endif %}
+                                        " id="changeStatus" aria-label="Статус заказа">
+                                    {% for status_key, status in available_statuses %}
+                                        <option value="{{ status_key }}"
+                                        {% if order.getStatus == status_key %}
+                                            selected="selected"
+                                        {% endif %}
+                                        >
+                                            {% if status == 'new' %}
+                                                Новый
+                                            {% elseif status == 'inProcess' %}
+                                                В процессе
+                                            {% elseif status == 'done' %}
+                                                Выполнен
+                                            {% elseif status == 'cancel' %}
+                                                Отменен
+                                            {% endif %}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-auto" id="buttonChangeStatusContainer" style="display: none;">
+                                <button type="submit" class="btn btn-primary" id="saveStatusButton">Сохранить
+                                    <span id="saveStatusButtonLoader" style="display: none;">
+                                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="false"></span>
+                                        <span class="visually-hidden">Loading...</span>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+
+
+                        <h4><span class="badge badge-soft-warning text-secondary">Ожидает оплаты</span></h4>
+                        <hr>
+                        <p class="mb-1">
+                            {{ order.getFio }}
+                        </p>
+                        <p class="mb-1">
+                            <i class="mdi mdi-email align-middle me-1"></i>
+                            {{ order.getEmail }}
+                        </p>
+                        <p>
+                            <i class="mdi mdi-phone align-middle me-1"></i>
+                            {{ order.getPhone }}
+                        </p>
+                    </div>
+                    <hr class="my-4">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div>
+                                <h5 class="font-size-15 mb-3">Адрес доставки:</h5>
+                                {{ order.getAdress }}
+                                {% if  order.getChosenPost is not null %}
+                                    <br> Код точки самовывоза: {{ order.getChosenPost }}
+                                {% endif %}
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div>
+
+
+                                <div class="mt-4">
+                                    <h5 class="font-size-15">Способ оплаты:</h5>
+                                    <p class="mb-1">
+                                        {{ order.getPaymentType }}
+                                    </p>
+
+                                </div>
+                                <div class="mt-4">
+                                    <h5 class="font-size-15">Способ доставки:</h5>
+                                    <p class="mb-1">
+                                        {% if  order.getChosenPost is not null %}
+                                            {% if  order.getDeliveryType == 'sdek' %}
+                                                СДЭК (Самовывоз)
+                                            {% elseif order.getDeliveryType == 'boxberry' %}
+                                                Boxberry (Самовывоз)
+                                            {% endif %}
+
+                                        {% else %}
+                                            {% if  order.getDeliveryType == 'sdek' %}
+                                                СДЭК (Курьерская доставка)
+                                            {% elseif order.getDeliveryType == 'boxberry' %}
+                                                Boxberry (Курьерская доставка)
+                                            {% else %}
+                                                Курьерская доставка
+                                            {% endif %}
+                                        {% endif %}
+
+                                    </p>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="py-2 mt-3">
+                        <h5 class="font-size-15">Список товаров</h5>
+                    </div>
+                    <div class="p-4 border rounded">
+                        <div class="table-responsive">
+                            <table class="table table-nowrap align-middle mb-0">
+                                <thead>
+                                <tr>
+                                    <th style="width: 70px;">№</th>
+                                    <th width="50">Артикул</th>
+                                    <th>Товар</th>
+                                    <th class="text-end">Кол-во</th>
+                                    <th class="text-end" style="width: 120px;">Цена за шт</th>
+                                    <th class="text-end" style="width: 120px;">Сумма</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for orderItem in  order.getOrderItems %}
+                                    <tr>
+                                        <td scope="row">{{ loop.index }}</td>
+                                        <td>  {{ orderItem.getProduct.getSku|default('-') }}</td>
+                                        <td>
+                                            <h5 class="font-size-15 mb-1">
+                                                {{ orderItem.getProduct.getName }} <br>
+                                            </h5>
+                                            <p class="font-size-13 text-muted mb-0">{{ orderItem.getProduct.getBrand.getName }}</p>
+                                        </td>
+                                        <td class="text-end">
+                                            {{ orderItem.getQuantity }} <br>
+
+                                        </td>
+                                            <td class="text-end">
+                                                {% if orderItem.getPrice > 0 %}
+                                                    <span style="font-size: 12px; text-decoration: line-through;">{{ orderItem.getPrice }} ₽</span>
+                                                {% endif %}
+                                                {{ orderItem.getPurchasePrice }} ₽
+                                            </td>
+                                            <td class="text-end">
+                                                {% if orderItem.getPrice > 0 %}
+                                                    <span style="font-size: 12px; text-decoration: line-through;">{{ orderItem.getPrice * orderItem.getQuantity }} ₽</span>
+                                                {% endif %}
+                                                {{ orderItem.getPurchasePrice * orderItem.getQuantity }} ₽
+                                            </td>
+                                    </tr>
+                                {% endfor %}
+
+                                {% if order.getGifts is not empty %}
+                                    <tr>
+                                        <th scope="row" colspan="7">Подарки</th>
+                                    </tr>
+                                {% endif %}
+
+                                {% for gift in  order.getGifts %}
+                                    <tr>
+                                        <td scope="row">{{ loop.index }}</td>
+                                        <td>  {{ gift.getProduct.getSku|default('-') }}</td>
+                                        <td>
+                                            <h5 class="font-size-15 mb-1">
+                                                {{ gift.getProduct.getName }} <br>
+                                            </h5>
+                                            <p class="font-size-13 text-muted mb-0">{{ gift.getProduct.getBrand.getName }}</p>
+                                        </td>
+                                        <td class="text-end">
+                                            {{ gift.getQuantity }} <br>
+                                        </td>
+                                        <td class="text-end">Бесплатно</td>
+                                        <td class="text-end"></td>
+                                    </tr>
+                                {% endfor %}
+                                {% if order.getDiscountAmount > 0 %}
+                                <tr>
+                                    <th scope="row" colspan="5" class="text-end">Скидка по купону</th>
+                                    <td class="text-end">{{ order.getDiscountAmount }} {{ order.getDiscountSign }}</td>
+                                </tr>
+                                {% endif %}
+                                <tr>
+                                    <th scope="row" colspan="5" class="text-end">Сумма ИТОГО</th>
+                                    <td class="text-end">{{ order.getTotalPrice }} ₽</td>
+                                </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="d-print-none mt-3">
+                        <div class="float-end">
+                            <a href="javascript:window.print()" class="btn btn-success waves-effect waves-light me-1"><i class="fa fa-print"></i></a>
+                            <a href="#" class="btn btn-primary w-md waves-effect waves-light">Сохранить</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // Событие на изменения статуса
+            $('#changeStatus').on('change', function (e) {
+                let currentStatus = $('#currentStatus').val();
+                let valueSelected = this.value;
+
+                if (currentStatus !== valueSelected) {
+                    $('#buttonChangeStatusContainer').show();
+
+                } else {
+                    $('#buttonChangeStatusContainer').hide();
+                }
+
+                if (valueSelected == 1) {
+                    $('#changeStatus').removeClass();
+                    $('#changeStatus').addClass("form-select btn-warning");
+                } else if (valueSelected == 2) {
+                    $('#changeStatus').removeClass();
+                    $('#changeStatus').addClass("form-select btn-info ");
+                }  else if (valueSelected == 3) {
+                    $('#changeStatus').removeClass();
+                    $('#changeStatus').addClass("form-select btn-success ");
+                } else {
+                    $('#changeStatus').removeClass();
+                    $('#changeStatus').addClass("form-select btn-danger");
+
+                }
+            });
+
+            // Сохранение статуса
+            $('#saveStatusButton').on('click', function (e) {
+
+                let valueSelected = $('#changeStatus').val();
+
+                let request = {
+                    newStatus: valueSelected,
+                    orderId: {{ order.getId }},
+                }
+
+                $.ajax({
+                    url: '{{ path('admin_shop_orders_change_status', {'orderId': order.getId}) }}',
+                    method: 'post',
+                    dataType: 'json',
+                    data: JSON.stringify(request),
+                    beforeSend: function() {
+                        $('#saveStatusButtonLoader').show();
+                    },
+                    complete: function() {
+                        $('#saveStatusButtonLoader').hide();
+                    },
+                    success: function(response){
+                        if(response.status) {
+                            alertify.success('<i class="mdi mdi-check-all "></i>  Статус заказа успешно изменен!');
+                            $('#buttonChangeStatusContainer').hide();
+                            $('#currentStatus').val(valueSelected);
+                        } else {
+                            alertify.error('<i class="mdi mdi-close-outline"></i> Ошибка при изменении статуса заказа!');
+                        }
+                    }
+                });
+
+            });
+
+        });
+    </script>
+{% endblock %}

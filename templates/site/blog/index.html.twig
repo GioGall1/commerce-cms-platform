@@ -1,0 +1,102 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Hello SiteBaseController!{% endblock %}
+
+{% block page %}
+
+<div class="page-content">
+    <div class="holder breadcrumbs-wrap mt-0">
+        <div class="container">
+            <ul class="breadcrumbs">
+                <li>
+                    <a href="{{ path('site_page_index') }}">Главная</a>
+                </li>
+                <li>
+                    <span>Наш блог</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="holder">
+        <div class="container">
+            <div class="page-title text-center">
+                <h1>Наш блог</h1>
+            </div>
+            <div class="row">
+                <div class="col-md-14 aside aside--content">
+                    <div class="post-prws-listing">
+                        {% for post in posts %}
+                        <div class="post-prw">
+                            <div class="row vert-margin-middle">
+                                <div class="post-prw-img col-md-7">
+                                    <a href="{{ path('site_blog_post', {'alias': post.getAlias})}}">
+                                        {% if post.getImage is not null %}
+                                            <img src="{{ post.getImage }}" data-src="{{ post.getImage }}" class="fade-up ls-is-cached lazyloaded" alt="{{ post.getTitle }}">
+                                        {% else %}
+                                            <img src="\assets\site\images\blog\blog-03.webp" data-src="\assets\site\images\blog\blog-03.webp" class="fade-up ls-is-cached lazyloaded" alt="{{ post.getTitle }}">
+                                        {% endif %}
+                                    </a>
+                                </div>
+                                <div class="post-prw-text col-md-11">
+                                    <div class="post-prw-links">
+                                        <div class="post-prw-date">
+                                            <i class="icon-calendar"></i>
+                                            {{ post.getCreatedAt|date|format_datetime(locale='ru') }}
+                                        </div>
+                                    </div>
+                                    <h4 class="post-prw-title">
+                                        <a href="{{ path('site_blog_post', {'alias': post.getAlias})}}">
+                                            {{ post.getTitle }}
+                                        </a>
+                                    </h4>
+                                    <div class="post-prw-teaser">
+
+                                    </div>
+                                    <div class="post-prw-btn">
+                                        <a href="{{ path('site_blog_post', {'alias': post.getAlias})}}" class="btn btn--sm">Прочитать</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+
+                    </div>
+{#                    <div class="pagination-wrap d-flex mt-4">#}
+{#                        <ul class="pagination mt-0">#}
+{#                            <li class="active"><a href="#">1</a></li>#}
+{#                            <li><a href="#">2</a></li>#}
+{#                            <li><a href="#">3</a></li>#}
+{#                            <li><a href="#">4</a></li>#}
+{#                            <li><a href="#">5</a></li>#}
+{#                        </ul>#}
+{#                    </div>#}
+                </div>
+                <div class="col-md-4 aside aside--sidebar aside--right aside--sticky js-sticky-collision">
+                    <div class="aside-content" style="transform: translate3d(0px, 0px, 0px);">
+                        <div class="aside-block">
+                            <h2 class="text-uppercase">Теги</h2>
+                            <ul class="tags-list">
+                                <li><a href="#">jeans</a></li>
+                                <li><a href="#">hand bags</a></li>
+                                <li><a href="#">gift card</a></li>
+                                <li><a href="#">goodwin</a></li>
+                                <li><a href="#">seiko</a></li>
+                                <li><a href="#">banita</a></li>
+                                <li><a href="#">foxic</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="aside-block">
+                            <h2 class="text-uppercase">Каталог</h2>
+                            <ul class="list list--nomarker">
+                                <li><a href="#">Авторизоваться</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

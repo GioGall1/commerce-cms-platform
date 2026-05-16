@@ -1,0 +1,307 @@
+<div class="hdr-content hdr-content-sticky">
+    <div class="container">
+        <div class="row">
+            <div class="col-auto show-mobile">
+                <div class="menu-toggle">
+                    <a href="#" class="mobilemenu-toggle">
+                        <i class="icon-menu"></i></a>
+                </div>
+            </div>
+            <div style="width: 150px" class="col-auto hdr-logo">
+                <a href="/" class="logo">
+                    <span>Demo Store</span>
+                </a>
+            </div>
+            <div class="hdr-nav hide-mobile nav-holder-s">
+            </div>
+            <div class="hdr-links-wrap col-auto ml-auto">
+                <div class="hdr-inline-link">
+                    <div class="search_container_desktop">
+                        <div class="dropdn dropdn_search dropdn_fullwidth">
+                            <a href="#" class="dropdn-link  js-dropdn-link only-icon"><i
+                                        class="icon-search"></i><span class="dropdn-link-txt">Поиск</span></a>
+                            <div class="dropdn-content">
+                                <div class="container">
+                                   {% include('site/search-row.html.twig') %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dropdn dropdn_wishlist">
+                        <a href="/account-wishlist" class="dropdn-link only-icon wishlist-link ">
+                            <i class="icon-heart"></i>
+                            <span class="dropdn-link-txt">Wishlist</span>
+                            <span class="wishlist-qty"></span>
+                        </a>
+                    </div>
+                    <div class="dropdn dropdn_account dropdn_fullheight hide-mobile">
+                        <a href="#" class="dropdn-link js-dropdn-link js-dropdn-link only-icon"
+                           data-panel="#dropdnAccount">
+                            <i class="icon-user"></i>
+                            <span class="dropdn-link-txt">Аккаунт</span>
+                        </a>
+                    </div>
+{#                    <div class="dropdn dropdn_fullheight minicart">#}
+{#                        <a href="#" class="dropdn-link js-dropdn-link minicart-link only-icon"#}
+{#                           data-panel="#dropdnMinicart">#}
+{#                            <i class="icon-basket"></i>#}
+{#                            <span class="minicart-qty">{{ cartItems|length }}</span>#}
+{#                            <span class="minicart-total hide-mobile">#}
+{#                                {% if cartTotalPrice is not null %}#}
+{#                                    {{ cartTotalPrice }} ₽#}
+{#                                {% endif %}#}
+{#                            </span>#}
+{#                        </a>#}
+{#                    </div>#}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="hdr">
+    <div class="hdr-topline hdr-topline--dark js-hdr-top">
+        <div class="container">
+            <div class="row flex-nowrap">
+                <div class="col hdr-topline-left hide-mobile">
+                    <div class="hdr-line-separate">
+                        <ul class="social-list list-unstyled">
+
+                            <li>
+                                <a href="#" target="_blank">
+                                    <i class="icon-vk"></i>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#" target="_blank">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="icon bi-telegram" viewBox="0 0 16 16">
+                                        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.287 5.906c-.778.324-2.334.994-4.666 2.01-.378.15-.577.298-.595.442-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294.26.006.549-.1.868-.32 2.179-1.471 3.304-2.214 3.374-2.23.05-.012.12-.026.166.016.047.041.042.12.037.141-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8.154 8.154 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629.093.06.183.125.27.187.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.426 1.426 0 0 0-.013-.315.337.337 0 0 0-.114-.217.526.526 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09z"></path>
+                                    </svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col hdr-topline-center">
+                    <div class="custom-text js-custom-text-carousel"
+                         data-slick='{"speed": 1000, "autoplaySpeed": 3000}'>
+                        {% for ticker in tickers %}
+                        <div class="custom-text-item">
+                            <span>{{ ticker.getContent|raw }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="col hdr-topline-right hide-mobile">
+                    <div class="hdr-inline-link">
+                        <div class="dropdn_language">
+                            <div class="dropdn dropdn_language dropdn_language--noimg dropdn_caret">
+                                <a href="#" class="dropdn-link js-dropdn-link"><span
+                                            class="js-dropdn-select-current">Русский</span><i
+                                            class="icon-angle-down"></i></a>
+                                <div class="dropdn-content">
+                                    <ul>
+                                        <li class="active"><a href="#">
+                                                <img src="/assets/site/images/flags/en.webp" alt="">Русский</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hdr_container_desktop">
+                            <div class="dropdn dropdn_account dropdn_fullheight">
+                                {% if is_granted('IS_AUTHENTICATED_FULLY') %}
+
+                                    <a href="{{ path('site_page_account') }}" class="dropdn-link" data-panel="#dropdnAccount">
+                                        <i class="icon-user"></i><span class="dropdn-link-txt">Личный кабинет</span>
+                                    </a>
+                                {% else %}
+                                    <a href="#" class="dropdn-link js-dropdn-link" data-panel="#dropdnAccount">
+                                        <i class="icon-user"></i><span class="dropdn-link-txt">Личный кабинет</span>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hdr-content">
+        <div class="container">
+            <div class="row">
+                <div class="col-auto show-mobile">
+                    <div class="menu-toggle"><a href="#" class="mobilemenu-toggle"><i class="icon-menu"></i></a>
+                    </div>
+                </div>
+                <div style="width: 150px" class="col-auto hdr-logo">
+                    <a href="{{ path('site_page_index') }}" class="logo">
+                        <span>Demo Store</span>
+                    </a>
+                </div>
+                <div class="hdr-nav hide-mobile nav-holder justify-content-center px-4">
+                    <ul class="mmenu mmenu-js">
+                        <li class="mmenu-item--mega">
+                            <a href="/products">Каталог</a>
+                            <div class="mmenu-submenu mmenu-submenu">
+                                <div class="mmenu-submenu-inside">
+                                    <div class="container">
+                                        <div class="mmenu-left width-25">
+                                            <div class="mmenu-bnr-wrap ">
+                                                <a href="/products" class="image-hover-scale justify-content-center">
+                                                    <img src="/assets/site/images/menu/uhod_011.jpg" alt="">
+                                                </a>
+                                                <a href="/products">
+                                                    <h3 class="justify-content-center" >Новинки DEV</h3>
+                                                </a>
+
+                                            </div>
+
+                                        </div>
+                                        <div class="mmenu-cols column-4">
+
+                                            <div class="mmenu-col">
+                                                <h3 class="submenu-title"><a href="#">Каталог</a>
+                                                </h3>
+                                                <ul class="submenu-list">
+                                                    {% for category_item in categories %}
+                                                        <li>
+                                                            <a href="/category/{{ category_item.getAlias }}"
+                                                               title="{{ category_item.getName }}">
+                                                                {{ category_item.getName }}</a>
+                                                        </li>
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                            <div class="mmenu-col">
+                                                <h3 class="submenu-title"><a href="#">Теги</a>
+                                                </h3>
+                                                <ul class="submenu-list">
+                                                    {% for tag in tags %}
+                                                        <li>
+                                                            <a href="/tag/{{ tag.getAlias }}" title="{{ tag.getName }}"
+                                                               class="open">
+                                                                {{ tag.getName }}</a>
+                                                        </li>
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                            <div class="mmenu-col">
+                                                <h3 class="submenu-title"><a href="#">Бренды</a></h3>
+                                                <ul class="submenu-list">
+                                                    {% for brand in brands %}
+                                                        <li>
+                                                            <a href="/brand/{{ brand.getAlias }}"
+                                                               title="{{ brand.getName }}"
+                                                               class="open">
+                                                                {{ brand.getName }}</a>
+                                                        </li>
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <li><a href="{{ path('site_page_site_about') }}">О нас</a></li>
+                        <li class="mmenu-item--mega">
+                            <a href="#">Где купить</a>
+                            <div class="mmenu-submenu mmenu-submenu">
+                                <div class="mmenu-submenu-inside">
+                                    <div class="container">
+                                        <div class="mmenu-cols column-4">
+
+                                            <div class="mmenu-col">
+                                                <h3 class="submenu-title"><a href="#">Marketplace</a>
+                                                </h3>
+                                                <ul class="submenu-list">
+                                                    <li>
+                                                        <a href="#">
+                                                            <img src="/assets/site/images/icons/yandex.ico" alt="Yandex">
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="mmenu-col">
+                                                <h3 class="submenu-title">
+                                                    <a href="#">Marketplace</a></h3>
+                                                <ul class="submenu-list">
+                                                    <li>
+                                                        <a href="#">
+                                                            <img src="/assets/site/images/icons/wb.ico" alt="WB">
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                            <div class="mmenu-col">
+                                                <h3 class="submenu-title"><a href="#" style="margin-left: 35px">Marketplace</a></h3>
+                                                <ul class="submenu-list">
+                                                    <li>
+                                                        <a href="#">
+                                                            <img src="/assets/site/images/icons/ozon.ico" alt="Ozon">
+                                                        </a>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li><a href="{{ path('site_contacts_index') }}">Контакты</a></li>
+
+                    </ul>
+                </div>
+                <div class="hdr-links-wrap col-auto ml-auto">
+                    <div class="hdr-inline-link">
+                        <div class="search_container_desktop">
+                            <div class="dropdn dropdn_search dropdn_fullwidth">
+                                <a href="#" class="dropdn-link  js-dropdn-link only-icon">
+                                    <i class="icon-search"></i>
+                                    <span class="dropdn-link-txt">Поиск</span>
+                                </a>
+                                <div class="dropdn-content">
+                                    <div class="container">
+                                       {% include('site/search-row.html.twig') %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdn dropdn_wishlist">
+                            <a href="{{ path('site_wishlist_index') }}" class="dropdn-link only-icon wishlist-link ">
+                                <i class="icon-heart"></i>
+                                <span class="dropdn-link-txt">Wishlist</span>
+                                <span class="wishlist-qty"></span>
+                            </a>
+                        </div>
+                        <div class="hdr_container_mobile">
+                            <div class="dropdn dropdn_account dropdn_fullheight ">
+                                <a href="#" class="dropdn-link js-dropdn-link" data-panel="#dropdnAccount">
+                                    <i class="icon-user" title="Account"></i>
+                                </a>
+                            </div>
+                        </div>
+{#                        <div class="dropdn dropdn_fullheight minicart">#}
+{#                            <a href="#" class="dropdn-link js-dropdn-link minicart-link"#}
+{#                               data-panel="#dropdnMinicart">#}
+{#                                <i class="icon-basket"></i>#}
+{#                                <span class="minicart-qty" id="cart-qty"#}
+{#                                      data-cart-qty="{{ cartItems|length }}">{{ cartItems|length }}</span>#}
+{#                                <span class="minicart-total hide-mobile" id="cart-total-price"#}
+{#                                      data-cart-total-price="{{ cartTotalPrice }}">#}
+{#                                    {% if cartTotalPrice is not null and cartTotalPrice > 0 %}#}
+{#                                        {{ cartTotalPrice }} ₽#}
+{#                                    {% endif %}#}
+{#                                </span>#}
+{#                            </a>#}
+{#                        </div>#}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,53 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Сброс пароляd{% endblock %}
+
+{% block page %}
+    <div class="breadcrumb-area section-space--breadcrumb">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <!--=======  breadcrumb wrapper  =======-->
+                    <div class="breadcrumb-wrapper">
+                        <h2 class="page-title">Восстановление пароля</h2>
+                        <ul class="breadcrumb-list">
+                            <li><a href="{{ path('site_page_index') }}">Главная страница</a></li>
+                            <li class="active">Восстановление пароля</li>
+                        </ul>
+                    </div>
+                    <!--=======  End of breadcrumb wrapper  =======-->
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="holder mb-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-6">
+
+                    <div class="form-wrapper">
+                        {% for flash_error in app.flashes('reset_password_error') %}
+                            <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+                        {% endfor %}
+
+                        <form name="reset_password_request_form" method="post">
+                            <div class="form-group">
+                                <label for="reset_password_request_form_email"></label>
+                                <input type="email" name="reset_password_request_form[email]" id="reset_password_request_form_email" class="form-control" placeholder="E-mail" autocomplete="email" required="required" autofocus="email">
+                                <small>
+                                    Напишите ваш email адрес и мы отправим вам письмо со ссылкой для сброса пароля.
+                                </small>
+                            </div>
+
+                            {{ form_row(requestForm._token) }}
+
+                            <button class="button-registration theme-button--alt">Сбросить пароль</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

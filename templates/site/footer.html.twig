@@ -1,0 +1,129 @@
+<div class="holder ">
+    <div class="footer-shop-info">
+        <div class="container">
+            <div class="text-icn-blocks-bg-row">
+                <div class="text-icn-block-footer">
+                    <div class="icn">
+                        <i class="icon-trolley"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Быстрая доставка</h4>
+                        <p>Сверхбыстрая доставка.Ваш заказ будет доставлен после того, как все ваши товары будут доступны.</p>
+                    </div>
+                </div>
+                <div class="text-icn-block-footer">
+                    <div class="icn">
+                        <i class="icon-currency"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Лучшая цена</h4>
+                        <p>Мы незамедлительно сопоставим цены на продукты основных онлайн-конкурентов и местных конкурентов.</p>
+                    </div>
+                </div>
+                <div class="text-icn-block-footer">
+                    <div class="icn">
+                        <i class="icon-diplom"></i>
+                    </div>
+                    <div class="text">
+                        <h4>Гарантия</h4>
+                        <p>Demo storefront for content, catalog and order management.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="footer-top">
+    <div class="container">
+        <div class="row mt-0">
+            <div class="col-lg col-xl last-mobile col-no-collapsed">
+                <div class="footer-block">
+                    <div class="collapsed-content">
+                        <ul>
+                            <li>Тел. <a href="tel:+10000000000">+1 (000) 000-00-00</a></li>
+                            <li>Эл. почта: <a href="mailto:admin@example.test">admin@example.test</a></li>
+                            <li>Demo Store</li>
+
+
+                        </ul>
+                    </div>
+                    <ul class="social-list">
+
+                        <li>
+                            <a href="#" target="_blank">
+                                <i class="icon-vk"></i>
+                            </a>
+                        </li>
+                       <li>
+                           <a href="#" target="_blank">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-telegram" viewBox="0 0 16 16">
+                                   <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.287 5.906c-.778.324-2.334.994-4.666 2.01-.378.15-.577.298-.595.442-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294.26.006.549-.1.868-.32 2.179-1.471 3.304-2.214 3.374-2.23.05-.012.12-.026.166.016.047.041.042.12.037.141-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8.154 8.154 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629.093.06.183.125.27.187.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.426 1.426 0 0 0-.013-.315.337.337 0 0 0-.114-.217.526.526 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09z"></path>
+                               </svg>
+                           </a>
+                       </li>
+                    </ul>
+
+                </div>
+            </div>
+            <div class="col-lg col-xl">
+                <div class="footer-block collapsed-mobile">
+                    <div class="title">
+                        <h4>Информация</h4>
+                        <span class="toggle-arrow"><span></span><span></span></span>
+                    </div>
+                    <div class="collapsed-content">
+                        <ul>
+                            <li><a href="{{ path('site_page_site_about') }}">О нас</a></li>
+                            <li><a href="{{ path('site_contacts_index') }}">Связаться с нами</a></li>
+                            <li><a href="#">Условия и положения</a></li>
+                            <li><a href="/delivery#vozvrat">Возврат и обмен</a></li>
+                            <li><a href="{{ path('site_page_site_delivery') }}">Оплата и доставка</a></li>
+                            <li><a href="{{ path('site_page_consent') }}" target="_blank">Соглашение</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg col-xl">
+                <div class="footer-block collapsed-mobile">
+                    <div class="title">
+                        <h4>Категории</h4>
+                        <span class="toggle-arrow"><span></span><span></span></span>
+                    </div>
+                    <div class="collapsed-content">
+                        <ul>
+                            {% for category_item in categories %}
+                                <li>
+                                    <a href="/category/{{ category_item.getAlias }}"
+                                       title="{{ category_item.getName }}">
+                                        {{ category_item.getName }}</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg col-xl">
+                <div class="footer-block collapsed-mobile">
+                    <div class="title">
+                        <h4>Оплата товара при получении. Безопасные платежи</h4>
+                        <span class="toggle-arrow"><span></span><span></span></span>
+                    </div>
+                    <div class="collapsed-content">
+                        <ul>
+                            <img src="/assets/site/images/icons/mastercard.png" alt="mastercard">
+                            <img class="pl-2" src="/assets/site/images/icons/Visa.png" alt="visa">
+                            <img class="pl-2" src="/assets/site/images/icons/mir.png" alt="mir">
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="footer-bottom footer-bottom--bg">
+    <div class="container">
+        <div class="footer-copyright text-center">
+            <a href="#">Demo Store</a> ©2021
+        </div>
+    </div>
+</div>

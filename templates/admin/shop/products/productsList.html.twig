@@ -1,0 +1,758 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+    <!-- start page title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <div class="row">
+                    <h4 class="mb-sm-0 font-size-18">Список товаров</h4>
+                </div>
+                <div class="row">
+                    <div class="page-title-right">
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item">
+                                <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                            </li>
+                            <li class="breadcrumb-item active">Каталог товаров</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- end page title -->
+
+    <div class="row">
+        <div class="col-lg-12">
+
+            <div class="collapse" id="collapseProductFilter">
+                <input type="hidden" id="exportAll" name="exportAll" value="0">
+                <div class="card card-body">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    {% if tags is defined %}
+                                        <h5 class="font-size-14 mb-4">
+                                            <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                            Показать товары с тегами
+                                        </h5>
+                                        <label for="choices-multiple-remove-button"></label>
+                                        <select class="choices  form-control" data-trigger name="tags[]"
+                                                id="choices-multiple-remove-button" multiple>
+                                            {% for tag in tags %}
+                                                <option value="{{ tag.getId }}">
+                                                    {{ tag.getName }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    {% if categories is defined %}
+                                        <h5 class="font-size-14 mb-4">
+                                            <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                            Показать товары в категориях
+                                        </h5>
+                                        <label for="choices-categories"></label>
+                                        <select class="choices form-control" data-trigger name="categories[]" id="choices-categories" multiple>
+                                            {% for category in categories %}
+                                                <option value="{{ category.getId }}">
+                                                    {{ category.getName }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    {% if brands is defined %}
+                                        <h5 class="font-size-14 mb-4">
+                                            <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                            Фильтр по брендам:
+                                        </h5>
+                                        <label for="choices-brands"></label>
+                                        <select class="choices form-control" data-trigger name="brands[]" id="choices-brands" multiple>
+                                            {% for brand in brands %}
+                                                <option value="{{ brand.getId }}">
+                                                    {{ brand.getName }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-sm">
+                            <div class="mb-4 d-inline">
+                                <a href="/admin/shop/products/add" class="send-ajax btn btn-outline-primary waves-effect waves-light" >
+                                    <i class="bx bx-plus me-1"></i> Добавить товар
+                                </a>
+                            </div>
+                            <div class="mb-2 d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a class="btn btn-primary" data-bs-toggle="collapse" href="#collapseProductFilter" role="button" aria-expanded="false" aria-controls="collapseExample">
+                                    Фильтр товаров
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end row -->
+
+                    <div class="row">
+                        <div class="table-responsive">
+
+                            <table class="table align-middle datatable display responsive dt-responsive table-check nowrap no-footer" role="grid" width="100%">
+                                <thead>
+                                <tr class="bg-transparent" role="row">
+                                    <th
+                                            width="30"
+                                    >
+                                        <div class="form-check font-size-16">
+                                            <input type="checkbox" name="check" class="form-check-input"
+                                                   id="checkAll">
+                                            <label class="form-check-label" for="checkAll"></label>
+                                        </div>
+                                    </th>
+
+                                    <th width="30">ID</th>
+                                    <th width="50">Артикул</th>
+                                    <th width="50">
+                                        Фото <a class="toggle-vis align-content-end" data-column="3">
+                                            <i class="fas  fa-eye-slash"></i>
+                                        </a>
+                                    </th>
+                                    <th width="150px" class="w-100" aria-label="Наименование товара">
+                                        Наименование
+                                    </th>
+                                    <th aria-label="Кол-во на складе">
+                                        Склад
+                                    </th>
+                                    <th aria-label="Стоимость товара">
+                                        Стоимость
+                                    </th>
+                                    <th>Категория</th>
+                                    <th >Статус
+                                        <a class="toggle-vis align-content-end" data-column="8">
+                                            <i class="fas  fa-eye-slash"></i>
+                                        </a>
+                                    </th>
+                                    <th tabindex="0" style="min-width: 123px;">
+                                        Действия
+                                        <a class="toggle-vis align-content-end" data-column="9">
+                                            <i class="fas  fa-eye-slash"></i>
+                                        </a>
+                                    </th>
+                                </tr>
+                                </thead>
+                                <tbody>
+
+{#                                {% for product in products %}#}
+{#                                    <tr class="{{ cycle(['even', 'odd'], loop.index0) }}" id="id{{ product.getId }}">#}
+{#                                        <td class="sorting_1">#}
+{#                                            <div class="form-check font-size-16">#}
+{#                                                <label>#}
+{#                                                    <input type="checkbox" class="form-check-input datatable_select_checkbox">#}
+{#                                                </label>#}
+{#                                                <label class="form-check-label"></label>#}
+{#                                            </div>#}
+{#                                        </td>#}
+
+{#                                        <td>#}
+{#                                            <a href="javascript: void(0);" class="text-dark fw-medium">#}
+{#                                                #{{ product.getId }}#}
+{#                                            </a>#}
+{#                                        </td>#}
+{#                                        <td>#}
+{#                                            <a href="{{ path('admin_shop_products_edit', {'productId': product.getId}) }}" class="text-dark fw-medium">#}
+{#                                                {{ product.getSku|default('-') }}#}
+{#                                            </a>#}
+{#                                        </td>#}
+{#                                        <td>#}
+{#                                            {% if product.getProductImages[0].getName is defined %}#}
+{#                                                <img src="{{ product.getProductImages[0].getName }}" class="img-thumbnail" alt="{{ produdct.getName }}">#}
+
+{#                                            {% else %}#}
+{#                                                <svg class="bd-placeholder-img img-thumbnail" width="75" height="75"#}
+{#                                                     xmlns="http://www.w3.org/2000/svg" role="img"#}
+{#                                                     aria-label="A generic square placeholder image with a white border around it, making it resemble a photograph taken with an old instant camera: 200x200"#}
+{#                                                     preserveAspectRatio="xMidYMid slice" focusable="false"><title>Нет фото</title>#}
+{#                                                    <rect width="100%" height="100%" fill="#868e96"></rect>#}
+{#                                                    <text x="20%" y="50%" fill="#dee2e6" dy=".3em">FOTO</text>#}
+{#                                                </svg>#}
+{#                                            {% endif %}#}
+{#                                        </td>#}
+{#                                        <td>#}
+{#                                            <code class="highlighter-rouge">  {{ product.getBrand.getName }}</code> {{ product.getName }}#}
+{#                                            <br>#}
+{#                                            {% for tag in  product.getTags %}#}
+{#                                                <p class="badge bg-light text-dark">{{ tag.getName }}</p>#}
+{#                                            {% endfor %}#}
+
+{#                                        </td>#}
+
+{#                                        <td>{{ product.getAvailableInStock }} шт</td>#}
+{#                                        <td>{{ product.getPrice }} руб</td>#}
+{#                                        <td> {{ product.getCategory.getName }}</td>#}
+{#                                        <td>#}
+{#                                            <div class="form-check form-switch form-switch-lg mb-3" dir="ltr">#}
+{#                                                <label for="status_product_id_{{ product.getId }}"></label>#}
+{#                                                <input type="checkbox" class="isActiveCheckbox form-check-input" data-product-id="{{ product.getId }}"#}
+{#                                                       id="status_product_id_{{ product.getId }}" name="isActive"#}
+{#                                                        {% if product.isActive == true %}#}
+{#                                                checked#}
+{#                                                        {% endif %}>#}
+{#                                            </div>#}
+{#                                        </td>#}
+{#                                        <td>#}
+{#                                            <a class="btn btn-outline-secondary btn-sm edit"#}
+{#                                               href="{{ path('admin_shop_products_edit', {'productId': product.getId}) }}"#}
+{#                                               title="Редактировать"#}
+{#                                               target="_blank"#}
+{#                                            >#}
+{#                                                <i class="fas fa-pencil-alt"></i>#}
+{#                                            </a>#}
+
+{#                                            <a class="btn btn-outline-secondary btn-sm edit"#}
+{#                                               href="{{ path('site_products_show', {'alias': product.getAlias}) }}"#}
+{#                                               title="Открыть на сайте"#}
+{#                                               target="_blank"#}
+{#                                            >#}
+{#                                                <i class="fas fa-eye"></i>#}
+{#                                            </a>#}
+
+{#                                            <a class="btn btn-outline-danger btn-sm edit"#}
+{#                                               href="#"#}
+{#                                               title="Удалить"#}
+{#                                               data-name="{{ product.getName }}"#}
+{#                                               data-bs-toggle="modal"#}
+{#                                               data-href="{{ path('admin_shop_products_remove', {'productId': product.getId}) }}"#}
+{#                                               data-id="{{ product.getId }}"#}
+{#                                               data-bs-target="#modalRemove"#}
+{#                                            >#}
+{#                                                <i class="fas fa-trash"></i>#}
+{#                                            </a>#}
+{#                                        </td>#}
+{#                                    </tr>#}
+{#                                {% endfor %}#}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- end table responsive -->
+                </div>
+                <!-- end card body -->
+            </div>
+            <!-- end card -->
+        </div>
+        <!-- end col -->
+    </div>
+    <!-- end row -->
+    {{ include('/admin/common/_modal_remove.html.twig') }}
+{% endblock %}
+
+{% block css %}
+    {{ parent() }}
+
+    <link href="https://cdn.datatables.net/v/bs5/jszip-2.5.0/dt-1.13.4/b-2.3.6/b-html5-2.3.6/b-print-2.3.6/r-2.4.1/sc-2.1.1/datatables.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/responsive/2.4.1/css/responsive.dataTables.min.css" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/styles/choices.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+    <script src="{{ asset('/assets/admin/js/datatables.min.js') }}"></script>
+    <script src="{{ asset('assets/admin/js/choices.min.js') }}"></script>
+
+    <script>
+
+        choiseTag = new Choices("#choices-multiple-remove-button", {
+            removeItemButton: true,
+            removeItems: true,
+            duplicateItemsAllowed: false,
+            delimiter: ',',
+            loadingText: 'Loading...',
+            itemSelectText: 'Press to select',
+            position: 'bottom',
+            addItems: true,
+            addItemFilter: null,
+        })
+
+        choiseCategory = new Choices("#choices-categories", {
+            removeItemButton: true,
+            removeItems: true,
+            duplicateItemsAllowed: false,
+            delimiter: ',',
+            loadingText: 'Loading...',
+            itemSelectText: 'Press to select',
+            position: 'bottom',
+            addItems: true,
+            addItemFilter: null,
+        })
+
+        choiseBrand = new Choices("#choices-brands", {
+            removeItemButton: true,
+            removeItems: true,
+            duplicateItemsAllowed: false,
+            delimiter: ',',
+            loadingText: 'Loading...',
+            itemSelectText: 'Press to select',
+            position: 'bottom',
+            addItems: true,
+            addItemFilter: null,
+        })
+
+
+
+        $(document).ready(function () {
+            $(document).on("click", ".product_filter_select_tag", function () {
+                let tagId = $(this).data('tag-id')
+                let tagName = $(this).data('tag-name')
+
+                choiseTag.setChoices([{value: tagId, label: tagName, selected: true, disabled: false}, -1]);
+                $('#collapseProductFilter').collapse("show");
+                table.ajax.reload()
+            })
+
+            $(document).on("click", ".product_filter_select_brand", function (event) {
+
+                if (window.location.pathname !== "/admin/shop/products/") {
+                    ajaxLoadPage('/admin/shop/products/', this, event)
+                }
+
+                event.preventDefault();
+                let brandId = $(this).data('brand-id')
+                let brandName = $(this).data('brand-name')
+
+                choiseBrand.setChoices([{value: brandId, label: brandName, selected: true, disabled: false}, -1]);
+                $('#collapseProductFilter').collapse("show");
+                table.ajax.reload()
+            })
+
+            /**
+             * Show Datatable Products
+             *
+             * @type {*|jQuery}
+             */
+            if ($("#DataTables_Table_0_wrapper").length > 0) {
+                table.DataTable().destroy()
+            }
+            if ($("#DataTables_Table_0_wrapper").length === 0) {
+            table = $(".datatable").DataTable(
+                {
+                    rowId: function(data) {
+                        return 'id'+data.id;
+                    },
+                    alias: function(data) {
+                        return data;
+                    },
+                    dom:'<"html5buttons"B>Tfgitpr',
+                    responsive: false,
+                    serverSide: true,
+                    select: true,
+                    searching: true,
+                    processing: true,
+                    ordering:  false,
+                    deferRender: true,
+                    lengthMenu: [12],
+                    pageLength: false,
+                    ajax: {
+                        url: '{{ path('admin_shop_products_filtered') }}',
+                        data: function (d) {
+                            d.searchValue = $('.dataTables_filter').find('input[type=search]').val();
+                            d.tags =  $('#choices-multiple-remove-button').val() ?? [];
+                            d.categories =  $('#choices-categories').val() ?? [];
+                            d.brands =  $('#choices-brands').val() ?? [];
+                            d.exportAll =  $('#exportAll').val();
+                        },
+                    },
+                    columnDefs: [
+                        { "width": "120px", "targets": 3 }
+                    ],
+                    buttons: [
+                        {
+                            text: 'PDF',
+                            action: function ( e, dt, node, config ) {
+                                let exportAll = $('#exportAll');
+                                exportAll.val('1');
+                                let myTable = this;
+                                myTable.ajax.reload( function ( json ) {
+                                    $('.buttons-pdf').click();
+                                });
+                                exportAll.val('0');
+                                myTable.ajax.reload();
+                            }
+                        },
+                        {
+                            text: 'XLS',
+                            action: function ( e, dt, node, config ) {
+                                let exportAll = $('#exportAll');
+                                exportAll.val('1');
+                                let myTable = this;
+                                myTable.ajax.reload( function ( json ) {
+                                    $('.buttons-excel').click();
+                                });
+                                exportAll.val('0');
+                                myTable.ajax.reload();
+                            }
+                        },
+                        {
+                            text: 'CSV',
+                            action: function ( e, dt, node, config ) {
+                                let exportAll = $('#exportAll');
+                                exportAll.val('1');
+                                let myTable = this;
+                                myTable.ajax.reload( function ( json ) {
+                                    $('.buttons-csv').click();
+                                });
+                                exportAll.val('0');
+                                myTable.ajax.reload();
+                            }
+                        },
+                        {
+                            text: '<i class="fas fa-print"></i>',
+                            action: function ( e, dt, node, config ) {
+                                let exportAll = $('#exportAll');
+                                exportAll.val('1');
+                                let myTable = this;
+                                myTable.ajax.reload( function ( json ) {
+                                    $('.buttons-print').click();
+                                });
+                                exportAll.val('0');
+                                myTable.ajax.reload();
+                            }
+                        },
+                        'pdf', 'csv','excel', 'print'
+                    ],
+                    columns: [
+                        {
+                            data: 'test',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                    return `<div class="form-check font-size-16">
+                                                        <input type="checkbox" class="datatable_select_checkbox form-check-input">
+                                                        <label class="form-check-label"></label>
+                                                    </div>`;
+                                }
+                                return data;
+                            },
+                        },
+                        {data: 'id'},
+                        {
+                            data: 'sku',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                    let sku = '-';
+                                    if (row.sku !== null) {
+                                        sku = row.sku;
+                                    }
+
+                                    return ` <a href="/admin/shop/products/edit/` + row.id + `" class="text-dark fw-medium">
+                                                        ` + sku + `
+                                                    </a>`;
+                                }
+
+                                return data;
+                            },
+                        },
+                        {
+                            data: 'photo',
+                            width: '200px',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                    if (data === 'default') {
+                                        return `
+                                         <svg class="bd-placeholder-img img-thumbnail" width="75" height="75"
+                                                             xmlns="http://www.w3.org/2000/svg" role="img"
+                                                             aria-label="A generic square placeholder image with a white border around it, making it resemble a photograph taken with an old instant camera: 200x200"
+                                                             preserveAspectRatio="xMidYMid slice" focusable="false"><title>Нет фото</title>
+                                                            <rect width="100%" height="100%" fill="#868e96"></rect>
+                                                            <text x="20%" y="50%" fill="#dee2e6" dy=".3em">FOTO</text>
+                                                        </svg>
+                                        `
+                                    }
+                                    return `<img src="`+row.photo+`" class="img-thumbnail" alt="`+row.name+`">`;
+                                }
+
+                                return data;
+                            },
+                        },
+                        {
+                            data: 'name',
+                            width: '10%',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                    let htmlTags = '';
+
+                                    row.tags.forEach(function(tag) {
+                                        htmlTags += '<a class="badge bg-light text-dark m-1 product_filter_select_tag" data-tag-id="'+tag['id']+'" data-tag-name="'+tag['name']+'">'+tag['name']+'</a>';
+                                    });
+
+
+                                    return '<div class="datatable_product_name">'+ row.name +`</div><br>
+                                          <code class="product_filter_select_brand highlighter-rouge" data-brand-id="`+row.brand.id+`" data-brand-name="`+row.brand.name+`"> `+row.brand.name+`</code>
+                                    `+htmlTags;
+                                }
+
+                                return data;
+                            },
+                        },
+                        {
+                            data: 'stock',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                    return  row.stock+' шт';
+                                }
+
+                                return data;
+                            },
+                        },
+                        {
+                            data: 'price',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                    console.log('display :' + row.id)
+                                    return  row.price+' руб';
+                                }
+
+                                return data;
+                            },
+                        },
+                        {data: 'category'},
+                        {
+                            data: 'isActive',
+                            width: '20%',
+                            render: function (isActive, type, row, meta) {
+                                if (type === 'display') {
+                                    let checked = '';
+                                    if (isActive) {
+                                        checked = 'checked';
+                                    }
+
+                                    return `<div class="form-check form-switch form-switch-lg mb-3" dir="ltr">
+                                                        <label for="status_product_id_` + row.id + `"></label>
+                                                        <input type="checkbox" class="isActiveCheckbox form-check-input" data-product-id="` + row.id + `"
+                                                         id="status_product_id_` + row.id + `" name="isActive" ` + checked + `>
+                                                    </div>`;
+                                }
+
+                                return isActive;
+                            },
+                        },
+                        {
+                            data: 'action',
+                            render: function (data, type, row, meta) {
+                                if (type === 'display') {
+                                    return `
+                                     <a class="send-ajax btn btn-outline-secondary btn-sm edit"
+                                                       href="/admin/shop/products/edit/`+row.id+`"
+                                                       title="Редактировать"
+                                                    >
+                                                        <i class="fas fa-pencil-alt"></i>
+                                                    </a>
+
+                                                    <a class="btn btn-outline-secondary btn-sm edit"
+                                                       href="/product/` + row.alias + `"
+                                                       title="Открыть на сайте"
+                                                       target="_blank"
+                                                    >
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+
+                                                    <a class="btn btn-outline-danger btn-sm edit"
+                                                       href="#"
+                                                       title="Удалить"
+                                                       data-name="`+row.name+`"
+                                                       data-bs-toggle="modal"
+                                                       data-href="/admin/shop/products/remove/`+row.id+`"
+                                                       data-id="`+row.id+`"
+                                                       data-bs-target="#modalRemove"
+                                                    >
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                    `;
+                                }
+
+                                return data;
+                            },
+                        },
+                    ],
+                }
+            )}
+            $('a.toggle-vis').on('click', function (e) {
+                e.preventDefault();
+
+                // Get the column API object
+                let column = table.column($(this).attr('data-column'));
+
+                // Toggle the visibility
+                column.visible(!column.visible());
+            });
+
+            choiseTag.passedElement.element.addEventListener(
+                'addItem',
+                function(event) {
+                    table.ajax.reload()
+                },
+                false,
+            );
+            choiseTag.passedElement.element.addEventListener(
+                'removeItem',
+                function(event) {
+                    table.ajax.reload()
+                },
+                false,
+            );
+            choiseCategory.passedElement.element.addEventListener(
+                'addItem',
+                function(event) {
+                    table.ajax.reload()
+                },
+                false,
+            );
+            choiseCategory.passedElement.element.addEventListener(
+                'removeItem',
+                function(event) {
+                    table.ajax.reload()
+                },
+                false,
+            );
+            choiseBrand.passedElement.element.addEventListener(
+                'addItem',
+                function(event) {
+                    table.ajax.reload()
+                },
+                false,
+            );
+            choiseBrand.passedElement.element.addEventListener(
+                'removeItem',
+                function(event) {
+                    table.ajax.reload()
+                },
+                false,
+            );
+        })
+
+
+        exampleModal = document.getElementById('modalRemove')
+        exampleModal.addEventListener('show.bs.modal', function (event) {
+            let button = event.relatedTarget
+            let name = button.getAttribute('data-name')
+            let href = button.getAttribute('data-href')
+            let id = button.getAttribute('data-id')
+
+            let modalTitle = exampleModal.querySelector('.modal-title')
+            let modalBodyInput = exampleModal.querySelector('.modal-body')
+            let modalAgreeButton = exampleModal.querySelector('#modal-agree-remove-button')
+            modalAgreeButton.setAttribute('data-href', href)
+            modalAgreeButton.setAttribute('data-id', id)
+
+
+            modalTitle.textContent = 'Подтверждение удаления'
+            $(modalBodyInput).html('Вы уверены, что хотите удалить товар <code class="highlighter-rouge">' + name + '</code>');
+        })
+
+        /**
+         * Удаление товара
+         */
+        $(document).on("click", "#modal-agree-remove-button", function () {
+            let href = this.getAttribute('data-href');
+            let id = this.getAttribute('data-id');
+            $.ajax({
+                url: href,
+                success: function (response) {
+                    if (response.status) {
+                        alertify.success('<i class="mdi mdi-check-all "></i>  Товар успешно удалён!');
+                        $('#id' + id).remove();
+                    } else {
+                        alertify.error('<i class="mdi mdi-close-outline"></i>  Ошибка при удалении товара!');
+                    }
+                    $('#modalRemove').modal('toggle');
+                }
+            });
+        });
+
+
+        /**
+         * Изменение статуса товара
+         */
+        $(document).on("click", ".isActiveCheckbox", function () {
+            console.log('change product status');
+
+            let newStatus = $(this).prop('checked');
+            let oldStatus = $(this).prop('checked') !== true;
+            let productId = $(this).data('product-id');
+
+            let request = {
+                productId: productId,
+                newStatus: newStatus,
+                oldStatus: oldStatus,
+            }
+
+            NProgress.start();
+            $.ajax({
+                url: '{{ path('admin_shop_products_change_status') }}',
+                data: JSON.stringify(request),
+                type: 'POST',
+                dataType: 'json',
+                beforeSend: () => {
+                    $('#id' + productId).addClass('row_loading');
+                    $(this).prop("disabled", true);
+                },
+                complete: () => {
+                    $('#id' + productId).removeClass('row_loading');
+                    $(this).prop("disabled", false);
+                },
+                success: response => {
+                    if (response.status) {
+                        if (newStatus) {
+                            alertify.success('<i class="mdi mdi-check-all "></i> Товар активирован ');
+                        } else {
+                            alertify.success('<i class="mdi mdi-check-all "></i> Товар деактивирован');
+                        }
+
+                    } else {
+                        alertify.error('<i class="mdi mdi-close-outline"></i> Ошибка при деактивации товара!');
+                        $(this).prop('checked', oldStatus)
+                    }
+                },
+                error: response => {
+                    console.log(response);
+                    $(this).prop('checked', oldStatus)
+                    alertify.error('<i class="mdi mdi-close-outline"></i> Ошибка при деактивации товара!');
+
+                }
+            });
+            NProgress.done();
+        })
+    </script>
+
+
+
+
+{% endblock %}

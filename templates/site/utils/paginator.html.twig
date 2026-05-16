@@ -1,0 +1,51 @@
+<div id="pagination">
+{% if p.hasToPaginate %}
+    {# Ссылки на страницы #}
+    <ul class="pagination justify-content-center">
+
+        {# Если есть предыдущая страница то переходим на неё #}
+        {% if p.hasPreviousPage  %}
+            <li class="page-item">
+                <a class="link-paginator" href="{{ path('site_products_products', {'page': p.getPreviousPage})}}&{{ filter_params_for_url|default('') }}">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+        {% endif %}
+
+        {# Лимит для вывода колличества страниц #}
+        {% set limit = 5 %}
+        {# Если текущая страница больше лимита то сдвигаем на лимит #}
+        {% set fromPage = p.currentPage > limit ? p.currentPage - limit : 1 %}
+        {# Если не больше максимальной страницы то прибавляем ещё лимит #}
+        {% set toPage = p.lastPage - p.currentPage >= limit ? p.currentPage + limit : p.lastPage %}
+        {% for i in fromPage..toPage %}
+            {% if i == p.currentPage %}
+                <li class="page-item active">
+                    <a class="link-paginator" href="#">{{ i }}</a>
+                </li>
+            {% else %}
+                <li class="page-item">
+                    <a class="link-paginator" href="{{ path('site_products_products', {'page': i})}}&{{ filter_params_for_url|default('')|raw }}">{{ i }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+
+        {# Если есть следующая страница то переходит на неё #}
+        {% if p.hasNextPage %}
+            <li class="page-item">
+                <a class="link-paginator" href="{{ path('site_products_products', {'page':  p.getNextPage})}}&{{ filter_params_for_url|default('')|raw }}">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            {# Если нет то дисейбл #}
+        {% else %}
+            <li class="page-item disabled">
+                <a class="link-paginator" href="#">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+        {% endif %}
+    </ul>
+
+{% endif %}
+</div>

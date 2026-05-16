@@ -1,0 +1,220 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Hello SiteBaseController!{% endblock %}
+
+{% block page %}
+    <div class="holder breadcrumbs-wrap mt-0">
+        <div class="container">
+            <ul class="breadcrumbs">
+                <li>
+                    <a href="{{ path('site_page_index') }}">Главная</a>
+                </li>
+                <li>
+                    <span>Корзина</span>
+                </li>
+                <li>
+                    <span>Оформление заказа</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="holder">
+        <div class="container">
+            <div class="page-title text-center">
+                <h1>Оформление заказа</h1>
+            </div>
+            <div class="row">
+                <div class="col-lg-11 col-xl-13">
+
+
+                    {% include 'site/cart/cartItemTable.html.twig' %}
+
+                    <div class="d-flex justify-content-between">
+                        <div>
+
+                        </div>
+                        <div class="text-right">
+                            <h3 class="m-1">ИТОГО СТОИМОСТЬ ТОВАРОВ: <span class="card-total-price"> {{ cartTotalPrice|number_format(0, '.', ',') }} ₽ </span></h3>
+                            {% if cart.getCoupon is defined and cart.getCoupon is not null %}
+                            <h3 class="m-1">Скидка: <span class="discountAmount">  -{{ cart.getCoupon.getDiscountAmount }} {{ cart.getCoupon.getDiscountSign }} </span></h3>
+                            <h3 class="m-1">ИТОГО с учетом скидки: <span class="totalCartItemsPriceAfterAllDiscount">  {{ totalCartItemsPriceAfterAllDiscount|number_format(0, '.', ',') }} ₽ </span></h3>
+                            {% endif %}
+                            <small id="passwordHelpBlock" class="form-text text-muted">
+                                Стоимость доставки зависит от многих факторов и будет рассчитана позднее.
+                            </small>
+                        </div>
+                    </div>
+
+
+
+
+                    <hr class="mt-7">
+                    <div id="test">
+                    <h2>Выберите способ доставки:</h2>
+                    <div class="form-check mt-1">
+                        <input class="form-check-input" type="radio" name="deliveryType" id="sdek" value="sdek" onclick='orderWidjet.open()'>
+                        <label class="form-check-label" for="sdek">
+                           Служба доставки СДЭК
+                        </label>
+                        <small id="passwordHelpBlock" class="form-text text-muted">
+                            Доступна как курьерская доставка до двери, так и до пунктов самовывоза СДЭК и партнеров.
+                        </small>
+                    </div>
+
+                    <div class="form-check mt-1">
+                        <input class="form-check-input" type="radio" name="deliveryType" id="boxberry" value="boxberry" onclick="boxberry.open(callback_function);">
+                        <label class="form-check-label" for="boxberry">
+                            Самовывоз из пункта выдачи Boxberry
+                        </label>
+
+                        <div id="boxberry_map"></div>
+                    </div>
+                        <input type='hidden' id="shippingCost" name='shippingCost' value=''/>
+                        <input type='hidden' name='timePost' value=''/>
+
+                    <hr>
+
+                    <h2>Выберите способ оплаты:</h2>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="paymentType" id="nal" value="Наличными">
+                        <label class="form-check-label" for="nal">
+                            Наличными при получении товара
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="paymentType" id="сс" value="Картой при получении">
+                        <label class="form-check-label" for="сс">
+                            Оплата картой при получении заказа
+                        </label>
+                        <small id="passwordHelpBlock" class="form-text text-muted">
+                            При выборе пункта выдачи СДЭК, убедитесь, что точка самовывоза заказа поддерживает оплату картой!
+                        </small>
+                    </div>
+                    </div>
+                    <hr>
+                    <br>
+                    <div id="orderFormLayout">
+                        <h2>Оформление заказа</h2>
+                        <form data-toggle="validator" class="contact-form mt-3" id="contactForm">
+                            <div class="form-confirm">
+                                <div class="success-confirm">
+                                    Спасибо за ваш заказ! Наши менеджеры свяжутся с вами в ближайшее время!
+                                </div>
+                                <div class="error-confirm">
+                                    Oops! Что-то пошло не так, попробуйте оформить заказ еще раз чуть позже.
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row vert-margin-middle">
+                                    <div class="col-lg">
+                                        <input type="text" id="fio" name="fio" class="form-control form-control--sm" placeholder="Ф.И.О." required="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row vert-margin-middle">
+                                    <div class="col-lg">
+                                        <input type="text" id="phone" name="phone" class="form-control form-control--sm" placeholder="Телефон" required="">
+                                    </div>
+                                    <div class="col-lg">
+                                        <input type="text" id="email" name="email" class="form-control form-control--sm" placeholder="Email" required="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="row vert-margin-middle">
+                                    <div class="col-lg">
+                                        <input type="text" id="adress" name="adress" class="form-control form-control--sm" placeholder="Адрес доставки"
+                                               required="">
+                                        <input type='hidden' id="chosenPost" name='chosenPost' value=''/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="orderComment" class="form-control form-control--sm textarea--height-200" name="orderComment"
+                                          placeholder="Комментарий"></textarea>
+                            </div>
+                            <button class="btn" id="createOrder" type="submit" data-cart-id="{{ cart.getCartId }}">
+                                Оформить заказ
+                            </button>
+                        </form>
+                    </div>
+                    <div class="d-none d-lg-block">
+                        <div class="mt-4"></div>
+                        <div class="holder">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+    <script id="ISDEKscript" type="text/javascript" src="/assets/site/js/sdek/widjet.min.js" charset="utf-8"></script>
+    <script type="text/javascript" src="//points.boxberry.ru/js/boxberry.js"> </script>
+
+    <script>
+
+        function callback_function(result){
+            result.name = encodeURIComponent(result.name) // Что бы избежать проблемы с кириллическими символами, на страницах отличными от UTF8, вы можете использовать функцию encodeURIComponent()
+            // Адрес ПВЗ
+            $('#adress').attr('disabled', 'disabled');
+            $('#adress').val(result.address);
+
+            // Код ПВЗ
+            $('#chosenPost').val(result.id);
+
+            if (result.prepaid=='1') {
+                alert('Отделение работает только по предоплате!');
+            }
+        }
+    </script>
+
+
+    <script type="text/javascript">
+            let orderWidjet = new ISDEKWidjet({
+                popup: true,
+                defaultCity: 'Москва',
+                cityFrom: 'Москва',
+                showWarns: true,
+                showErrors: true,
+                showLogs: true,
+                hideMessages: false,
+                path: '/assets/site/js/sdek/scripts/',
+                servicepath: '/assets/site/js/sdek/scripts/service.php',
+                templatepath: '/assets/site/js/sdek/scripts/template.php',
+                hidedress: true,
+                detailAddress: true,
+                onChooseAddress: onChooseAddress,
+                goods: [ // установим данные о товарах из корзины
+                    {length: 10, width: 20, height: 20, weight: 5}
+                ],
+                onReady: function () { // на загрузку виджета отобразим информацию о доставке до ПВЗ
+                    console.log('onReady');
+                    ipjq('#linkForWidjet').css('display', 'inline');
+                },
+                onChoose: function (info) { // при выборе ПВЗ: запишем номер ПВЗ в текстовое поле и доп. информацию
+                    ipjq('[name="chosenPost"]').val(info.id);
+                    ipjq('[name="adress"]').val(info.PVZ.Address);
+                    $('#adress').attr('disabled', 'disabled');
+                    // расчет стоимости доставки
+                    let price = (info.price < 500) ? 500 : Math.ceil(info.price / 100) * 100;
+                    ipjq('[name="shippingCost"]').val(price);
+                    ipjq('[name="timePost"]').val(info.term);
+                    orderWidjet.close(); // закроем виджет
+                }
+            });
+
+            function onChooseAddress(wat) {
+                ipjq('[name="adress"]').val(wat.address);
+                orderWidjet.close(); // закроем виджет
+            }
+
+    </script>
+{% endblock %}
+
+
+

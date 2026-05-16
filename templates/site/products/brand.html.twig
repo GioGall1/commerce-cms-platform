@@ -1,0 +1,55 @@
+{% extends 'site/layout.html.twig' %}
+
+{% block title %}Hello SiteBaseController!{% endblock %}
+
+{% block page %}
+    <div class="holder breadcrumbs-wrap mt-0">
+        <div class="container">
+            <ul class="breadcrumbs">
+                <li>
+                    <a href="{{ path('site_page_index') }}">Главная</a>
+                </li>
+                <li>
+                    <span>{{ brand.getName }}</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="holder">
+        <div class="container">
+            <div class="page-title text-center">
+                <h1>{{ brand.getName }}</h1>
+            </div>
+            <div class="filter-row">
+                <div class="row">
+                    <div class="items-count">Найдено {{ products|length }} продуктов</div>
+                </div>
+            </div>
+            <div class="row">
+
+                {% include ('site/products/leftsidebar.html.twig') %}
+
+                <div class="col-lg aside">
+                    <div class="prd-grid-wrap">
+                        <div class="prd-grid product-listing data-to-show-3 data-to-show-md-3 data-to-show-sm-2 js-category-grid"
+                             data-grid-tab-content="" id="productsCatalog">
+                            {% include('site/products/itemList.html.twig') %}
+
+                        </div>
+                        {% include('site/utils/paginator.html.twig') %}
+                        <!--<div class="mt-2">-->
+                        <!--<button class="btn" onclick="THEME.loaderHorizontalSm.open()">Show Small Loader</button>-->
+                        <!--<button class="btn" onclick="THEME.loaderHorizontalSm.close()">Hide Small Loader</button>-->
+                        <!--</div>-->
+                        <!--<div class="mt-2">-->
+                        <!--<button class="btn" onclick="THEME.loaderCategory.open()">Show Opacity</button>-->
+                        <!--<button class="btn" onclick="THEME.loaderCategory.close()">Hide Opacity</button>-->
+                        <!--</div>-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

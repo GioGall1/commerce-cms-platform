@@ -1,0 +1,214 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h2 class="mb-sm-0 font-size-22">Редактирование записи</h2>
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="{{ path('admin_blog_index') }}">Блог</a>
+                        </li>
+                        <li class="breadcrumb-item active">Редактирование записи</li>
+                    </ol>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <form action="{{ path('admin_blog_post_save') }}" method="post">
+                        <div class="row">
+                            <h5 class="font-size-14 mb-4">
+                                <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                Параметры записи
+                            </h5>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label" for="formrow-email-input">Заголовок</label>
+                                    <input type="text" class="form-control" id="title"
+                                           placeholder="Заголовок записи" name="title"
+                                           value="{{ post.getTitle }}"
+                                    >
+                                    {% if post is defined %}
+                                        <input type="hidden" class="form-control" id="postId"
+                                               placeholder="postId" name="postId"
+                                               value="{{ post.getId }}"
+                                        >
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-check form-switch form-switch-lg mt-4" dir="ltr">
+                                    <input type="checkbox" class="form-check-input"
+                                           id="isPublished" name='isPublished'
+                                            {% if post.isActive == true %}
+                                                checked
+                                            {% endif %} >
+                                    <label class="form-check-label" for="isPublished">Опубликовано</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <div class="row mt-5">
+                            <div class="col-lg-6">
+                                <h5 class="font-size-14 mb-4">
+                                    <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                    Параметры страницы
+                                </h5>
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="specificSizeInputGroupUsername">Адрес страницы</label>
+                                    <div class="input-group">
+                                        <div class="input-group-text">example.test/blog/post</div>
+                                        <input type="text" class="form-control" id="alias"
+                                               placeholder="alias" name="alias" value="{{ post.getAlias }}">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="formrow-firstname-input">Meta заголовок</label>
+                                    <input type="text" class="form-control" id="formrow-firstname-input"
+                                           placeholder="Meta-Title" name="metaTitle"
+                                           value="{{ post.getMetaTitle }}"
+                                    >
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label" for="formrow-email-input">Meta описание</label>
+                                    <input type="text" class="form-control" id="formrow-email-input"
+                                           placeholder="Meta-Description" name="metaDescription"
+                                           value="{{ post.getMetaDescription }}"
+                                    >
+                                </div>
+
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+
+                            <div class="col-sm-6">
+                                    <div class="form-group mt-1">
+                                        <label class="control-label required" for="post_image">Изображение </label>
+                                        <div class="input-group input-group-sm">
+                                            {% if post.getImage is not null %}
+                                                <img src="{{ post.getImage }}" class="img-thumbnail"
+                                                     width="50">
+                                            {% endif %}
+                                            <input type="text" id="post_image"
+                                                   name="image" class="form-control"
+                                                    {% if post.getImage is not null %}
+                                                        value="{{ post.getImage }}"
+                                                    {% endif %}
+                                            >
+                                            <span class="input-group-btn">
+                                            <button type="button" class="btn btn-primary btn-flat js-open-elfinder" title="Выбрать файл">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-danger btn-flat js-elfinder-file-clear" title="Удалить файл">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </span>
+                                        </div>
+                                    </div>
+                            </div>
+
+                            <h5 class="font-size-14 mb-4 mt-4">
+                                <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                Контент
+                            </h5>
+                            <div class="col-sm-6">
+                                <label>
+                                    <textarea name="body">{{ post.getBody }}</textarea>
+                                </label>
+                            </div>
+                        </div>
+                        {% if tags is defined %}
+                            <div class="row">
+
+                                    <h5 class="font-size-14 mt-2 mb-2">
+                                        <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                        Теги
+                                    </h5>
+                                    <label for="choices-tags"></label>
+                                    <select class="choices  form-control" data-trigger name="tags[]"
+                                            id="choices-tags" multiple>
+                                        {% for tag in tags %}
+                                            {% if tag.isActive %}
+                                                <option value="{{ tag.getId }}"
+                                                        {% if post.getTags.contains(tag) %}
+                                                            selected
+                                                        {% endif %}
+                                                >
+                                                    {{ tag.getName }}
+                                                </option>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </select>
+
+                        </div>
+                        {% endif %}
+                        <hr>
+                        <div class="row">
+                            <div class="col-sm">
+                                <div class="mb-4">
+                                    {% include 'admin/common/_btn.html.twig' with {'title': 'Сохранить'} only %}
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block css %}
+
+    {{ parent() }}
+    <link href="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/styles/choices.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+    <script src="https://cdn.jsdelivr.net/npm/choices.js@10.2.0/public/assets/scripts/choices.min.js"></script>
+    <script src="/assets/admin/libs/ckeditor/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace( 'body' );
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#title').bind('change keyup input click', function(){
+                $('#alias').val(urlLit($('#title').val(),0))
+            });
+        });
+    </script>
+
+    <script>
+            new Choices("#choices-tags", {
+                removeItemButton: true,
+                removeItems: true,
+                duplicateItemsAllowed: false,
+                delimiter: ',',
+        });
+    </script>
+
+
+    {# Скрипт запуска файлового менеджера в модальном окне #}
+    {% include 'admin/filemanager/elfinder-modal-script.html.twig' %}
+{% endblock %}

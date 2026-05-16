@@ -1,0 +1,145 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+            <h2 class="mb-sm-0 font-size-22">Добавление SEO</h2>
+
+            <div class="page-title-right">
+                <ol class="breadcrumb m-0">
+                    <li class="breadcrumb-item">
+                        <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{{ path('admin_seo_index') }}">SEO</a>
+                    </li>
+                    <li class="breadcrumb-item active">Добавление SEO</li>
+                </ol>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-2 form-lines">
+        <p>Путь страницы</p>
+        <div class="mb-3">
+            <input type="text" class="form-control" id="code" placeholder="Путь страницы" name="code">
+        </div>
+    </div>
+   <div class="checked">
+       <div class="form-check form-switch form-switch-lg mb-3" dir="ltr">
+           <input type="checkbox" class="form-check-input"
+                  id="customSwitchsizelg"
+
+                  checked
+           >
+           <label class="form-check-label" for="isPublished">Регулярное выражения</label>
+       </div>
+   </div>
+    <div class="row mt-5">
+        <div class="col-lg-6">
+            <h5 class="font-size-14 mb-4">
+                <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                Параметры страницы
+            </h5>
+
+            <div class="mb-3">
+                <label class="form-label" for="formrow-firstname-input">Title тег</label>
+                <input type="text" class="form-control" id="metaTitle"
+                       placeholder="TEG-Title" name="tegTitle">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-2 form-search__lines">
+            <div class="mb-3">
+                <label for="exampleFormControlTextarea1">Вес</label>
+                <input type="text" class="form-control" id="code" placeholder="Вес" name="code">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        {% if tags is defined %}
+            <hr>
+            <h5 class="font-size-14 mb-4">
+                <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                Теги товара:
+            </h5>
+            <select class="choices  form-control" data-trigger name="choices-multiple-remove-button"
+                    id="choices-multiple-remove-button" placeholder="This is a placeholder" multiple>
+                {% for tag in tags %}
+                    <option value="{{ tag.getId }}">{{ tag.getName }}</option>
+                {% endfor %}
+            </select>
+        {% endif %}
+        <hr>
+        <div class="row">
+            <div class="col-md-2 form-search__lines">
+                <div class="mb-3">
+                    <label for="exampleFormControlTextarea1">H1</label>
+                    <input type="text" class="form-control" id="code" placeholder="Загаловок" name="code">
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="exampleFormControlTextarea1">Head</label>
+            <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+        </div>
+        <div class="col-sm-12">
+            <h5 class="font-size-14 mb-4">
+                <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                Body содержимое
+            </h5>
+            <label>
+                <textarea name="description"></textarea>
+            </label>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block css %}
+
+    {{ parent() }}
+    <link href="/assets/admin/libs/choices/choices.min.css" rel="stylesheet" type="text/css">
+{% endblock %}
+
+
+{% block js %}
+    {{ parent() }}
+
+    <script src="/assets/admin/libs/ckeditor/ckeditor.js"></script>
+    <script src="/assets/admin/libs/choices/choices.min.js"></script>
+    <script>
+        CKEDITOR.replace('description');
+        CKEDITOR.replace('composition');
+        CKEDITOR.replace('effect');
+        CKEDITOR.replace('texture');
+        CKEDITOR.replace('methodOfApplying');
+        CKEDITOR.replace('result');
+    </script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#productName').bind('change keyup input click', function () {
+                $('#alias').val(urlLit($('#productName').val(), 0))
+            });
+        });
+    </script>
+
+    <script>
+            new Choices("#choices-multiple-remove-button", {
+                removeItemButton: true,
+                removeItems: true,
+                duplicateItemsAllowed: false,
+                delimiter: ',',
+        });
+
+    </script>
+
+    {% include 'admin/filemanager/elfinder-modal-script.html.twig' %}
+{% endblock %}

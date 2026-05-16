@@ -1,0 +1,67 @@
+
+
+    <script src="{{ asset('assets/admin/js/autocomplete.js') }}"></script>
+    <script>
+        const field = document.getElementById('search_product');
+        const ac = new Autocomplete(field, {
+            data: [{label: "I'm a label", value: 42}],
+            maximumItems: 7,
+            onSelectItem: ({label, value}) => {
+                const gift_list = $('#gift_list');
+                const new_gift = `
+                    <div class="d-flex w-100 justify-content-between list-group-item list-group-item-action">
+                        <h5 class="mb-1">`+label+`</h5>
+                        <input type="hidden" name="giftsIds[]" value="`+value+`">
+                        <small><button type="button" class="btn btn-outline-danger remove_gift"  data-id="`+value+`">Удалить</button></small>
+                    </div>
+            `;
+
+                $('#search_product').val('');
+                gift_list.append(new_gift)
+                console.log("user selected:", label, value);
+            }
+        });
+
+        // удаление подарков из списка доступных
+        $( "body" ).on( "click", ".remove_gift", function(event) {
+            $(this).parent().parent().remove();
+        });
+
+
+        // Поиск товаров в качестве подарка
+        $('#search_product').bind('keyup', function() {
+
+            if ($(this).val().length >= 3)
+            {
+                $.ajax({
+                    type: "GET",
+                    url: "/admin/marketing/gift/search/"+$(this).val(),
+                    async: false,
+                    beforeSend: function() {
+                        $('#searchProductsLoader').show();
+                    },
+                    complete: function() {
+                        $('#searchProductsLoader').hide();
+                    },
+                })
+                    .done(function( response ) {
+                        let data = [];
+                        ac.setData(data);
+                        for (const product of response.productsList) {
+                            data.push({
+                                label: product.name,
+                                value: product.id,
+                            });
+                        }
+                        console.log(data);
+                        ac.setData(data);
+                    })
+                    .fail(function(result) {
+                        let data = [];
+                        ac.setData(data);
+                        console.log(result);
+                    })
+            }
+        });
+
+    </script>

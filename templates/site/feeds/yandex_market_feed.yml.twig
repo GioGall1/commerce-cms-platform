@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<yml_catalog date="{{ 'now'|date('Y-m-d H:i:s') }}">
+    <shop>
+        <categories>
+            {% for category in categories %}
+            <category id="{{ category.getId }}">{{ category.getName }}</category>
+            {% endfor %}
+        </categories>
+        <offers>
+            {% for product in products %}
+            <offer id="{{ product.getId }}">
+                <name>{{ product.getName }}</name>
+                <market-sku>{{ product.getSku }}</market-sku>
+                <categoryId>{{ product.getCategory.getId }}</categoryId>
+                {% if product.getProductImages[0].getName is defined %}
+                 <picture>https://example.test{{ product.getProductImages[0].getName }}</picture>
+                {% endif %}
+                <vendor>{{ product.getBrand.getName }}</vendor>
+                <url>https://example.test{{ path('site_products_show', {'alias': product.getAlias}) }}</url>
+                <price>{{ product.getCurrentPrice }}</price>
+                {% if product.getDiscountedPrice > 0 %}
+                <oldprice>{{ product.getPrice }}</oldprice>
+                {% endif %}
+                <currencyId>RUR</currencyId>
+                <country_of_origin>Италия</country_of_origin>
+                <description>{{ product.getDescription|striptags }}</description>
+            </offer>
+            {% endfor %}
+        </offers>
+    </shop>
+</yml_catalog>

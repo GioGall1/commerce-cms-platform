@@ -1,0 +1,109 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+            <h2 class="mb-sm-0 font-size-22">Добавление новой акции «Подарок при заказе»</h2>
+
+            <div class="page-title-right">
+                <ol class="breadcrumb m-0">
+                    <li class="breadcrumb-item">
+                        <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{{ path('admin_marketing_coupons') }}">Маркетинг</a>
+                    </li>
+                    <li class="breadcrumb-item active">Добавление новой акции «Подарок при заказе»</li>
+                </ol>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card">
+                    <div class="card-body">
+                        <form action="{{ path('admin_marketing_gift_save') }}" method="post">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label class="form-label" for="formrow-email-input">Название</label>
+                                        <input type="text" class="form-control" id="name"
+                                               placeholder="Название акции" name="name">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-check form-switch form-switch-lg mt-4" dir="ltr">
+                                        <input type="checkbox" class="form-check-input"
+                                               id="isActive" name='isActive' >
+                                        <label class="form-check-label" for="isActive">Активно</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row col-sm-4">
+                                <div class="form-group row">
+                                    <label for="inputEmail3" class="col-sm-12 col-form-label">При сумме заказа</label>
+                                    <div class="col-sm-6">
+                                        <div class="input-group">
+                                            <div class="input-group-text">от</div>
+                                            <input type="text" class="form-control" id="orderAmountFrom" placeholder="0" name="orderAmountFrom">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="input-group">
+                                            <div class="input-group-text">до</div>
+                                            <input type="text" class="form-control" id="orderAmountTo" placeholder="0" name="orderAmountTo">
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row col-md-6 mt-3">
+                                <div class="col-md-8">
+                                    <label for="search_product">Товары доступные в качестве подарка по текущей акции</label>
+                                    <br>
+                                    <small id="searchProductHelpBlock" class="form-text text-muted">
+                                        Начните вводить название или артикул товара, чтобы найти и добавить в список доступных подарков по текущей акции.
+                                    </small>
+                                    <div class="input-group mb-3">
+                                        <input type="text" id="search_product" class="form-control" aria-describedby="searchProductHelpBlock" >
+                                        <button class="btn btn-outline-secondary disabled" style="display: none;" type="button" disabled id="searchProductsLoader">
+                                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                            <span class="visually-hidden">Loading...</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {% include('admin/marketing/gift/_search_product_form.html.twig') %}
+
+
+                            <div class="row mt-4">
+                                <div class="col-sm">
+                                    <div class="mb-4">
+                                        {% include 'admin/common/_btn.html.twig' with {'title': 'Сохранить'} only %}
+                                    </div>
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+    {% include('admin/marketing/gift/_search_product_js.html.twig') %}
+{% endblock %}

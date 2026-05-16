@@ -1,0 +1,132 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h2 class="mb-sm-0 font-size-22">Редактирование слайда</h2>
+
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item">
+                            <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                        </li>
+                        <li class="breadcrumb-item">
+                            <a href="{{ path('admin_slider_index') }}">Слайдер</a>
+                        </li>
+                        <li class="breadcrumb-item active">
+                            Редактирование слайда
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <form action="{{ path('admin_slider_save') }}" method="post">
+                        <div class="row">
+                            <h5 class="font-size-14 mb-4">
+                                <i class="mdi mdi-arrow-right text-primary me-1"></i>
+                                Слайд
+                            </h5>
+                            <div class="col-md-3">
+                                <div class="form-group mt-1">
+                                    <label class="control-label required" for="product_form_content_imageVolumetric">Изображение</label>
+                                    <div class="input-group input-group-sm">
+                                        <input type="text" id="product_form_content_imageVolumetric" name="image" class="form-control" value="{{ slide.getImage }}">
+                                        <span class="input-group-btn">
+                                                <button type="button" class="btn btn-primary btn-flat js-open-elfinder" title="Выбрать файл">
+                                                    <i class="fas fa-plus"></i>
+                                                </button>
+                                                <button type="button" class="btn btn-danger btn-flat js-elfinder-file-clear" title="Удалить файл">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+
+                                <input type="hidden" name="slideId" value="{{ slide.getId }}">
+
+                                <div class="form-check form-switch form-switch-lg mt-4" dir="ltr">
+                                    <input type="checkbox" class="form-check-input"
+                                           id="customSwitchsizelg" name='isPublished'
+                                            {% if slide.IsPublished == true %}
+                                                checked
+                                            {% endif %}
+                                    >
+                                    <label class="form-check-label" for="customSwitchsizelg">Опубликовано</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-7 a-pad">
+                                <label class="form-label" for="url">URL</label>
+                                <input type="text" class="form-control" id="url" placeholder="URL" name="url" value="{{ slide.getUrl }}">
+                            </div>
+                        </div>
+                        <hr>
+
+
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="mb-3">
+                                    <label for="start_datetime" class="form-label">Дата старта показа слайда:</label>
+                                    <input class="form-control" type="date"
+                                           value="{% if slide.getStartDatetime is not null %}{{ slide.getStartDatetime|date('Y-m-d') }}{% endif %}"
+                                           id="start_datetime"
+                                           name="start_datetime">
+                                </div>
+                            </div>
+
+                            <div class="col-md-2">
+                                <div class="mb-3">
+                                    <label for="end_datetime" class="form-label">Дата окончания показа слайда:</label>
+                                    <input class="form-control" type="date"
+                                           value="{% if slide.getEndDatetime is not null %}{{ slide.getEndDatetime|date('Y-m-d') }}{% endif %}"
+                                           id="end_datetime"
+                                           name="end_datetime">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm">
+                                <div class="mb-4">
+                                    {% include 'admin/common/_btn.html.twig' with {'title': 'Сохранить'} only %}
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}
+
+    {{ parent() }}
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            new Choices("#choices-multiple-remove-button", {
+                removeItemButton: true,
+                removeItems: true,
+                duplicateItemsAllowed: false,
+                delimiter: ',',
+            })
+        });
+    </script>
+    {% include 'admin/filemanager/elfinder-modal-script.html.twig' %}
+
+{% endblock %}

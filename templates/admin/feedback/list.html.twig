@@ -1,0 +1,96 @@
+{# Ajax подгрузка страниц #}
+{% extends isAjaxRequest
+    ? '/admin/base.html.twig'
+    : '/admin/layout.html.twig' %}
+
+{% block page %}
+<div id="layout-wrapper">
+
+            <div class="container-fluid">
+
+                <!-- start page title -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                            <h4 class="mb-sm-0 font-size-18">Обратная связь</h4>
+
+                            <div class="page-title-right">
+                                <ol class="breadcrumb m-0">
+                                    <li class="breadcrumb-item">
+                                        <a href="{{ path('admin_dashboard_index') }}">Панель управления</a>
+                                    </li>
+                                    <li class="breadcrumb-item active">Обратная связь</li>
+                                </ol>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- end page title -->
+
+                <div class="row">
+                    <div class="col-12">
+                        <!-- Left sidebar -->
+                        {{ include('/admin/feedback/leftsidebar.html.twig') }}
+                        <!-- End Left sidebar -->
+
+
+                        <!-- Right Sidebar -->
+                        <div class="email-rightbar mb-3">
+
+                            <div class="card">
+                                <div class="btn-toolbar gap-2 p-3" role="toolbar">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-primary waves-light waves-effect"><i class="fa fa-inbox"></i></button>
+                                        <button type="button" class="btn btn-primary waves-light waves-effect"><i class="fa fa-exclamation-circle"></i></button>
+                                        <button type="button" class="btn btn-primary waves-light waves-effect"><i class="far fa-trash-alt"></i></button>
+                                    </div>
+                                </div>
+                                <ul class="message-list">
+                                    {% for message in feedbackMessages %}
+                                    <li>
+                                        <div class="col-mail col-mail-1">
+                                            <div class="checkbox-wrapper-mail">
+                                                <input type="checkbox" id="chk18">
+                                                <label for="chk18" class="toggle"></label>
+                                            </div>
+                                            <a href="#" class="title">{{ message.getName }}</a>
+                                            <span class="star-toggle far fa-star"></span>
+                                        </div>
+                                        <div class="col-mail col-mail-2">
+                                            <a href="#" class="subject">{{ message.getMessage }}</a>
+                                            <div class="date">{{ message.getCreatedAt|date('Y-m-d H:i') }}</div>
+                                        </div>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <!-- card -->
+
+                            <div class="row">
+                                <div class="col-7">
+                                    Показ 1 - 20 из #unknow#
+                                </div>
+                                <div class="col-5">
+                                    <div class="btn-group float-end">
+                                        <button type="button" class="btn btn-sm btn-success waves-effect"><i class="fa fa-chevron-left"></i></button>
+                                        <button type="button" class="btn btn-sm btn-success waves-effect"><i class="fa fa-chevron-right"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> <!-- end Col-9 -->
+                    </div>
+
+                </div>
+                <!-- End row -->
+            </div>
+
+
+</div>
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+
+{% endblock %}
+
